@@ -135,6 +135,7 @@ Modular Monolith با Django مبنای فعلی است: یک پروژه مرک�
 موضوعات باز: فناوری موبایل، کشور هدف و مقررات، دامنه MVP حسابداری/انبار، نرخ کمیسیون، قیمت ارسال، جزئیات اجرایی سیاست تخصیص مأموریت، مدل tenant/SaaS و معماری پرداخت.
 
 ## اسناد
+- `PROJECT_STRUCTURE.md`: ساختار پوشه‌ای پروژه و محل قرارگیری اپلیکیشن‌های Django
 - docs/DECISIONS.md: دفتر تصمیمات
 - docs/ARCHITECTURE.md: معماری کلان
 - docs/FINANCIAL_ARCHITECTURE.md: معماری مالی
