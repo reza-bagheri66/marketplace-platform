@@ -141,7 +141,7 @@ Modular Monolith با Django مبنای فعلی است: یک پروژه مرک�
 - docs/FINANCIAL_ARCHITECTURE.md: معماری مالی
 - docs/LOGISTICS_MODEL.md: لجستیک
 - docs/PRODUCTS_AND_APPS.md: تجربه‌های کاربری و فهرست ماژول‌ها
-- docs/RELATED_ACCOUNTING_WORKSTREAM.md: یادداشت کار قبلی مخزن حسابداری
+- app-docs/accounting.md: مشخصات ماژول حسابداری کسب‌وکارها، وابستگی‌ها و سابقه ارتباط با مخزن مستقل PinMarket Accounting
 - app-docs/: شرح اپلیکیشن‌ها
 
 ## نگهداری
