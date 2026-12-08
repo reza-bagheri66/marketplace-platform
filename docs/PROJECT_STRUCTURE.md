@@ -65,7 +65,12 @@ marketplace-platform/
 │   └── اجزای فنی و مدیریتی در سطح کل پروژه
 │
 ├── requirements/
-├── docs/
+├── app-docs/                 # اسناد اختصاصی اپ‌ها و ماژول‌ها
+├── docs/                     # اسناد عمومی پروژه
+│   ├── ARCHITECTURE.md
+│   ├── DECISIONS.md
+│   ├── PRODUCTS_AND_APPS.md
+│   └── ...
 ├── manage.py
 └── README.md
 ```
@@ -79,7 +84,8 @@ marketplace-platform/
 | `config/` | تنظیمات Django، URLهای اصلی و ورودی‌های ASGI/WSGI |
 | `core/` | اجزای فنی سطح پروژه؛ بدون مالکیت منطق اختصاصی دامنه‌های کسب‌وکار |
 | `requirements/` | وابستگی‌های Python و فایل‌های تفکیک‌شده محیط‌ها |
-| `docs/` | مستندات رسمی محصول، معماری، تصمیمات و ماژول‌ها |
+| `app-docs/` | اسناد اختصاصی اپ‌ها و ماژول‌ها؛ جدا از کد اجرایی Django |
+| `docs/` | مستندات عمومی محصول، معماری و تصمیمات |
 
 ## تمایز مهم: core و common
 
