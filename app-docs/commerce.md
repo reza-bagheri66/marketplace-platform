@@ -30,3 +30,108 @@ catalog، stores، inventory، cart، orders و accounting از طریق قرا�
 
 ## موارد باز
 قیمت‌گذاری، تخفیف، قیمت چندشعبه‌ای و همگام‌سازی فروش حضوری.
+
+
+## ممیزی نسخه قدیمی (Legacy Audit)
+
+**وضعیت:** بررسی ایستای نسخه قدیمی انجام شده و گزارش آن پس از ارائه به مالک تأیید شده است. این بخش شواهد نسخه قدیمی را از تحلیل و تصمیم‌های معماری جدید جدا می‌کند؛ ثبت آن به معنی انتقال خودکار مدل‌ها یا قابلیت‌ها به معماری جدید نیست.
+
+### ۱. دامنه و روش بررسی
+
+- **مخزن قدیمی:** [a7367reza/Catalog](https://github.com/a7367reza/Catalog) — فقط‌خواندنی؛ هیچ تغییری در آن مجاز نیست.
+- **شاخه و مبنای بررسی:** `main`، commit مشاهده‌شده `5a6ccd019de8115b7799a325c15b81fc1606a818`.
+- **روش:** بررسی ایستای مدل‌ها، Migrationها، Admin، تست‌های موجود، اسناد طراحی و فایل‌های مرتبط در `catalog`، `stores`، `cart` و `orders`.
+- **محدودیت:** تست‌ها اجرا نشدند؛ بنابراین رفتار runtime، موفقیت آزمون‌ها و آمادگی عملیاتی از این ممیزی نتیجه‌گیری نمی‌شود.
+
+### ۲. مدل‌ها و قابلیت‌های مشاهده‌شده در Commerce
+
+در `commerce/models.py` چهار مفهوم اصلی عرضه و دو مفهوم موجودی مشاهده شد:
+
+- **`StoreProduct`:** اتصال فروشگاه به `catalog.ProductVariant`، با عنوان و توضیحات اختصاصی، SKU اختصاصی، وضعیت فعال/غیرفعال و محدودیت یکتایی برای ترکیب فروشگاه و گونه محصول. در این مدل، یک فروشگاه برای یک گونه محصول بیش از یک StoreProduct مستقل ایجاد نمی‌کند.
+- **`StoreOffer`:** پیشنهاد فروش متصل به StoreProduct، با عنوان، قیمت عددی به تومان و وضعیت‌های `ACTIVE`، `INACTIVE` و `RETIRED`. مدل امکان چند Offer برای یک StoreProduct را فراهم می‌کند؛ اما قواعد کاربردی و گردش‌کار کامل این چندگانگی در کد بررسی‌شده احراز نشد.
+- **`CommercialPackage`:** بسته‌بندی تجاری متصل به StoreOffer، با نام، ضریب تبدیل، وضعیت فعال/غیرفعال و امکان ارجاع به `catalog.VariantPackage`. اعتبارسنجی تعلق بسته مرجع به گونه محصول Offer نیز در مدل دیده شد.
+- **`Inventory`:** رابطه یک‌به‌یک با StoreProduct و نگهداری مقدار موجودی اعشاری با قید جلوگیری از مقدار منفی.
+- **`InventoryMovement`:** ثبت حرکت‌هایی با انواع `OPENING_BALANCE`، `SALE`، `RETURN` و `ADJUSTMENT`، مقدار تغییر، مرجع نوع/شناسه منبع و کلید یکتای Idempotency.
+
+مدل‌های Inventory و InventoryMovement در نسخه قدیمی داخل اپ Commerce قرار داشتند. این صرفاً یک واقعیت تاریخی است و نباید به‌عنوان مالکیت معماری جدید تفسیر شود؛ تصمیم مستقل‌بودن دامنه Inventory در بخش تحلیل و مرزبندی فعلی پروژه حفظ می‌شود.
+
+### ۳. رابط مدیریتی و میزان تکمیل
+
+مدل‌های Commerce در Django Admin ثبت شده بودند. در فایل‌ها و مسیرهای بررسی‌شده، View، Form، URL، Template یا Service Layer مستقل و کامل برای تجربه عملیاتی مدیریت عرضه احراز نشد. بنابراین وجود مدل‌ها و Admin را نباید معادل پنل کامل فروشنده یا گردش‌کار کامل مدیریت Offer دانست.
+
+### ۴. تعاملات واقعی با سایر اپ‌ها در نسخه قدیمی
+
+- **`catalog`:** StoreProduct به گونه محصول مرجع و CommercialPackage به بسته‌بندی مرجع گونه ارجاع می‌دهد.
+- **`stores`:** StoreProduct به Store متصل است.
+- **`cart`:** مدل CartItem در مسیر قدیمی به `stores.Product` ارجاع می‌دهد؛ اتصال عملیاتی آن به StoreOffer در کد بررسی‌شده احراز نشد.
+- **`orders`:** مدل OrderItem نیز به `stores.Product` متصل است؛ مسیر سفارش قدیمی هنوز به مدل‌های جدیدتر Commerce منتقل نشده بود.
+- **موجودی:** بخشی از مسیر قدیمی سفارش و مدیریت محصول از فیلد موجودی `stores.Product` استفاده می‌کرد؛ در نتیجه Inventory جدید داخل Commerce با مسیر عملیاتی قدیمی یکپارچه نشده بود.
+
+این یافته نشان‌دهنده وجود دو مسیر موازی در نسخه قدیمی است: مدل‌های جدیدتر StoreProduct/StoreOffer در Commerce و مسیر عملیاتی قدیمی مبتنی بر `stores.Product`. این دو نباید در معماری جدید به‌صورت موازی و بدون منبع حقیقت روشن بازسازی شوند.
+
+### ۵. تاریخچه مرزبندی و تصمیم‌های ثبت‌شده در نسخه قدیمی
+
+- **DM-117 — استقلال Inventory:** سند تصمیم قدیمی، Inventory را یک دامنه مستقل معرفی می‌کند؛ موجودی باید به کالا و محل/انبار مربوط باشد و نه به وجود یک پیشنهاد فروش خاص. Commerce باید از طریق قرارداد از قابلیت موجودی استفاده کند. این تصمیم با مرزبندی فعلی پروژه که `inventory` مالک موجودی فیزیکی، انبار، رزرو و حرکات موجودی است هم‌راستاست.
+- **DM-118 و Migrationهای SaleUnit:** تاریخچه Migration نشان می‌دهد SaleUnit ابتدا در Commerce قرار داشته و سپس مالکیت آن به Catalog منتقل شده است. این سابقه با مرزبندی تأییدشده فعلی Measurement/Catalog/Commerce سازگار است؛ جزئیات آن در بخش مرزبندی واحدها و سند Catalog ثبت شده‌اند.
+- **B2C و B2B:** اسناد طراحی قدیمی خواهان پشتیبانی از فروش خرده‌فروشی و عمده‌فروشی در یک دامنه تجاری مشترک بوده‌اند. قابلیت‌هایی مانند قیمت پلکانی، حداقل سفارش، مضرب بسته‌بندی، پیش‌فاکتور و شرایط اعتباری در اسناد مطرح شده‌اند؛ اما وجود این نیازمندی‌ها در اسناد، شاهد پیاده‌سازی آن‌ها در مدل‌ها یا جریان‌های عملیاتی قدیمی نیست.
+
+### ۶. قابلیت‌هایی که در کد بررسی‌شده احراز نشدند
+
+موارد زیر در اسناد یا نیازمندی‌های طراحی مطرح بوده‌اند، اما پیاده‌سازی عملیاتی آن‌ها در کد Commerce بررسی‌شده احراز نشد:
+
+- تاریخچه و زمان‌بندی مؤثر قیمت و قیمت‌گذاری پلکانی؛
+- تخفیف و کمپین فروش؛
+- حداقل، حداکثر و گام سفارش در سطح Offer؛
+- قواعد کامل فروش عمده، پیش‌فاکتور و اعتبار تجاری؛
+- گردش‌کار کامل ایجاد، بازبینی، انتشار، توقف و بازنشستگی Offer؛
+- اتصال عملیاتی و کامل StoreOffer به Cart و Orders؛
+- هماهنگی تراکنشی و رزرو موجودی از مسیر Inventory مستقل.
+
+این فهرست به معنی حذف این قابلیت‌ها از معماری جدید نیست؛ صرفاً وضعیت شواهد پیاده‌سازی نسخه قدیمی را مشخص می‌کند.
+
+### ۷. تحلیل برای معماری جدید — پیشنهاد، نه تصمیم تازه
+
+1. حفظ تفکیک مفهومی هویت/گونه محصول در Catalog از پیشنهاد و شرایط فروش هر کسب‌وکار در Commerce.
+2. بررسی نیاز به دو مفهوم مجزای Listing کسب‌وکار و Offer؛ معنای دقیق StoreProduct در برابر StoreOffer باید با سناریوهای فروشگاه و عمده‌فروش تعیین شود.
+3. حفظ CommercialPackage به‌عنوان مفهوم بسته‌بندی تجاری فروشنده، با ارجاع کنترل‌شده به بسته‌بندی مرجع Catalog و واحد استاندارد Measurement؛ نه کپی مالکیت آن داده‌ها.
+4. نگهداری قیمت و شرایط فروش در Commerce یا ماژول تخصصی قیمت‌گذاری مطابق قراردادهای نهایی؛ منبع حقیقت قیمت برای هر کانال باید روشن باشد.
+5. اتصال Commerce به Inventory از طریق قراردادهای مشخص برای دسترس‌پذیری و رزرو؛ Commerce نباید مالک موجودی یا دفتر گردش آن شود.
+6. طراحی قرارداد مصرف Offer در Cart و Orders به‌گونه‌ای که مشخصات و قیمت/شرایط پذیرفته‌شده هنگام سفارش قابل بازسازی باشند؛ جزئیات snapshot و نسخه‌بندی هنوز نیازمند طراحی است.
+7. پشتیبانی B2C و B2B در یک دامنه تجاری مشترک، با تفاوت قواعد و شرایط فروش؛ مدل نهایی و تفکیک آن از ماژول‌های `b2b` و `pricing` هنوز نیازمند طراحی است.
+
+### ۸. موارد باز برای طراحی تفصیلی
+
+- معنای دقیق Listing/StoreProduct در برابر Offer و تعداد مجاز Offer برای هر گونه محصول و کسب‌وکار؛
+- مدل عرضه عمده‌فروش و فروشگاه و تفاوت قواعد B2B/B2C؛
+- مالکیت و قرارداد محاسبه قیمت در Commerce و `pricing`؛
+- تاریخچه قیمت، زمان اعتبار و snapshot قیمت در سفارش؛
+- حداقل/حداکثر/گام سفارش و قیمت‌گذاری پلکانی؛
+- ارتباط Offer با یک یا چند انبار و نحوه مصرف قابلیت رزرو Inventory؛
+- نقش CommercialPackage در کنار بسته‌بندی مرجع Catalog و واحدهای Measurement؛
+- چرخه عمر و گردش‌کار انتشار یا توقف پیشنهاد فروش؛
+- قواعد همگام‌سازی فروش حضوری و آنلاین در شرایط تجاری و موجودی.
+
+### ۹. مراجع مستقیم پیاده‌سازی و اسناد قدیمی
+
+تمام مراجع زیر متعلق به مخزن قدیمی و صرفاً برای مطالعه هستند:
+
+| مسیر | کاربرد |
+|---|---|
+| [commerce/models.py](https://github.com/a7367reza/Catalog/blob/main/commerce/models.py) | مدل‌های StoreProduct، StoreOffer، CommercialPackage، Inventory و InventoryMovement |
+| [commerce/admin.py](https://github.com/a7367reza/Catalog/blob/main/commerce/admin.py) | ثبت مدل‌های Commerce در Django Admin |
+| [commerce/tests.py](https://github.com/a7367reza/Catalog/blob/main/commerce/tests.py) | آزمون‌های موجود؛ در این ممیزی اجرا نشدند |
+| [commerce/migrations/](https://github.com/a7367reza/Catalog/tree/main/commerce/migrations) | تاریخچه ایجاد مدل‌ها و انتقال SaleUnit |
+| [cart/models.py](https://github.com/a7367reza/Catalog/blob/main/cart/models.py) | ارجاع CartItem به مدل قدیمی Product در Stores |
+| [orders/models.py](https://github.com/a7367reza/Catalog/blob/main/orders/models.py) | ارجاع OrderItem به مدل قدیمی Product در Stores |
+| [orders/services.py](https://github.com/a7367reza/Catalog/blob/main/orders/services.py) | مسیرهای عملیاتی سفارش و موجودی نسخه قدیمی |
+| [stores/models.py](https://github.com/a7367reza/Catalog/blob/main/stores/models.py) | مدل قدیمی Product و داده‌های قیمت/موجودی فروشگاه |
+| [CATALOG_COMMERCE_ARCHITECTURE_BASELINE.md](https://github.com/a7367reza/Catalog/blob/main/docs/design/CATALOG_COMMERCE_ARCHITECTURE_BASELINE.md) | مبانی معماری قدیمی Catalog/Commerce |
+| [CATALOG_COMMERCE_DEPENDENCY_CONTRACT_v1.md](https://github.com/a7367reza/Catalog/blob/main/docs/design/CATALOG_COMMERCE_DEPENDENCY_CONTRACT_v1.md) | قراردادهای وابستگی پیشنهادی |
+| [CATALOG_COMMERCE_RELATIONAL_SCHEMA_BLUEPRINT_v1.md](https://github.com/a7367reza/Catalog/blob/main/docs/design/CATALOG_COMMERCE_RELATIONAL_SCHEMA_BLUEPRINT_v1.md) | طرح رابطه‌ای پیشنهادی |
+| [CATALOG_COMMERCE_MIGRATION_PLAN_v1.md](https://github.com/a7367reza/Catalog/blob/main/docs/design/CATALOG_COMMERCE_MIGRATION_PLAN_v1.md) | برنامه مهاجرت پیشنهادی |
+| [CATALOG_COMMERCE_ACCEPTANCE_TEST_MATRIX_v1.md](https://github.com/a7367reza/Catalog/blob/main/docs/design/CATALOG_COMMERCE_ACCEPTANCE_TEST_MATRIX_v1.md) | ماتریس پذیرش پیشنهادی؛ اجرای تست از آن نتیجه نمی‌شود |
+| [CATALOG_COMMERCE_DECISION_REGISTER.md](https://github.com/a7367reza/Catalog/blob/main/docs/decisions/CATALOG_COMMERCE_DECISION_REGISTER.md) | ثبت تصمیم‌های قدیمی مرتبط |
+| [DM-117_INVENTORY_INDEPENDENT_DOMAIN_DECISION.md](https://github.com/a7367reza/Catalog/blob/main/docs/decisions/DM-117_INVENTORY_INDEPENDENT_DOMAIN_DECISION.md) | تصمیم قدیمی استقلال دامنه Inventory |
+| [PRODUCT_DECISIONS.md](https://github.com/a7367reza/Catalog/blob/main/docs/PRODUCT_DECISIONS.md) | تصمیمات محصولی قدیمی؛ صرفاً مرجع تاریخی |
+
+**یادداشت نهایی:** این ممیزی، شواهد مدل‌ها و تعاملات نسخه قدیمی را ثبت می‌کند. تصمیم‌های معماری جدید فقط در بخش‌های مصوب سند و پس از تأیید مالک معتبرند. استخراج وابستگی‌های legacy جایگزین تحلیل رسمی مرحله سوم ممیزی ۱۳ مرحله‌ای نیست.
