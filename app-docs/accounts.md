@@ -81,6 +81,32 @@
 - `accounts/tests.py` و `accounts/test_address_location.py`: تست‌های حساب و نشانی.
 - `FreshMarket/settings.py`: انتخاب مدل کاربر سفارشی و ثبت اپ‌ها در تنظیمات پروژه.
 
+## مراجع پیاده‌سازی نسخه قدیمی (Legacy Implementation References)
+
+این ارجاعات، نقاط شروع مستقیم برای بازبینی کد نسخه قبلی هنگام طراحی و پیاده‌سازی جدید هستند. آن‌ها شواهدی از قابلیت‌ها و رفتارهای قبلی‌اند، نه دستور کپی‌کردن ساختار یا کد. پیش از استفاده در طراحی جدید، هر مرجع باید با نیاز محصول و معماری مصوب فعلی تطبیق داده شود.
+
+### هویت و حساب کاربری
+- [accounts/models.py](https://github.com/a7367reza/Catalog/blob/main/accounts/models.py) — مدل‌های `User` و `UserAddress`؛ هنگام طراحی مدل هویت، پروفایل و تصمیم‌گیری درباره مالکیت دفترچه نشانی بررسی شود.
+- [accounts/managers.py](https://github.com/a7367reza/Catalog/blob/main/accounts/managers.py) — ساخت کاربر، مدیر ارشد، نرمال‌سازی و بازیابی شناسه ورود؛ برای طراحی چرخه عمر حساب و ورود با موبایل.
+- [accounts/migrations/0001_initial.py](https://github.com/a7367reza/Catalog/blob/main/accounts/migrations/0001_initial.py) — ساختار اولیه جداول حساب و نشانی؛ صرفاً مرجع تاریخی مدل داده.
+
+### ثبت‌نام، ورود و رابط‌های حساب
+- [accounts/views.py](https://github.com/a7367reza/Catalog/blob/main/accounts/views.py) — جریان‌های ثبت‌نام، ورود، پروفایل و مدیریت نشانی؛ همچنین نقاط اتصال قبلی به `cart` و `stores`.
+- [accounts/forms.py](https://github.com/a7367reza/Catalog/blob/main/accounts/forms.py) — فرم‌ها و قواعد اعتبارسنجی ثبت‌نام، ورود، پروفایل و نشانی.
+- [accounts/urls.py](https://github.com/a7367reza/Catalog/blob/main/accounts/urls.py) — مسیرهای قابل مشاهده اپ حساب.
+- [accounts/validators.py](https://github.com/a7367reza/Catalog/blob/main/accounts/validators.py) — قواعد اعتبارسنجی مرتبط با حساب و اطلاعات کاربر.
+- [FreshMarket/settings.py](https://github.com/a7367reza/Catalog/blob/main/FreshMarket/settings.py) — انتخاب `AUTH_USER_MODEL` و ثبت اپ‌ها در پیکربندی پروژه؛ برای بررسی اثر انتخاب مدل کاربر سفارشی بر کل سامانه.
+
+### تعامل با اپ‌های دیگر
+- [cart/cart.py](https://github.com/a7367reza/Catalog/blob/main/cart/cart.py) — منطق سبد خرید و تابع `merge_carts_on_login`؛ برای طراحی هماهنگی سبد مهمان و حساب پس از ورود.
+- [stores/models.py](https://github.com/a7367reza/Catalog/blob/main/stores/models.py) — مدل‌های فروشگاه و عضویت فروشگاهی که در نسخه قبلی از accounts مصرف می‌شدند؛ در معماری جدید باید مرز آن‌ها با `organizations` و `stores` رعایت شود.
+- [common/spatial.py](https://github.com/a7367reza/Catalog/blob/main/common/spatial.py) — helper مکانی استفاده‌شده در مدل نشانی؛ برای ارزیابی جایگاه قابلیت مکانی در معماری جدید.
+
+### تست‌ها و رفتارهای قابل بازبینی
+- [accounts/tests.py](https://github.com/a7367reza/Catalog/blob/main/accounts/tests.py) — سناریوهای تست حساب و تعاملات آن با فروشگاه‌ها.
+- [accounts/test_address_location.py](https://github.com/a7367reza/Catalog/blob/main/accounts/test_address_location.py) — تست‌های مرتبط با مختصات و نشانی.
+
+هنگام طراحی جدید، رفتار هر مورد باید با نیازهای فعلی، مالکیت داده ماژول‌ها و قراردادهای معماری جدید تطبیق داده شود. وجود یک مرجع در این فهرست به معنی تأیید نهایی قابلیت یا الزام به پیاده‌سازی عین آن نیست.
 ## روابط و تعاملات مشاهده‌شده با اپ‌های دیگر در نسخه قبلی
 
 ### accounts ↔ cart
