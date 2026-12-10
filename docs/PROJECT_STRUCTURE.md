@@ -34,6 +34,7 @@ marketplace-platform/
 │   ├── commerce/
 │   ├── pricing/
 │   ├── promotions/
+│   ├── platform_promotions/
 │   ├── b2b/
 │   ├── cart/
 │   ├── orders/
