@@ -28,7 +28,6 @@ marketplace-platform/
 │   ├── measurement/
 │   ├── media_assets/
 │   ├── geo/
-│   ├── marketplace/
 │   ├── search/
 │   ├── advertising/
 │   ├── commerce/
@@ -75,6 +74,10 @@ marketplace-platform/
 ├── manage.py
 └── README.md
 ```
+
+## تجربه Marketplace و لایه ترکیب
+
+Marketplace یک تجربه کاربری است و در ساختار فعلی به‌صورت Django App مستقل زیر `apps/` ایجاد نمی‌شود. قابلیت‌های آن از طریق همکاری اپ‌های دامنه‌ای و لایه API/Application Composition ارائه می‌شوند. محل دقیق و ساختار اجرایی این لایه در طراحی تفصیلی تعیین خواهد شد؛ `config/` همچنان مسئول پیکربندی Django و اتصال URLهای ریشه است، نه مالک منطق کسب‌وکار اپ‌ها.
 
 ## مسئولیت پوشه‌های اصلی
 
