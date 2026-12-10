@@ -41,7 +41,7 @@ marketplace-platform/
 │   ├── settlements/
 │   ├── returns/
 │   ├── inventory/
-│   ├── accounting/
+│   ├── pos/
 │   ├── platform_accounting/
 │   ├── logistics/
 │   ├── notifications/
