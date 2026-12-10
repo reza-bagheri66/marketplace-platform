@@ -33,7 +33,7 @@ marketplace-platform/
 │   ├── advertising/
 │   ├── commerce/
 │   ├── pricing/
-│   ├── promotions/
+│   ├── store_promotion/
 │   ├── platform_promotions/
 │   ├── b2b/
 │   ├── cart/
