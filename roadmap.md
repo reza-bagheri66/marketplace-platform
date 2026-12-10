@@ -108,7 +108,7 @@
 - [ ] تکمیل مرز Product، Product Offer، Store، Inventory و Order.
 - [ ] طراحی چرخه سبد خرید، سفارش مشتری، سفارش فروشگاهی، پرداخت، لغو و مرجوعی.
 - [ ] تعیین مدل میزبانی، SaaS/Local-Hybrid و رفتار Offline برای Business Management Suite.
-- [ ] تعیین قراردادهای POS–Inventory، Orders–Inventory و Inventory–Marketplace از طریق Service Interface، رویداد دامنه و وظایف پس‌زمینه.
+- [ ] تعیین قراردادهای POS–Inventory، Orders–Inventory و Inventory–تجربه Marketplace (از طریق لایه API/Composition) با Service Interface، رویداد دامنه و وظایف پس‌زمینه.
 - [ ] تعیین سیاست snapshot و تاریخچه برای سفارش‌ها و محاسبات مالی.
 - [ ] ثبت تصمیم‌های معماری مهم در دفتر تصمیمات یا ADR.
 
