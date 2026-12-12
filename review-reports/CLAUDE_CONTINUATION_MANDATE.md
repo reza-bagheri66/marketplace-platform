@@ -162,7 +162,7 @@ GitHub تنها مرجع رسمی اسناد پروژه است.
 
 نام پیشنهادی فایل گزارش:
 
-04-inter-module-dependencies-review.md
+03-inter-module-dependencies-review.md
 
 این نام برای **گزارش خروجی مرحله** است و با این فایل مأموریت تفاوت دارد.
 
