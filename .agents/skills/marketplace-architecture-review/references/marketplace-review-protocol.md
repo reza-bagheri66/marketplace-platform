@@ -37,12 +37,22 @@ If two sources conflict:
 
 ## 3. Architecture Foundation
 
-Approved foundation to verify against current decision records:
+The following items have different approval statuses. Verify each item's
+current status against authoritative project documents and explicit
+decision records before treating it as approved.
+
+Approved architectural foundation:
 - Django Modular Monolith.
-- PostgreSQL / PostGIS.
 - Explicit module data ownership.
 - Service Interface, Domain Event, and Background Task patterns where appropriate.
 - Staged implementation rather than premature microservices.
+
+Proposed or not yet formally approved:
+- PostgreSQL as the database technology.
+- PostGIS as the geospatial extension.
+
+Do not treat proposed technologies as approved decisions unless an
+authoritative decision record explicitly confirms their approval.
 
 ## 4. Important Domain Boundaries
 
