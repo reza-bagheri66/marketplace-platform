@@ -415,3 +415,53 @@ The P-series is distinct from K-01…K-13. These are cross-cutting design prereq
 - P-06: reservation owner is known (Inventory), but initiator and reservation point are unresolved.
 - P-07: conceptual ownership boundaries are known; state machine and shipment cardinality/grouping remain unresolved.
 - No new architecture decision is made here. These are working assessment findings for owner review.
+
+## 17. Independent assessment of Composition relationships C-01…C-12
+
+**Interpretation rule:** D-051 approves a shared API/Application Composition layer inside the Django Modular Monolith. It does not create a new Django app, data owner, or automatic mandatory dependency on every domain module. The C-series should be read as composition/use-case interactions, not as ordinary module-to-module domain dependency edges. Each relation must retain its scenario and evidence strength.
+
+| ID | Original relation | Independent assessment | Disposition / qualification |
+|---|---|---|---|
+| C-01 | Composition → pricing | Supported explicitly. pricing.md names the Marketplace experience as a consumer of valid price/discount results through Pricing and related module contracts. | Retain as an explicit composition interaction. Conditional on experiences/use cases that display or calculate prices; not every API request. |
+| C-02 | Composition → platform_promotions | Supported explicitly. platform_promotions.md states that the Marketplace experience applies/displays valid platform promotions through owner-module contracts and API/Application Composition. | Retain as an explicit, Marketplace-only interaction when a platform promotion applies. Pricing remains the calculation owner; Composition does not own promotion rules. |
+| C-03 | Composition → advertising | Supported explicitly and directionally. advertising.md says the Marketplace experience consumes valid campaigns/placements through owner-module contracts and API/Application Composition. The wording in ARCHITECTURE_DESIGN_SEQUENCE §5 places the contract in Advertising's dependencies, which is consistent with Advertising exposing a capability to be consumed by Composition; it does not establish the reverse direction. | Retain Composition → Advertising. Remove/close the alleged direction conflict; do not add Advertising → Composition as a domain dependency. Interaction is conditional on ad-enabled Marketplace surfaces. |
+| C-04 | Composition → search | Supported by the architecture sequence: Search identifies API/Composition and B2B experiences as consumers of search/retrieval. | Retain as a composition interaction for search-enabled experiences. Search remains owner of retrieval/indexing; Composition presents/combines results. |
+| C-05 | Composition → catalog | Supported for a specific coordinated workflow, not as a universal dependency. D-050 and the Catalog/Inventory documentation require an approved Catalog mapping for Marketplace publication; Inventory explicitly assigns coordination of this precondition to API/Application Composition. | Retain as scenario-specific orchestration: validate/use approved Catalog product mapping before online publication. Do not mark as mandatory for local-only Business Items or ordinary POS. |
+| C-06 | Composition → inventory | Supported for the same specific publication workflow. Inventory owns Business Item and stock truth; Composition coordinates the Catalog/Inventory/Commerce contracts for Marketplace publication. | Retain as scenario-specific orchestration, not a general requirement that every Composition request call Inventory. |
+| C-07 | Composition → commerce | Supported for the same workflow. Commerce owns Offer and online commercial availability; a valid Offer is part of the Marketplace publication path. | Retain as scenario-specific orchestration. Offer is not a prerequisite for physical POS sales (D-052). |
+| C-08 | Composition → catalog | Supported as a broader presentation/data-composition interaction by ARCHITECTURE_DESIGN_SEQUENCE §6.4, but it overlaps the same module pair as C-05 with a different stated purpose (displaying owner-held data rather than publication precondition). | Keep only if the graph explicitly distinguishes use-case/contract purpose. Otherwise merge into a single Composition–Catalog relation with multiple scenarios; do not count as a second independent dependency edge. |
+| C-09 | Composition → stores | Supported as a broad presentation interaction by ARCHITECTURE_DESIGN_SEQUENCE §6.4: client experiences combine owner-held store data through Composition. | Retain as a presentation interaction, but not a domain dependency and not mandatory for all endpoints. Stores remains owner of store/branch data. |
+| C-10 | Composition → commerce | Supported as a broad Offer-display interaction by ARCHITECTURE_DESIGN_SEQUENCE §6.4. It overlaps C-07's Commerce module pair but represents a different use case (Offer display vs publication orchestration). | Same treatment as C-08: merge by module pair unless the graph intentionally models distinct use-case edges and labels them clearly. |
+| C-11 | Composition → cart | Plausible from the client/API boundary and Cart's user-facing role, but the reviewed evidence does not explicitly define a Composition-to-Cart contract or say all Cart access must pass through this named layer. | Keep as an inferred API/use-case interaction only; downgrade confidence and do not call it a confirmed dependency. Confirm the intended API boundary in detailed design. |
+| C-12 | Composition → orders | Plausible from the client/API boundary and Orders' user-facing order/checkout workflows, but the reviewed evidence does not explicitly define a Composition-to-Orders contract or make this route mandatory. | Keep as an inferred API/use-case interaction only; downgrade confidence and do not call it a confirmed dependency. Confirm the intended API boundary in detailed design. |
+
+### C-series findings
+
+1. **No C-relation creates a new domain owner or Django app.** The Composition layer remains an interface/orchestration boundary under D-051.
+2. **C-01…C-04 have explicit evidence** for the relevant Marketplace experiences, with scenario qualifications. C-03's supposed reverse-direction conflict is a reading error: Advertising exposes its capability; Composition consumes it.
+3. **C-05…C-07 are a single coordinated publication scenario** spanning Catalog, Inventory, and Commerce. They are not three unconditional dependencies of the whole Composition layer.
+4. **C-08 and C-10 overlap the module pairs in C-05 and C-07.** They can remain separate only if the graph explicitly represents distinct use cases/contracts; otherwise consolidate each module pair and list the separate scenarios under it. This is a graph-modeling choice, not a new architecture decision.
+5. **C-09 is a supported presentation interaction** with Stores data, but its exact endpoint/use-case contracts remain for detailed design.
+6. **C-11 and C-12 remain inferences.** A shared API boundary makes them plausible, but the reviewed sources do not prove the specific mandatory edges. They should not be counted among confirmed relationships.
+7. These findings do not authorize a new API technology, folder layout, Django app, service contract, or direct database access. Those remain governed by D-051 and detailed design.
+
+### C-series source blob SHAs
+
+| Source path | Blob SHA |
+|---|---|
+| review-reports/06-module-dependency-graph-review.md | aae1674a88035731933996897d9ac98fb83b0cfc |
+| docs/DECISIONS.md | 40a4462b7d1e9df26418182b56ab045ca82eff09 |
+| docs/ARCHITECTURE.md | fe9bfec4acfd9e8e118aba21fdf30f3ed1622030 |
+| docs/ARCHITECTURE_DESIGN_SEQUENCE.md | 9393e68b3da327eef7e498a3cb43b4c2548e691d |
+| app-docs/pricing.md | 9872647094d41c381b3dba55afcb4e40d8070f6b |
+| app-docs/platform_promotions.md | d82dcb22f1bb1deb85dcc22834c528c899b3cef3 |
+| app-docs/advertising.md | 8c7bf4f419f3d6ebe5e0d249ed6516545b466d2e |
+| app-docs/search.md | d4085c4524ef0b9e2a57eb1b75cc9ff80c396326 |
+| app-docs/catalog.md | fdd0bcbb06d5d81fc055d7bfec12cc5c956f6903 |
+| app-docs/inventory.md | 952d554b8f5fb8ad447a8df1bba9aa7e8f9b7b8c |
+| app-docs/commerce.md | 7eb94a834e3c3e10b3ad070c015b04323420dfe4 |
+| app-docs/stores.md | 65145f821e927ab475c8b492f804158daea4a98c |
+| app-docs/cart.md | 519d93f4e51592a88d6ae8343ec2879681b9acc7 |
+| app-docs/orders.md | 634306158852f2ae9d8c06afd27fe7e2846f1e62 |
+
+**Status:** This section is a provisional independent assessment on the working branch. It does not amend the original AUDIT-06 report, main, or any approved architecture decision.
