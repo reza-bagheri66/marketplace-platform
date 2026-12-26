@@ -258,3 +258,41 @@ Additional documents already opened during the same review include `app-docs/acc
 ### Batch 4 disposition
 
 **10/10 relationships are supported** at the documented domain-interaction level. Three classifications need explicit qualification in the final graph/report: E-099 is limited to courier/transport obligations; E-118 is conditional on business/store/branch context; E-119 is optional for local-only Business Items but required to link an item for Marketplace listing. E-121 is a core integration contract for the integrated POS + Inventory product. No new architecture decision is made.
+
+
+## 13. Revalidation batch 5 — next 10 confirmed relationships
+
+**Review method:** Re-read both source documents for each relationship on the working branch. This batch found two material overstatements in the original “confirmed” set: E-123 and E-135 do not establish direct edges in the dependency graph. A domain concept may be financially or operationally related without being a direct module dependency.
+
+| ID | Relationship | Outcome | Evidence and qualification |
+|---|---|---|---|
+| E-122 | pos → pricing | Supported | `pos.md` identifies Pricing as the source of valid in-person sale prices/discount results and requires POS to preserve the accepted price in the sale Snapshot; `pricing.md` explicitly lists POS as a consumer of in-person pricing results. This is a direct domain dependency for POS sale calculation. |
+| E-123 | pos → store_promotion | **Direct edge not supported; mediated path identified** | `pos.md` states POS obtains price and permitted discount results from Pricing. `pricing.md` says Pricing consumes valid seller-promotion rules from Store Promotion, while `store_promotion.md` says POS consumes permitted discounts and Pricing executes calculation. The documented path is POS → Pricing → Store Promotion; it does not establish a direct POS → Store Promotion dependency. Preserve the business relationship, but remove/downgrade E-123 as a direct graph edge unless a distinct direct contract is later documented. |
+| E-124 | pos → organizations | Supported | `pos.md` says POS does not own organization identity/membership and relies on organizational membership/permissions for operational access; `organizations.md` explicitly lists POS as a consumer of organization identifiers and membership/permission contracts. This is an access-control dependency, not ownership of membership by POS. |
+| E-125 | pos → measurement | Supported | `pos.md` consumes valid units/conversions for in-person sale quantities; `measurement.md` explicitly states POS uses the standard measurement contract and must not duplicate standard units or conversion logic. |
+| E-127 | pos → stores | Supported, optional Marketplace/store-context scenario | `pos.md` says Business Management Suite can operate without Marketplace membership and that POS/Inventory use store/branch identifiers only when connected to Marketplace; `stores.md` confirms it owns store/branch operational records and POS consumes their identifiers/contracts for configuration and in-person operations. Do not model this as mandatory for standalone local business use. |
+| E-133 | platform_accounting → returns | Supported, conditional on platform-company accounting impact | `platform_accounting.md` §4.3 says valid Orders/Returns information may be consumed through contracts as input to financial calculations and accounting entries; `returns.md` confirms Returns owns the return decision/workflow while platform_accounting records only the platform company's accounting effects. This edge applies only where a return creates an accounting effect belonging to the platform; it does not transfer return workflow ownership. |
+| E-135 | platform_accounting → platform_promotions | **Direct edge not established; source data is mediated** | `platform_promotions.md` owns platform-funded campaigns and requires the platform-funded share to be identified in the order calculation/Snapshot. `platform_accounting.md` records platform-company accounting effects from valid source data and explicitly says it does not own campaigns or access Platform Promotions' internal data directly. The reviewed evidence points to accounting consuming the financial effect from transaction/order source data, not a proven direct dependency on the campaign module. Retain the conceptual financial relationship, but do not count E-135 as a confirmed direct edge without a documented direct contract. |
+| E-140 | logistics → stores | Supported | `logistics.md` consumes operational store/branch and pickup/drop-off point information; `stores.md` explicitly provides pickup/delivery point data for Logistics. Stores owns location records; Logistics owns physical transport operations. |
+| E-141 | logistics → accounts | Supported | `logistics.md` consumes courier identity/account references while owning only the operational courier profile and mission readiness; `accounts.md` owns person identity and user account. Logistics must use the Accounts contract rather than duplicate identity data. |
+| E-142 | logistics → organizations | Supported, conditional on fleet-affiliated courier | `organizations.md` says an independent courier does not require organizational membership, while a courier working through a transport company/fleet is connected through Membership; `logistics.md` consumes organizational membership references where applicable. This is a valid conditional edge, not a universal prerequisite for every courier. |
+
+### Batch 5 source blob SHAs
+
+| Source path | Blob SHA |
+|---|---|
+| `app-docs/pos.md` | `251f43de2956ec1f7719989f09cc8f38119a20bd` |
+| `app-docs/pricing.md` | `9872647094d41c381b3dba55afcb4e40d8070f6b` |
+| `app-docs/store_promotion.md` | `b3f95f39265edee0a143a02880a7c4722d7aeee9` |
+| `app-docs/organizations.md` | `ecd8ea0abd29281ae01ee97b93a519662f34e884` |
+| `app-docs/measurement.md` | `350ce9f0b3bf38c28f3a52b8d8fe942c402d4a0f` |
+| `app-docs/stores.md` | `65145f821e927ab475c8b492f804158daea4a98c` |
+| `app-docs/platform_accounting.md` | `dea10100ee5d886aba4df47d44d1f33407c45d95` |
+| `app-docs/returns.md` | `bca30275546e60cb39db094120ec326d65480c22` |
+| `app-docs/platform_promotions.md` | `d82dcb22f1bb1deb85dcc22834c528c899b3cef3` |
+| `app-docs/logistics.md` | `1a5bfbcb1549fbeafddb405f16e0e5e335d3b781` |
+| `app-docs/accounts.md` | `ecdffbd031ba68141a93c9c60312278d773d700d` |
+
+### Batch 5 disposition
+
+**8/10 relationships are supported as direct or explicitly conditional domain dependencies.** E-123 and E-135 are not validated as direct edges: E-123 is mediated through Pricing; E-135's accounting effect is evidenced through transaction/order source data rather than direct access to Platform Promotions. These two rows require graph/report reclassification, not a new architecture decision. E-127 and E-142 are conditional and must not be presented as universal mandatory dependencies.
