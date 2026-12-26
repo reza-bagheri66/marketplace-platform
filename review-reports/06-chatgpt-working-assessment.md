@@ -2,7 +2,7 @@
 
 > **وضعیت تاریخی:** محتوای ارزیابی، بازاعتبارسنجی ۵۴ رابطه، K/P/C/U، اصلاحات Codex و نتیجه مالک در `06-audit-final-report.md` ادغام شده است. این فایل برای ردیابی تاریخچه حفظ شده و دیگر مرجع جاری یا مستقل AUDIT-06 نیست.
 
-> **Status:** Historical working assessment; use `review-reports/06-audit-final-report.md` as the sole current AUDIT-06 reference.
+> **Status:** Historical working assessment. The integrated final report is the sole current AUDIT-06 reference; the accepted initial outputs were merged through PR #113 on 2026-12-26.
 > **Last updated:** 2026-12-26
 > **Working branch:** `audit-06-working-notes`
 > **Base branch / starting commit:** `main` at `8ad69e156988110b8da5b637450eb4f4f19671d3`
@@ -636,4 +636,4 @@ The owner explicitly approved the following on 2026-12-26:
 - Accept the corrected 169-row graph and the assessment report as the AUDIT-06 output, subject to the limitations and conditions in this section.
 - Begin AUDIT-07 on the separate `audit-07-working-notes` branch.
 
-This approval does **not** authorize merging AUDIT-06 into `main`. The merge remains a separate action requiring explicit owner authorization after the final PR review. Until then, the accepted AUDIT-06 deliverables remain on `audit-06-working-notes`, and `main` remains unchanged.
+After accepting the AUDIT-06 deliverables, the owner separately authorized merging PR #113. PR #113 was merged into `main` on 2026-12-26 with commit `dc5a92224655cd38e4aa3a83cd6705e5faf91ac0`. The later integrated final report is being reviewed separately on `audit-06-final-report-working` and has not yet been merged into `main`.
