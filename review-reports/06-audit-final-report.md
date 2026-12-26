@@ -1491,7 +1491,7 @@ These are graph-theoretic results only. They do not prove an architectural cycle
 
 **Count reconciliation:** 2 + 4 + 1 + 1 + 1 + 2 + 4 + 2 + 3 + 1 + 6 = 27 U items. U-08 and U-14/U-15 carry explicit “possible/inferred consumer” qualifications. No U item was promoted to a confirmed graph edge and no provider was invented.
 
-#### ۱۰.۷ وضعیت نهایی U-series
+### ۱۰.۷ وضعیت نهایی U-series
 
 - U-01…U-11: delivery and financial-policy topics; they need decomposition into separate concepts before provider ownership can be decided.
 - U-12…U-17: product/offer identity and mapping topics; they are central to Marketplace listing and inventory consistency, but mapping ownership and record shape remain open.
