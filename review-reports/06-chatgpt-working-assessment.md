@@ -1,8 +1,8 @@
 # AUDIT-06 — ChatGPT Working Assessment (Non-authoritative)
 
-> **وضعیت تاریخی:** محتوای ارزیابی، بازاعتبارسنجی ۵۴ رابطه، K/P/C/U، اصلاحات Codex و نتیجه مالک در `06-audit-final-report.md` ادغام شده است. این فایل برای ردیابی تاریخچه حفظ شده و دیگر مرجع جاری یا مستقل AUDIT-06 نیست.
+> **وضعیت:** منبع ارزیابی و بازاعتبارسنجی؛ محتوای آن در پیش‌نویس `06-audit-final-report.md` ادغام شده است. تا تأیید پیش‌نویس، این فایل برای ردیابی منبع حفظ می‌شود؛ پس از تأیید، سند تاریخی و غیرمرجع خواهد بود.
 
-> **Status:** Historical working assessment. The integrated final report is the sole current AUDIT-06 reference; the accepted initial outputs were merged through PR #113 on 2026-12-26.
+> **Status:** Source assessment for the integrated final-report draft. The accepted initial outputs were merged through PR #113 on 2026-12-26; this file remains a traceability source until the owner approves the integrated draft.
 > **Last updated:** 2026-12-26
 > **Working branch:** `audit-06-working-notes`
 > **Base branch / starting commit:** `main` at `8ad69e156988110b8da5b637450eb4f4f19671d3`
