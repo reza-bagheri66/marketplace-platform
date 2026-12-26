@@ -540,6 +540,78 @@ These are graph-theoretic results only. They do not prove an architectural cycle
 - `app-docs/platform_accounting.md` blob SHA: `dea10100ee5d886aba4df47d44d1f33407c45d95`
 - `app-docs/platform_promotions.md` blob SHA: `d82dcb22f1bb1deb85dcc22834c528c899b3cef3`
 - Corrected graph report: `review-reports/06-module-dependency-graph-review.md`
-- Final corrected graph blob SHA after read-back: `32a33a4e42ec7a6e25af22b37a59aca603f2bc70`
+- Final corrected graph blob SHA after read-back: `9abd8eb98989740812176689b8bfda99ce2f8208`
 
 **Disposition:** The two unsupported direct edges have been removed from the working graph, and all dependent counts, Mermaid views, adjacency tables, module degrees, and SCC cuts have been recalculated. This resolves the identified structural/semantic discrepancy for E-123 and E-135. The graph remains provisional pending the remaining owner-level AUDIT-06 assessment; AUDIT-07 has not started. `main` remains untouched.
+
+
+## 19. Classification of U-01…U-27 — unresolved consumers, not graph edges
+
+**Interpretation:** U-01…U-27 are unresolved consumer-side requirements or references whose provider/owner is not established by the cited material. They are not confirmed module-to-module edges and must not be added to the 170-edge matrix merely to complete the picture.
+
+| U IDs | Theme | Classification | Open point / safe treatment |
+|---|---|---|---|
+| U-01…U-02 | Seller delivery policy / delivery eligibility | Shared business concept with unresolved provider | Separate seller policy/eligibility from delivery execution. Do not assign ownership to Stores, Logistics, or another module without evidence. |
+| U-03…U-06 | Delivery-fee quote and its use in cart, price, order snapshot, and return/refund | Cross-module commercial/financial workflow, not one generic dependency | Distinguish quote/calculation, presentation in Cart, accepted amount in Order Snapshot, and refund treatment in Returns. Owner of the quote/rule and calculation path remains open. |
+| U-07 | Rule determining who pays delivery cost | Financial policy/obligation question | Settlements consumes/maintains obligations, but that does not prove it owns the business payer rule. Keep rule ownership open. |
+| U-08 | Possible Payments consumption for pre-shipment collection | Unconfirmed possible consumer | The source labels Payments as a possible consumer only. Do not create a Payments edge or assume pre-shipment collection is required. |
+| U-09 | Commission, fees, and deductions policy | Unresolved commercial/financial rule ownership | Separate rate/eligibility policy from obligation calculation, collection, and accounting treatment. No owner is established by this U item. |
+| U-10…U-11 | Platform logistics margin/subsidy and its financial treatment | Cross-domain financial concept spanning Settlements and Platform Accounting | Distinguish operational/commercial calculation, settlement obligation, and platform-company accounting effect. Do not infer a direct Settlements ↔ Platform Accounting contract beyond already documented edges. |
+| U-12…U-15 | Offer ↔ Business Item mapping | Unresolved identity/mapping model | Commerce and Inventory are the principal domains named, but mapping owner, key, cardinality, and lifecycle are open. U-14 (Orders) and U-15 (Search) are explicitly inferred consumers, not confirmed provider edges. |
+| U-16…U-17 | Business Item ↔ Catalog product mapping record | Unresolved cross-module reference/association | Inventory owns Business Item and Catalog owns public product identity; the mapping record's owner, target level (Product/Variant), and revision semantics remain open. |
+| U-18…U-20 | Online-sales authorization, Marketplace connection/activation, and public store registration/publication | Three related but distinct state concepts | Do not collapse into one generic “Marketplace status” or assign all ownership to Verification, Stores, or Commerce. Eligibility/license, connection state, and public publication require separate definitions. |
+| U-21 | Business service/license request record | Unresolved application/case concept | Distinguish a request/application record from the approval/eligibility result and from the actual online-sales authorization. Provider/owner remains open. |
+| U-22…U-27 | Platform staff identity and authorization | One cross-cutting access-control model referenced by six modules | This is not six separate dependencies or six providers. Define staff identity source, role/permission ownership, scope/delegation, and auditability separately from customer Accounts and business Organization membership. Module-local permissions remain distinct unless a shared model is approved. |
+
+**Count reconciliation:** 2 + 4 + 1 + 1 + 1 + 2 + 4 + 2 + 3 + 1 + 6 = 27 U items. U-08 and U-14/U-15 carry explicit “possible/inferred consumer” qualifications. No U item was promoted to a confirmed graph edge and no provider was invented.
+
+### 19.1 U-series disposition
+
+- U-01…U-11: delivery and financial-policy topics; they need decomposition into separate concepts before provider ownership can be decided.
+- U-12…U-17: product/offer identity and mapping topics; they are central to Marketplace listing and inventory consistency, but mapping ownership and record shape remain open.
+- U-18…U-21: authorization, activation, publication, and application concepts; they must not be conflated.
+- U-22…U-27: shared platform-staff authorization question; not six independent edges.
+- This classification closes the structural task of categorizing the U-series for AUDIT-06. It does not resolve the business/architecture questions, which remain inputs to the relevant later design/audit stages.
+
+## 20. Consolidated AUDIT-06 owner assessment — recommendation pending owner approval
+
+### 20.1 Work completed
+
+1. Revalidated all 54 relationships labelled “confirmed” in six batches against consumer/provider module documents. Two were not supported as direct edges (E-123 and E-135) and were removed from the corrected graph after the owner's explicit approval.
+2. Reviewed K-01…K-13 and separated conceptual associations from module dependencies; K-12 and K-13 require decomposition.
+3. Reviewed P-01…P-07 and recorded which concepts are partly resolved versus still open.
+4. Reviewed C-01…C-12. C-01…C-10 are supported with scenario qualifications or overlap notes; C-11 and C-12 remain inferred/plausible interactions, not confirmed dependencies.
+5. Recalculated the corrected graph structure: 170 relationship rows, 168 unique directed pairs, two intentional parallel pairs, five Mermaid views, adjacency tables, module degrees, and three SCC cuts.
+6. Classified all 27 U items without inventing providers.
+7. Corrected stale report metadata and graph-view totals; the latest graph report was fetched again and its content/SHA verified.
+
+### 20.2 Material limitations and residual risks
+
+- The original Claude report did not fully reopen all 29 module documents during AUDIT-06. The independent revalidation covered all 54 rows labelled confirmed, but did not independently reopen every source for all 97 one-sided documented rows. Those 97 retain their inherited evidence classification and should not be described as fully revalidated in this pass.
+- The 21 hypothesis rows remain hypotheses. E-168 and E-172…E-175 in particular must not be interpreted as established event contracts.
+- The U-series remains unresolved by design; classification is complete, provider ownership is not.
+- K/P questions concerning Offer/Business Item/Catalog mapping, authorization/connection, platform staff access, local/central synchronization, delivery financial policy, reservation initiation, and order/Shipment cardinality remain open.
+- SCC membership is a graph-theoretic result, not proof of an architectural cycle or a violation. Resolving cycles belongs to AUDIT-07.
+- No API, schema, event payload, transaction boundary, technology, module boundary, or implementation sequence has been approved by this assessment.
+
+### 20.3 Recommended disposition
+
+**Recommendation: PASS WITH CONDITIONS for the AUDIT-06 graph-synthesis deliverable; not unconditional architecture approval.**
+
+Conditions:
+1. Accept the corrected 170-row graph only as a traceable working dependency map, not as a final approved architecture or a claim that every edge is fully revalidated.
+2. Preserve all one-sided, hypothesis, conditional, and unresolved labels and qualifications.
+3. Keep U-01…U-27 outside the module-edge matrix until a provider/owner is evidenced and explicitly approved.
+4. Keep C-11/C-12 as plausible Composition interactions rather than confirmed module dependencies.
+5. Carry unresolved P-series and graph-cycle questions into their designated later stages; do not solve them by editing AUDIT-06.
+6. Before formal closure, the owner may request one additional read-only Codex cross-check of the corrected report against all 29 current module documents. This is a recommended confidence check, not a prerequisite imposed by the original AUDIT-06 mandate.
+
+### 20.4 Owner decision required
+
+This recommendation is not the owner's approval. The following remain unapproved until explicitly confirmed:
+- Accept AUDIT-06 as **PASS WITH CONDITIONS** and close the stage.
+- Approve the corrected graph/report as the accepted AUDIT-06 output.
+- Permit AUDIT-07 to begin.
+- Decide whether to run the optional read-only Codex cross-check first.
+
+Until then, the working branch remains separate, `main` remains untouched, and AUDIT-07 remains blocked.
