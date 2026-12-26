@@ -322,3 +322,48 @@ Additional documents already opened during the same review include `app-docs/acc
 All 4 rows are supported at the domain-interaction level. E-143 and E-145 are conditional/scenario-based; E-145's operational trigger and stock-effect contract remain open. E-161 is an optional case-referral relationship, not transfer of financial ownership to Support.
 
 **Confirmed-row revalidation complete: 54/54 rows reviewed across six batches.** This does not mean all 54 are accepted as direct graph edges: E-123 and E-135 were found to be unsupported as direct dependencies and require reclassification; conditional and mediated relationships must retain their qualifications. The next step is a consolidated reconciliation of the 54 rows against the graph, plus separate completion of K-01..K-13, C-01..C-12, unknown U-xx relations, and structural graph checks. No owner decision or official architecture change is implied by this working assessment.
+
+
+## 15. Independent assessment of conceptual relationships K-01…K-13
+
+**Scope and interpretation:** The K-series in the Claude report is placed in a conceptual view, not the module dependency matrix. Revalidation confirms that these entries are not all “prerequisites” in the architectural/dependency sense. Most are relationships between domain concepts/entities. They must not be counted as module-to-module dependency edges or used to infer Django app boundaries. The separate P-01…P-07 list in the report is the actual list of conceptual prerequisites/open design topics.
+
+| ID | Conceptual relationship | Independent assessment | Remaining uncertainty / correction |
+|---|---|---|---|
+| K-01 | Offer ↔ Catalog Product/Variant | Valid conceptual association for Marketplace listing; not proven as a direct Offer→CatalogVariant record. The online path requires an approved Catalog product, while the Business Item also has its own Catalog association. | Exact reference path, target level (Product vs Variant), cardinality, and snapshot/revision pinning remain open. Do not depict a definitive direct foreign-key-like edge. |
+| K-02 | Offer ↔ Business Item | Valid business relationship in the Marketplace online-sale path, but the mapping is explicitly unresolved. | Owner, identifier/key, cardinality, and whether the relationship is persisted by Commerce, Inventory, or coordinated elsewhere remain open. Keep as an unresolved mapping, not a confirmed dependency. |
+| K-03 | Business Item ↔ Catalog Product | Confirmed optional mapping. Inventory owns the Business Item; Catalog owns public product identity. A local-only Business Item may exist without Catalog mapping; Marketplace listing requires mapping to an approved Catalog product. | Exact mapping record/ownership and variant-level precision remain open. |
+| K-04 | Reservation ↔ Business Item | Confirmed domain relationship owned by Inventory. Reservation concerns the Business Item's stock, not an Offer-owned stock record. | Initiator, reservation point, lifecycle timing, idempotency, and orchestration between Cart/Orders/Commerce/Inventory remain open. |
+| K-05 | Store Order ↔ Customer Order | Confirmed structural relationship: Store Orders are the seller-specific components of a Customer Order. | Exact aggregate/data representation and lifecycle coordination are design details; do not infer a finalized schema. |
+| K-06 | Shipment ↔ Store Order | Confirmed conceptual association: Logistics creates/owns shipment commitments for the seller-side fulfillment of an order. | One-to-one vs one-to-many cardinality and split/partial-shipment rules remain open. |
+| K-07 | Mission ↔ Shipment | Confirmed grouping concept: a Mission may group multiple Shipments for operational execution. | Grouping constraints, compatibility rules, creation timing, and whether a Shipment can be regrouped/reassigned remain open. |
+| K-08 | Assignment ↔ Mission | Confirmed relationship: Assignment records a courier's acceptance/assignment to a Mission. Assignment is distinct from the Mission and is not proof of physical pickup. | Assignment cardinality, reassignment, competing acceptance, and state machine remain design topics. |
+| K-09 | Custody ↔ Shipment | Confirmed conceptual association: Custody records physical possession/responsibility evidence in the shipment journey. | Exact aggregate linkage and event cardinality need detailed design. Custody evidence must not be conflated with inventory movement; Logistics explicitly says pickup/Custody alone does not change stock. |
+| K-10 | Payment Transaction ↔ Customer Order | Confirmed business association: Payments manages transactions whose subject may be a Marketplace order; Orders retains the order and payment references/status coordination. | Multi-store order/payment structure, one-to-many attempts, split/combined transactions, and parent-vs-store-order reference model remain open. |
+| K-11 | Settlement Obligation ↔ Store Order / return result / delivery | Confirmed that obligations can be based on valid commercial/order, return, and delivery facts. | The original single edge to Store Order is incomplete. Represent separate source relationships to order/seller obligation, approved return financial effect, and delivery/courier performance as applicable. Settlements owns the obligation; source modules retain their domain facts. |
+| K-12 | Service permit / Marketplace connection state | The grouped concept is not sufficiently defined and has no confirmed single owner. Evidence distinguishes at least the online-selling authorization/eligibility, actual Marketplace connection state, and Advertising availability after connection. | Split the concepts and resolve U-18…U-21 individually. Do not create a generic Permit entity or assign it to Verification/Stores/Commerce without an explicit owner decision. |
+| K-13 | Delivery policy / fee quote / payer rule / delivery remuneration | The grouped node combines distinct concepts and is not a valid single domain entity. Existing U-01…U-08 and U-10…U-11 indicate multiple consumers/providers and unresolved ownership. | Separate seller delivery policy/eligibility, delivery-fee calculation/quote, quote/order Snapshot, payer rule/financial obligation, actual collection/payment flow, and courier remuneration. D-009 establishes that delivery fee collected from customer/seller and courier remuneration are distinct amounts; it does not settle all owners or calculation rules. |
+
+### Key evidence and source blob SHAs
+
+| Source path | Blob SHA |
+|---|---|
+| `app-docs/commerce.md` | `7eb94a834e3c3e10b3ad070c015b04323420dfe4` |
+| `app-docs/catalog.md` | `fdd0bcbb06d5d81fc055d7bfec12cc5c956f6903` |
+| `app-docs/inventory.md` | `952d554b8f5fb8ad447a8df1bba9aa7e8f9b7b8c` |
+| `app-docs/orders.md` | `634306158852f2ae9d8c06afd27fe7e2846f1e62` |
+| `app-docs/logistics.md` | `1a5bfbcb1549fbeafddb405f16e0e5e335d3b781` |
+| `app-docs/payments.md` | `9c12fc8f0135442654371568bb06a64f5d795014` |
+| `app-docs/settlements.md` | `8de4f6291c46a51a713a5bccf00b5f0999ea07e3` |
+| `app-docs/returns.md` | `bca30275546e60cb39db094120ec326d65480c22` |
+| `app-docs/pricing.md` | `9872647094d41c381b3dba55afcb4e40d8070f6b` |
+| `docs/DECISIONS.md` | `40a4462b7d1e9df26418182b56ab045ca82eff09` |
+| `docs/ARCHITECTURE_DESIGN_SEQUENCE.md` | `9393e68b3da327eef7e498a3cb43b4c2548e691d` |
+| `review-reports/06-module-dependency-graph-review.md` | `aae1674a88035731933996897d9ac98fb83b0cfc` |
+
+### K-series disposition
+
+- K-01…K-11: retain as conceptual domain relationships, with the qualifications and open cardinalities above; do not count them as module dependency edges.
+- K-12 and K-13: split into separately defined concepts and unresolved ownership/contract questions; do not retain either as a single generic node/edge.
+- The report's actual prerequisite questions P-01…P-07 should be handled separately from K-01…K-13. Several K relationships are evidence relevant to P-01, P-05, P-06 and P-07, but they are not themselves the prerequisite list.
+- No new architecture decision is made here. This is a working assessment for owner review only.
