@@ -367,3 +367,51 @@ All 4 rows are supported at the domain-interaction level. E-143 and E-145 are co
 - K-12 and K-13: split into separately defined concepts and unresolved ownership/contract questions; do not retain either as a single generic node/edge.
 - The report's actual prerequisite questions P-01…P-07 should be handled separately from K-01…K-13. Several K relationships are evidence relevant to P-01, P-05, P-06 and P-07, but they are not themselves the prerequisite list.
 - No new architecture decision is made here. This is a working assessment for owner review only.
+
+
+## 16. Independent assessment of conceptual prerequisites P-01…P-07
+
+The P-series is distinct from K-01…K-13. These are cross-cutting design prerequisites/open questions, not module dependency edges. Their value is to identify which contracts or workflows cannot be finalized until a shared concept is clarified.
+
+| ID | Prerequisite | Independent assessment | Status / next clarification |
+|---|---|---|---|
+| P-01 | Identity/mapping model for Business Item, Offer, and Catalog product | Valid and important prerequisite for online listing, search, checkout, inventory availability, and price/promotion eligibility. D-052 establishes the channel rules: Business Item can exist independently; Marketplace listing requires an approved Catalog mapping and a valid Offer. | **Partially resolved.** Business Item and Offer ownership is clear (Inventory and Commerce respectively); Catalog owns public product identity. The persisted mapping, key/owner, Product vs Variant target, cardinality, and snapshot/revision semantics remain open (U-12…U-17). |
+| P-02 | Service permission / Marketplace connection | Valid prerequisite for enabling Marketplace-only capabilities, but the phrase combines distinct states. D-047/D-050 distinguish the additional online-selling authorization from local business operations; D-036 makes Advertising access conditional on a valid Marketplace connection. | **Open; must be decomposed.** Distinguish business eligibility/online-sales authorization, actual connection/activation state, store public-registration/publication state, and feature-specific access such as Advertising. U-18…U-21 do not establish one owner or one record. Do not assign all of these to Verification, Stores, Commerce, or Organizations without an owner decision. |
+| P-03 | Platform staff identity and authorization model | Valid cross-cutting prerequisite for privileged operations in Catalog, Verification, Support, Audit, Promotions, and Advertising. It is distinct from customer identity and from business-organization Membership/roles. Existing module-local roles/permissions and legacy Django staff flags do not establish a single approved platform-staff model. | **Open.** Define staff identity source, role/permission ownership, scope/delegation, module-local policy boundaries, and auditability. U-22…U-27 remain unresolved; do not assume Organizations owns platform staff authorization. |
+| P-04 | Local/central data boundary and inventory source of truth | Valid prerequisite for integration and synchronization contracts between local POS/Inventory and central Marketplace capabilities. D-047 and D-048 already approve the high-level boundary: local operational continuity for both business types; local-only Inventory for physical-only businesses; central services for shared identity/organization/measurement/pricing; selective synchronization after online authorization. | **High-level decision approved; technical design open.** Remaining items include exact replicated data, authoritative fields per context, synchronization direction, offline behavior, conflict handling, versioning, and reservation consistency. This is not a reason to make POS/Inventory depend on live central responses for every local operation. |
+| P-05 | Delivery concepts: seller policy, fee quote, payer rule, courier remuneration | Valid prerequisite, but the original label is too compressed. U-01…U-08 and U-10/U-11 concern different consumers/providers and should not be represented as one delivery dependency. | **Partially resolved.** D-009 confirms that the delivery fee is collected from the customer or seller before transport according to scenario, while courier remuneration is paid by the platform after confirmed final delivery; these are distinct amounts. Seller delivery policy/eligibility, quote calculation, quote Snapshot, payer determination, collection/payment transaction, refund treatment, and courier remuneration calculation/obligation require separate ownership and contracts. |
+| P-06 | Reservation point and initiator | Valid prerequisite for checkout/order/inventory consistency. Inventory owns reservation and stock truth; Cart checks availability before checkout; Orders coordinates reservation/release through a contract. Commerce consumes availability and reservation capabilities but does not own stock. | **Open.** Identify the authoritative initiator, reservation timing (cart/checkout/order acceptance/payment), expiry/release rules, idempotency, partial fulfillment, and failure compensation. Do not infer Cart owns reservation merely because it checks availability. |
+| P-07 | Order state machine and Shipment/Store Order relationship | Valid prerequisite for the fulfillment workflow. Orders owns Customer Order and Store Order lifecycles; Logistics owns Shipment, Mission, Assignment, and Custody/physical delivery evidence. | **Partially resolved.** Customer Order and Store Order are distinct; Shipment/Mission/Assignment/Custody are distinct. D-006 explicitly leaves Shipment-to-Store-Order cardinality, multiple Shipments, Mission grouping, and failure/stop/cancel effects on order lifecycle open. Define the state ownership and cross-module events before finalizing E-086/E-139 and fulfillment sequence. |
+
+### P-series source blob SHAs
+
+| Source path | Blob SHA |
+|---|---|
+| app-docs/accounts.md | ecdffbd031ba68141a93c9c60312278d773d700d |
+| app-docs/organizations.md | ecd8ea0abd29281ae01ee97b93a519662f34e884 |
+| app-docs/platform_promotions.md | d82dcb22f1bb1deb85dcc22834c528c899b3cef3 |
+| app-docs/advertising.md | 8c7bf4f419f3d6ebe5e0d249ed6516545b466d2e |
+| app-docs/support.md | dc858e984844c236745d532c670458f22a310148 |
+| app-docs/audit.md | 0cff0191d9a23b202afbaa20bdde572c589169e9 |
+| app-docs/verification.md | 648a59f0fc81e16f5ea58367af2da05fe9239b90 |
+| app-docs/pos.md | 251f43de2956ec1f7719989f09cc8f38119a20bd |
+| app-docs/cart.md | 519d93f4e51592a88d6ae8343ec2879681b9acc7 |
+| app-docs/measurement.md | 350ce9f0b3bf38c28f3a52b8d8fe942c402d4a0f |
+| app-docs/commerce.md | 7eb94a834e3c3e10b3ad070c015b04323420dfe4 |
+| app-docs/inventory.md | 952d554b8f5fb8ad447a8df1bba9aa7e8f9b7b8c |
+| app-docs/orders.md | 634306158852f2ae9d8c06afd27fe7e2846f1e62 |
+| app-docs/logistics.md | 1a5bfbcb1549fbeafddb405f16e0e5e335d3b781 |
+| app-docs/payments.md | 9c12fc8f0135442654371568bb06a64f5d795014 |
+| app-docs/settlements.md | 8de4f6291c46a51a713a5bccf00b5f0999ea07e3 |
+| app-docs/returns.md | bca30275546e60cb39db094120ec326d65480c22 |
+| app-docs/pricing.md | 9872647094d41c381b3dba55afcb4e40d8070f6b |
+| docs/DECISIONS.md | 40a4462b7d1e9df26418182b56ab045ca82eff09 |
+
+### P-series disposition
+
+- P-01 and P-05: partially resolved at domain level; detailed mapping/ownership/contracts remain open.
+- P-02 and P-03: unresolved cross-cutting ownership and authorization questions.
+- P-04: high-level boundary is already approved by D-047/D-048; technical synchronization design remains open.
+- P-06: reservation owner is known (Inventory), but initiator and reservation point are unresolved.
+- P-07: conceptual ownership boundaries are known; state machine and shipment cardinality/grouping remain unresolved.
+- No new architecture decision is made here. These are working assessment findings for owner review.
