@@ -465,3 +465,76 @@ The P-series is distinct from K-01…K-13. These are cross-cutting design prereq
 | app-docs/orders.md | 634306158852f2ae9d8c06afd27fe7e2846f1e62 |
 
 **Status:** This section is a provisional independent assessment on the working branch. It does not amend the original AUDIT-06 report, main, or any approved architecture decision.
+
+## 18. Structural integrity recheck of the AUDIT-06 graph
+
+**Source:** `review-reports/06-module-dependency-graph-review.md`, blob SHA `aae1674a88035731933996897d9ac98fb83b0cfc`. The matrix and graph views were parsed independently from the current source file; counts below are recalculated, not copied from the report.
+
+### 18.1 Matrix counts and node coverage
+
+| Check | Independent result | Assessment |
+|---|---:|---|
+| Matrix relationship rows | 172 | Matches report |
+| Unique directed module pairs | 170 | Matches report |
+| Parallel pair: `commerce → inventory` | E-045 and E-170 | Correctly retained as two distinct relationships |
+| Parallel pair: `cart → inventory` | E-070 and E-171 | Correctly retained as two distinct relationships |
+| Other duplicated directed pairs | 0 | No others found |
+| Relation types | 81 required + 52 optional/scenario + 30 shared infrastructure + 9 unknown/disputed | Sum = 172; matches |
+| Evidence statuses | 54 confirmed + 97 one-sided + 21 hypotheses | Sum = 172; matches current report labels |
+| Validity statuses | 147 documented/current + 21 hypothesis + 1 owner-decision-dependent + 3 insufficient/conflicting | Sum = 172; matches |
+| Module nodes | 29 | 28 appear in at least one matrix edge; `common` is the isolated node |
+
+The two parallel pairs are not accidental duplicate rows: each pair distinguishes a separate availability/reservation or availability/reservation-related concern and must not be collapsed merely because the endpoints match.
+
+### 18.2 Graph views and adjacency list
+
+| View | Reported / independently counted edge IDs |
+|---|---:|
+| View 1 — identity, structure, reference data | 22 |
+| View 2 — market and commerce | 45 |
+| View 3 — order, payment, logistics, returns, finance and trust | 62 |
+| View 4 — Business Management Suite | 13 |
+| View 5 — shared infrastructure | 30 |
+| **Total** | **172** |
+
+All 172 matrix IDs appear exactly once across the five Mermaid views. No missing IDs, extra IDs, repeated IDs, or count mismatches were found. The adjacency list has 29 module rows and its outgoing-edge counts also sum to 172.
+
+The Composition view contains 12 C-series relations separately; it is not part of the 172 module-to-module matrix edges. U-series entries are also separate from the matrix.
+
+### 18.3 U-series
+
+All 27 identifiers U-01 through U-27 are present exactly once and in sequence. No missing or duplicate U identifier was found. They remain unresolved provider/ownership questions, not confirmed dependency edges. U-08 is specially worded as a possible consumer of a delivery-fee capability while its provider is unknown; preserve that qualification rather than treating it as a settled dependency.
+
+### 18.4 Independent SCC recalculation
+
+Tarjan SCC analysis was independently rerun against the 172 matrix rows after collapsing only duplicate directed endpoint pairs for graph topology. The three reported cuts match exactly:
+
+| Cut | Unique directed pairs | Independently recalculated non-trivial SCCs |
+|---|---:|---|
+| R+O with confirmed/one-sided evidence (CB/OS) | 125 | {organizations, stores, verification}; {b2b, commerce, logistics, orders, payments, platform_promotions, pricing, returns, store_promotion}; {settlements, support} |
+| R+O+U including hypotheses/unknown relations | 140 | {b2b, catalog, commerce, inventory, logistics, orders, organizations, payments, platform_promotions, pricing, returns, store_promotion, stores, verification}; {settlements, support} |
+| All matrix relation types, including shared infrastructure | 170 | {accounts, audit, notifications}; {b2b, catalog, commerce, inventory, logistics, orders, organizations, payments, platform_promotions, pricing, returns, store_promotion, stores, verification}; {settlements, support} |
+
+These are graph-theoretic results only. They do not prove an architectural cycle, a forbidden dependency, or a violation of module ownership. In particular, paths through optional, one-sided, or hypothetical edges must not be treated as equivalent to confirmed mandatory dependencies.
+
+### 18.5 Material semantic discrepancies found during the recheck
+
+The arithmetic and diagram coverage are internally consistent, but two edges currently counted as confirmed in the original matrix conflict with the independent source review already recorded in this working assessment:
+
+| Edge | Current matrix classification | Revalidated source evidence | Required treatment before final graph |
+|---|---|---|---|
+| E-123 `pos → store_promotion` | Required domain dependency; confirmed; documented/current | `pos.md` explicitly routes seller-promotion evaluation through Pricing: POS provides sale context/Business Item to Pricing; Pricing consumes rules from Store Promotion and returns the calculation result to POS. | The direct POS → Store Promotion edge is not supported. The documented path is POS → Pricing → Store Promotion. Reclassify/remove the direct edge from the module matrix after owner review; do not remove the two supported mediated edges. |
+| E-135 `platform_accounting → platform_promotions` | Optional/scenario relationship; confirmed; documented/current | `platform_accounting.md` §4.7 says Platform Accounting records its accounting effects from source information and does not directly access Platform Promotions' internal campaign data. `platform_promotions.md` describes financial effects flowing through defined financial contracts. | A direct module dependency is not established. Retain the conceptual financial relationship in a non-edge note or identify the actual source/contract path during detailed design; do not count it as a confirmed direct edge without evidence. |
+
+Consequently, while the published count of 54 confirmed rows is arithmetically correct for the current matrix, it is semantically stale under our independent revalidation: at least E-123 and E-135 should no longer be treated as confirmed direct module edges. The 172/170 counts and all derived views/SCCs must be recalculated after any owner-approved correction. No corrected total is asserted here.
+
+### 18.6 Source blob SHAs checked for the discrepancies
+
+| Source path | Blob SHA |
+|---|---|
+| `app-docs/pos.md` | `251f43de2956ec1f7719989f09cc8f38119a20bd` |
+| `app-docs/store_promotion.md` | `b3f95f39265edee0a143a02880a7c4722d7aeee9` |
+| `app-docs/platform_accounting.md` | `dea10100ee5d886aba4df47d44d1f33407c45d95` |
+| `app-docs/platform_promotions.md` | `d82dcb22f1bb1deb85dcc22834c528c899b3cef3` |
+
+**Disposition:** Structural arithmetic, Mermaid coverage, adjacency totals, U-series identifiers, and SCC calculations pass independent reproduction. Semantic correctness of E-123 and E-135 requires correction/reclassification in the graph after owner review. This section is a provisional working assessment only; it does not change the original AUDIT-06 report, approved module documents, decisions, or `main`.
