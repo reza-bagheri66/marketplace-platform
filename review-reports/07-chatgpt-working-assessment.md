@@ -212,9 +212,8 @@ No new domain or architecture decision is requested. The open items are implemen
 ## 7. Remaining AUDIT-07 work
 
 The next batches should examine, in order of risk and evidence:
-1. `settlements ↔ support` — discrepancy handling and referral/result feedback.
-2. The large domain SCC — split into smaller scenario paths and evaluate confirmed/one-sided edges separately from hypotheses and optional relationships.
-3. Infrastructure SCC `accounts ↔ audit ↔ notifications` — distinguish event/audit/notification flow from true provider dependencies.
-4. Re-check all direction-uncertain and owner-decision-dependent edges identified in AUDIT-06.
+1. The large domain SCC — split into smaller scenario paths and evaluate confirmed/one-sided edges separately from hypotheses and optional relationships.
+2. Infrastructure SCC `accounts ↔ audit ↔ notifications` — distinguish event/audit/notification flow from true provider dependencies.
+3. Re-check all direction-uncertain and owner-decision-dependent edges identified in AUDIT-06.
 
 The stage will not propose architectural refactoring or approve new contracts until concrete paths and ownership evidence have been reviewed.
