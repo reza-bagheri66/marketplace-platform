@@ -187,3 +187,37 @@ Additional documents already opened during the same review include `app-docs/acc
 
 **Batch 2 disposition:** 10/10 relationships are supported at the domain-responsibility/direction level, with explicit channel/scenario qualifications for E-036, E-040, E-045 and E-052. No new architecture decision is made. The Commerce–Inventory availability interaction does not resolve who initiates or owns reservation.
 
+
+
+## 11. Revalidation batch 3 — next 10 confirmed relationships
+
+**Review method:** The source module documents were re-read on the working branch. The classification validates the domain interaction and direction separately from any unapproved implementation detail. In particular, availability checks are not treated as reservations.
+
+| ID | Relationship | Outcome | Evidence and qualification |
+|---|---|---|---|
+| E-063 | b2b → verification | Supported | `b2b.md` §§30–41 requires both sides of a B2B relationship to have valid business qualification and says Verification owns qualification review and category-change approval; B2B consumes the approved qualification state for eligibility. Verification decides qualification; B2B applies the trade-access rule. |
+| E-064 | b2b → organizations | Supported | `b2b.md` §§19–23 and 46–51 distinguishes B2B commercial cooperation from organizational membership and consumes organization identity/membership references; `organizations.md` explicitly provides organization and membership data to B2B. The edge must not imply B2B creates or modifies organizational membership. |
+| E-070 | cart → inventory | Supported for availability; reservation by Cart is not established | `cart.md` explicitly consumes availability and says reserve/release requests are only “if approved by design”; `inventory.md` explicitly assigns Cart availability checks but states Cart does not create or own reservations. The edge is valid for availability checks. Any Cart-initiated reservation remains unapproved/open and must not be inferred from this edge. |
+| E-071 | cart → b2b | Supported, optional/scenario-dependent | `cart.md` explicitly consumes B2B eligibility/cooperation results to display purchaseability of wholesale Offers and prepare Checkout. Final validation remains with Orders/B2B at order acceptance; Cart does not own qualification or cooperation rules. |
+| E-072 | cart → orders | Supported | `cart.md` explicitly sends Checkout request and selected items to Orders; `orders.md` says Cart converts the customer's cart/selections into a Checkout request and Orders owns the persisted order and final Snapshot. The interaction is a clear handoff; Cart does not own order lifecycle. |
+| E-075 | orders → accounts | Supported | `orders.md` explicitly consumes customer identity and controlled access to the personal address book; Orders stores the selected destination details as an immutable order Snapshot and does not own the address book. `accounts.md` confirms personal address book ownership remains in Accounts. |
+| E-076 | orders → organizations | Supported, access-control scenario | `orders.md` explicitly consumes organization identity, membership and roles to control business-member access to relevant seller orders; `organizations.md` owns those records and provides the membership/permission contract. Orders remains responsible for authorization within its own order resources. |
+| E-080 | orders → pricing | Supported | `orders.md` explicitly consumes accepted Offer/commercial conditions and price components from Commerce/Pricing for the order Snapshot; `pricing.md` identifies Orders as a consumer of price/discount results and requires accepted price components to be preserved in the Snapshot. |
+| E-083 | orders → b2b | Supported, only for B2B orders | `orders.md` explicitly receives B2B buyer qualification, valid cooperation and wholesale purchase eligibility before accepting a B2B order; `b2b.md` states the domain decision must be available to the order process before finalization. B2B owns eligibility rules; Orders owns order lifecycle. |
+| E-084 | orders → inventory | Supported; reservation orchestration details remain open | `orders.md` explicitly coordinates reservation, release and inventory effects through an Inventory contract; `inventory.md` says Orders coordinates creation, confirmation and release of reservations while Inventory owns stock/reservation truth. The interaction is supported, but exact trigger, timing, idempotency, failure recovery and state transition details remain open. |
+
+### Batch 3 source blob SHAs
+
+| Source path | Blob SHA |
+|---|---|
+| `app-docs/b2b.md` | `231cbdc9fb284e904d7ffbd2ff324817ab73db8d` |
+| `app-docs/verification.md` | `648a59f0fc81e16f5ea58367af2da05fe9239b90` |
+| `app-docs/organizations.md` | `ecd8ea0abd29281ae01ee97b93a519662f34e884` |
+| `app-docs/cart.md` | `519d93f4e51592a88d6ae8343ec2879681b9acc7` |
+| `app-docs/inventory.md` | `952d554b8f5fb8ad447a8df1bba9aa7e8f9b7b8c` |
+| `app-docs/orders.md` | `634306158852f2ae9d8c06afd27fe7e2846f1e62` |
+| `app-docs/accounts.md` | `ecdffbd031ba68141a93c9c60312278d773d700d` |
+| `app-docs/pricing.md` | `9872647094d41c381b3dba55afcb4e40d8070f6b` |
+
+**Batch 3 disposition:** 10/10 relationships are supported at the domain-interaction/direction level. E-070 is confirmed only for availability checking; it does not confirm reservation initiation by Cart. E-084 is confirmed for Orders–Inventory reservation coordination, while the operational contract remains open. E-071 and E-083 are limited to B2B scenarios. No new architecture decision is made.
+
