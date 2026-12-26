@@ -1,6 +1,8 @@
 # AUDIT-06 — ChatGPT Working Assessment (Non-authoritative)
 
-> **Status:** Owner-accepted AUDIT-06 assessment (`PASS WITH CONDITIONS`) and accepted working-branch deliverable. This is not unconditional architecture approval and does not replace the original Claude review report. Prepared for final PR review and possible merge into `main`.
+> **وضعیت:** سند تاریخی و غیرمرجع ارزیابی و بازاعتبارسنجی؛ محتوای آن در گزارش نهایی یکپارچه `06-audit-final-report.md` ادغام شده است. این فایل صرفاً برای ردیابی منبع و تاریخچه حفظ می‌شود.
+
+> **Status:** Source assessment for the integrated final-report draft. The accepted initial outputs were merged through PR #113 on 2026-12-26; this file remains a traceability source until the owner approves the integrated draft.
 > **Last updated:** 2026-12-26
 > **Working branch:** `audit-06-working-notes`
 > **Base branch / starting commit:** `main` at `8ad69e156988110b8da5b637450eb4f4f19671d3`
@@ -13,11 +15,11 @@ This file preserves interim findings from the independent owner/ChatGPT review o
 
 - The assessment findings and corrected graph are accepted by the owner as the AUDIT-06 output, subject to the limitations and conditions recorded in Section 20. This acceptance does not convert hypotheses or one-sided evidence into approved architecture.
 - A relationship assessment here does not itself approve a dependency, data ownership rule, API contract, event, or architecture decision.
-- The owner-approved corrections recorded in Sections 18–20 are accepted for the AUDIT-06 report. No additional architecture or implementation decision is implied.
-- Do not merge this branch into `main` without the owner's explicit authorization for the merge. Do not edit official architecture decisions or module documents based only on these assessment notes.
+- The owner-approved corrections recorded in Sections 18–20 are consolidated in the final report. No additional architecture or implementation decision is implied.
+- The accepted AUDIT-06 outputs were merged into `main` through PR #113 on 2026-12-26. This historical file is superseded by `06-audit-final-report.md`.
 - Record evidence with source paths and the exact source blob SHAs where available.
 - Keep the original AUDIT-06 relationship IDs (E-xxx), concept IDs (K-xx), and Composition IDs (C-xx) for traceability.
-- The review is being conducted internally first; do not consume Claude's limited allowance unless a genuinely independent external review is necessary.
+- This file is retained only for historical traceability; consult the integrated final report for the current audit result.
 
 ## 2. Review baseline and known report limitations
 
@@ -634,4 +636,4 @@ The owner explicitly approved the following on 2026-12-26:
 - Accept the corrected 169-row graph and the assessment report as the AUDIT-06 output, subject to the limitations and conditions in this section.
 - Begin AUDIT-07 on the separate `audit-07-working-notes` branch.
 
-This approval does **not** authorize merging AUDIT-06 into `main`. The merge remains a separate action requiring explicit owner authorization after the final PR review. Until then, the accepted AUDIT-06 deliverables remain on `audit-06-working-notes`, and `main` remains unchanged.
+After accepting the AUDIT-06 deliverables, the owner separately authorized merging PR #113. PR #113 was merged into `main` on 2026-12-26 with commit `dc5a92224655cd38e4aa3a83cd6705e5faf91ac0`. The later integrated final report is being reviewed separately on `audit-06-final-report-working` and has not yet been merged into `main`.
