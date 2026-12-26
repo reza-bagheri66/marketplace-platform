@@ -1553,8 +1553,8 @@ Conditions:
 
 - گزارش اولیه Claude با **۱۷۲ ردیف رابطه و ۱۷۰ زوج جهت‌دار یکتا** آغاز شد.
 - دو زوج جهت‌دار موازی از ابتدا دو نگرانی مجزا را نمایش می‌دادند و حذف نشدند:
-  - \`commerce → inventory\`: E-045 برای دریافت نتیجه دسترس‌پذیری و E-170 برای پرسش/فرایند رزرو؛ دسترس‌پذیری و رزرو یک مفهوم واحد نیستند.
-  - \`cart → inventory\`: E-070 برای بررسی دسترس‌پذیری و E-171 برای موضوع رزرو؛ بررسی موجودی به‌تنهایی اثبات‌کننده آغاز رزرو توسط Cart نیست.
+  - `commerce → inventory`: E-045 برای دریافت نتیجه دسترس‌پذیری و E-170 برای پرسش/فرایند رزرو؛ دسترس‌پذیری و رزرو یک مفهوم واحد نیستند.
+  - `cart → inventory`: E-070 برای بررسی دسترس‌پذیری و E-171 برای موضوع رزرو؛ بررسی موجودی به‌تنهایی اثبات‌کننده آغاز رزرو توسط Cart نیست.
 - پس از بازاعتبارسنجی و اصلاحات نهایی، E-123 و E-135 به‌عنوان یال مستقیم نامعتبر و E-011 به‌عنوان جریان اطلاعاتی، نه وابستگی معکوس، از ماتریس وابستگی حذف شدند. بنابراین خروجی نهایی **۱۶۹ ردیف و ۱۶۷ زوج جهت‌دار یکتا** دارد.
 - برچسب اولیه «تأییدشده» برای ۵۴ رابطه صرفاً با تعداد ارجاعات اثبات نمی‌شد؛ به همین دلیل همه ۵۴ مورد در شش دسته بازاعتبارسنجی شدند. در نتیجه نهایی ۵۱ مورد برچسب شواهد تأییدشده دارند و ۳ مورد فوق از ماتریس وابستگی خارج شدند.
 
@@ -1577,9 +1577,21 @@ Conditions:
 
 ### پ) دامنه خوانش اسناد در مراحل مختلف
 
-**مرحله تهیه گراف اولیه:** در آن مرحله، همه ۲۹ سند فعال ماژولی دوباره و کامل خوانده نشدند. گراف بر شواهد ممیزی‌های پیشین، خوانش‌های قبلی و اسناد مشخص‌شده در گزارش اولیه تکیه داشت. گزارش اولیه تصریح می‌کرد که گزارش‌های AUDIT-01 و AUDIT-02 و چهار سند \`future/\` در آن مأموریت خوانده نشده بودند.
+**مرحله تهیه گراف اولیه:** در آن مرحله، همه ۲۹ سند فعال ماژولی دوباره و کامل خوانده نشدند. گراف بر شواهد ممیزی‌های پیشین، خوانش‌های قبلی و اسناد مشخص‌شده در گزارش اولیه تکیه داشت. گزارش اولیه تصریح می‌کرد که گزارش‌های AUDIT-01 و AUDIT-02 و چهار سند `future/` در آن مأموریت خوانده نشده بودند.
 
-**بازبینی تکمیلی Codex در ۲۰۲۶-۱۲-۲۶:** پس از آن، Codex هر ۲۹ سند فعال \`app-docs/\` و گزارش گراف را به‌صورت فقط‌خواندنی بررسی کرد و هیچ فایل یا Stage/Commitی ایجاد نکرد. این پوشش کامل اسناد، محدودیت بازاعتبارسنجی تک‌به‌تک ۹۹ رابطه یک‌طرفه را برطرف نمی‌کند؛ به همین دلیل آن ۹۹ مورد همچنان با همان برچسب یک‌طرفه حفظ شده‌اند.
+**بازبینی تکمیلی Codex در ۲۰۲۶-۱۲-۲۶:** پس از آن، Codex هر ۲۹ سند فعال `app-docs/` و گزارش گراف را به‌صورت فقط‌خواندنی بررسی کرد و هیچ فایل یا Stage/Commitی ایجاد نکرد. این پوشش کامل اسناد، محدودیت بازاعتبارسنجی تک‌به‌تک ۹۹ رابطه یک‌طرفه را برطرف نمی‌کند؛ به همین دلیل آن ۹۹ مورد همچنان با همان برچسب یک‌طرفه حفظ شده‌اند.
+
+**جزئیات دامنه خوانش در مرحله اولیه گراف:**
+
+| وضعیت در مرحله اولیه | اسناد/منابع |
+|---|---|
+| در همان مرحله از `main` خوانده شد | `AUDIT-06-CLAUDE-MANDATE.md` (دو بار)، `05-audit-owner-assessment.md`، `03-inter-module-dependencies-review.md` (ثبت‌شده)، `05-inter-module-contracts-review.md` (ثبت‌شده)، `FOLLOW_UP_REGISTER.md`، `docs/ARCHITECTURE_DESIGN_SEQUENCE.md`، `docs/IMPLEMENTATION_SEQUENCE.md` و فهرست `app-docs/` (۲۹ فایل به‌علاوه `future/`). |
+| در همان جلسه/پیش از آن خوانده شده بود، اما در مرحله اولیه دوباره باز نشد | `docs/DECISIONS.md` تا D-052، `FINANCIAL_ARCHITECTURE.md`، `LOGISTICS_MODEL.md`، `04-audit-owner-assessment.md`؛ اسناد ماژولی `commerce`، `inventory`، `pos`، `pricing`، `store_promotion`، `platform_promotions`، `cart`، `orders`، `audit` و `notifications` (در AUDIT-05)؛ ۱۹ ماژول دیگر و `SELLER_ONLINE_OFFLINE_MODES.md` (در AUDIT-03/04). |
+| در مأموریت اولیه خوانده نشد | گزارش‌های AUDIT-01 و AUDIT-02 و ارزیابی‌های مربوط به آن‌ها؛ چهار سند `future/`. |
+
+این جدول وضعیت خوانش مرحله اولیه را ثبت می‌کند و با بازبینی بعدی Codex از ۲۹ سند فعال تعارض ندارد؛ این دو رویداد در زمان‌های متفاوت انجام شده‌اند.
+
+**مبنای شاخه و گزارش در ارزیابی اولیه:** شاخه کاری `audit-06-working-notes` از `main` در Commit `8ad69e156988110b8da5b637450eb4f4f19671d3` آغاز شده بود. اصلاح نهایی گراف در آن مرحله پس از بازخوانی GitHub با Blob SHA `c3a8a5a72cd56c8a2527cbfed95e9fb19b02420b` تأیید شد و Commit ثبت اصلاح گراف `6cbbebecde15f34c95b6ac707aab525417f20536` بود. این شناسه‌ها تاریخچه آن مرحله‌اند؛ نسخه یکپارچه فعلی SHA مستقل خود را دارد.
 
 ### ت) snapshotهای تاریخی منابع در ارزیابی اولیه
 
@@ -1587,19 +1599,19 @@ Conditions:
 
 | مسیر | Blob SHA تاریخی |
 |---|---|
-| \`review-reports/06-module-dependency-graph-review.md\` | \`aae1674a88035731933996897d9ac98fb83b0cfc\` |
-| \`review-reports/AUDIT-06-FOLLOW-UP-CLAUDE-MANDATE.md\` | \`a212531db5409ab161e24477f1c9e0321323f905\` |
-| \`docs/DECISIONS.md\` | \`40a4462b7d1e9df26418182b56ab045ca82eff09\` |
-| \`app-docs/pos.md\` | \`251f43de2956ec1f7719989f09cc8f38119a20bd\` |
-| \`app-docs/pricing.md\` | \`9872647094d41c381b3dba55afcb4e40d8070f6b\` |
-| \`app-docs/store_promotion.md\` | \`b3f95f39265edee0a143a02880a7c4722d7aeee9\` |
-| \`app-docs/commerce.md\` | \`7eb94a834e3c3e10b3ad070c015b04323420dfe4\` |
-| \`app-docs/cart.md\` | \`519d93f4e51592a88d6ae8343ec2879681b9acc7\` |
-| \`app-docs/inventory.md\` | \`952d554b8f5fb8ad447a8df1bba9aa7e8f9b7b8c\` |
-| \`app-docs/audit.md\` | \`0cff0191d9a23b202afbaa20bdde572c589169e9\` |
-| \`app-docs/logistics.md\` | \`1a5bfbcb1549fbeafddb405f16e0e5e335d3b781\` |
-| \`app-docs/reviews.md\` | \`e1c20ecd71feb3c45c86c465572d6709a5b666ac\` |
-| \`app-docs/advertising.md\` | \`8c7bf4f419f3d6ebe5e0d249ed6516545b466d2e\` |
+| `review-reports/06-module-dependency-graph-review.md` | `aae1674a88035731933996897d9ac98fb83b0cfc` |
+| `review-reports/AUDIT-06-FOLLOW-UP-CLAUDE-MANDATE.md` | `a212531db5409ab161e24477f1c9e0321323f905` |
+| `docs/DECISIONS.md` | `40a4462b7d1e9df26418182b56ab045ca82eff09` |
+| `app-docs/pos.md` | `251f43de2956ec1f7719989f09cc8f38119a20bd` |
+| `app-docs/pricing.md` | `9872647094d41c381b3dba55afcb4e40d8070f6b` |
+| `app-docs/store_promotion.md` | `b3f95f39265edee0a143a02880a7c4722d7aeee9` |
+| `app-docs/commerce.md` | `7eb94a834e3c3e10b3ad070c015b04323420dfe4` |
+| `app-docs/cart.md` | `519d93f4e51592a88d6ae8343ec2879681b9acc7` |
+| `app-docs/inventory.md` | `952d554b8f5fb8ad447a8df1bba9aa7e8f9b7b8c` |
+| `app-docs/audit.md` | `0cff0191d9a23b202afbaa20bdde572c589169e9` |
+| `app-docs/logistics.md` | `1a5bfbcb1549fbeafddb405f16e0e5e335d3b781` |
+| `app-docs/reviews.md` | `e1c20ecd71feb3c45c86c465572d6709a5b666ac` |
+| `app-docs/advertising.md` | `8c7bf4f419f3d6ebe5e0d249ed6516545b466d2e` |
 
 ### ث) snapshotهای تاریخی بازبینی متقاطع Codex
 
@@ -1607,29 +1619,29 @@ SHAهای زیر در بخش کنترل منبع ارزیابی کاری ثبت 
 
 | مسیر | Blob SHA تاریخی |
 |---|---|
-| \`app-docs/geo.md\` | \`7a6e29a258506250dbd64e502c6f8fbced12a8f9\` |
-| \`app-docs/organizations.md\` | \`ecd8ea0abd29281ae01ee97b93a519662f34e884\` |
-| \`app-docs/orders.md\` | \`634306158852f2ae9d8c06afd27fe7e2846f1e62\` |
-| \`app-docs/verification.md\` | \`648a59f0fc81e16f5ea58367af2da05fe9239b90\` |
-| \`app-docs/stores.md\` | \`65145f821e927ab475c8b492f804158daea4a98c\` |
-| \`app-docs/pos.md\` | \`251f43de2956ec1f7719989f09cc8f38119a20bd\` |
-| \`app-docs/audit.md\` | \`0cff0191d9a23b202afbaa20bdde572c589169e9\` |
-| \`app-docs/payments.md\` | \`9c12fc8f0135442654371568bb06a64f5d795014\` |
-| \`app-docs/settlements.md\` | \`8de4f6291c46a51a713a5bccf00b5f0999ea07e3\` |
-| \`app-docs/returns.md\` | \`bca30275546e60cb39db094120ec326d65480c22\` |
-| \`app-docs/store_promotion.md\` | \`b3f95f39265edee0a143a02880a7c4722d7aeee9\` |
-| \`app-docs/platform_promotions.md\` | \`d82dcb22f1bb1deb85dcc22834c528c899b3cef3\` |
-| \`app-docs/reviews.md\` | \`e1c20ecd71feb3c45c86c465572d6709a5b666ac\` |
-| \`app-docs/advertising.md\` | \`8c7bf4f419f3d6ebe5e0d249ed6516545b466d2e\` |
-| \`app-docs/logistics.md\` | \`1a5bfbcb1549fbeafddb405f16e0e5e335d3b781\` |
-| \`app-docs/cart.md\` | \`519d93f4e51592a88d6ae8343ec2879681b9acc7\` |
+| `app-docs/geo.md` | `7a6e29a258506250dbd64e502c6f8fbced12a8f9` |
+| `app-docs/organizations.md` | `ecd8ea0abd29281ae01ee97b93a519662f34e884` |
+| `app-docs/orders.md` | `634306158852f2ae9d8c06afd27fe7e2846f1e62` |
+| `app-docs/verification.md` | `648a59f0fc81e16f5ea58367af2da05fe9239b90` |
+| `app-docs/stores.md` | `65145f821e927ab475c8b492f804158daea4a98c` |
+| `app-docs/pos.md` | `251f43de2956ec1f7719989f09cc8f38119a20bd` |
+| `app-docs/audit.md` | `0cff0191d9a23b202afbaa20bdde572c589169e9` |
+| `app-docs/payments.md` | `9c12fc8f0135442654371568bb06a64f5d795014` |
+| `app-docs/settlements.md` | `8de4f6291c46a51a713a5bccf00b5f0999ea07e3` |
+| `app-docs/returns.md` | `bca30275546e60cb39db094120ec326d65480c22` |
+| `app-docs/store_promotion.md` | `b3f95f39265edee0a143a02880a7c4722d7aeee9` |
+| `app-docs/platform_promotions.md` | `d82dcb22f1bb1deb85dcc22834c528c899b3cef3` |
+| `app-docs/reviews.md` | `e1c20ecd71feb3c45c86c465572d6709a5b666ac` |
+| `app-docs/advertising.md` | `8c7bf4f419f3d6ebe5e0d249ed6516545b466d2e` |
+| `app-docs/logistics.md` | `1a5bfbcb1549fbeafddb405f16e0e5e335d3b781` |
+| `app-docs/cart.md` | `519d93f4e51592a88d6ae8343ec2879681b9acc7` |
 
 ### ج) وضعیت تصمیم‌ها و مراحل بعدی
 
 - ارزیابی روابط و اصلاحات گزارش، به‌خودی‌خود تصمیم معماری تازه‌ای تصویب نمی‌کند.
 - مالکیت داده، قرارداد API/Service، Event Payload، Schema، مرز تراکنش و ترتیب پیاده‌سازی همچنان باید در اسناد تصمیم و ماژول‌های مالک ثبت و با تأیید مالک تصویب شوند.
-- نتیجه AUDIT-06 برابر \`PASS WITH CONDITIONS\` است و ادغام خروجی اولیه از طریق PR #113 انجام شده است.
-- AUDIT-07 جداگانه در شاخه \`audit-07-working-notes\` آغاز شده؛ چرخه‌های گراف در AUDIT-06 صرفاً استخراج و به‌عنوان ورودی آن مرحله ثبت شده‌اند، نه اینکه در این ممیزی از نظر معماری حل شده باشند.
+- نتیجه AUDIT-06 برابر `PASS WITH CONDITIONS` است و ادغام خروجی اولیه از طریق PR #113 انجام شده است.
+- AUDIT-07 جداگانه در شاخه `audit-07-working-notes` آغاز شده؛ چرخه‌های گراف در AUDIT-06 صرفاً استخراج و به‌عنوان ورودی آن مرحله ثبت شده‌اند، نه اینکه در این ممیزی از نظر معماری حل شده باشند.
 
 
 ## پیوست: جایگاه این گزارش و اسناد تاریخی
