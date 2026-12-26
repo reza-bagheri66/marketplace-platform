@@ -466,88 +466,109 @@ The P-series is distinct from K-01…K-13. These are cross-cutting design prereq
 
 **Status:** This section is a provisional independent assessment on the working branch. It does not amend the original AUDIT-06 report, main, or any approved architecture decision.
 
-## 18. Structural integrity recheck and owner-approved correction of the AUDIT-06 graph
+## 18. Structural integrity recheck and Codex cross-validation
 
-**Scope:** Independent parsing of the original relationship matrix, Mermaid views, adjacency tables, U-series, and SCC calculations, followed by the owner's explicit approval to remove two unsupported direct edges from the working graph. This remains a working-branch correction, not an architecture decision.
+**Scope:** Independent parsing of the relationship matrix, Mermaid views, adjacency tables, U-series, and SCC calculations; the owner's earlier approval to remove E-123/E-135; and the read-only Codex cross-check completed on 2026-12-26. These are working-branch report corrections, not new architecture decisions.
 
-### 18.1 Owner-approved edge corrections
+### 18.1 Semantic corrections
 
-| Edge | Original classification | Corrected treatment | Evidence |
+| Edge / item | Previous treatment | Corrected treatment | Evidence / qualification |
 |---|---|---|---|
-| E-123 `pos → store_promotion` | Required direct dependency; confirmed/current | Removed from the direct module matrix and Mermaid graph. The supported path is `pos → pricing → store_promotion`. | `pos.md` states POS supplies sale context/Business Item to Pricing; Pricing consumes seller-promotion rules from Store Promotion and returns the calculation result to POS. |
-| E-135 `platform_accounting → platform_promotions` | Optional direct dependency; confirmed/current | Removed from the direct module matrix and Mermaid graph. The conceptual financial effect remains documented, but no direct module edge is established. | `platform_accounting.md` §4.7 says Platform Accounting records accounting effects from source information and does not directly access Platform Promotions' internal campaign data. |
+| E-123 `pos → store_promotion` | Unsupported direct dependency | Removed from the matrix and Mermaid graph. The supported path is `pos → pricing → store_promotion`. | `pos.md` says POS supplies sale context/Business Item to Pricing; Pricing consumes seller-promotion rules and returns the calculation result. Owner-approved earlier. |
+| E-135 `platform_accounting → platform_promotions` | Unsupported direct dependency | Removed from the matrix and Mermaid graph; retain only the conceptual financial effect. | `platform_accounting.md` §4.7 does not establish direct access to campaign data. Owner-approved earlier. |
+| E-011 `verification → stores` | Reverse dependency edge | Removed from the dependency graph; preserve the information flow in the report. Verification announces its decision; Stores consumes the result and applies the operational effect. | `verification.md` §9; `stores.md` §§5–6. The consumer→provider dependency is represented by E-016. |
+| E-016 `stores → verification` | Required dependency | Retained as optional/scenario-dependent: relevant to adding/changing business categories and applying qualification outcomes, not every Stores operation. | `stores.md` §§5–6; `verification.md` §§2, 9. Detailed effect and contract remain open. |
+| E-006 `organizations → geo`; E-088 `orders → geo` | Hypotheses | Reclassified as one-sided documented, current, scenario-dependent interactions. | `geo.md` explicitly identifies Organizations and Orders as consumers of location services; the consumer documents do not repeat the dependency as explicitly. Contract details remain open. |
+| E-128 `pos → audit` | Unknown/disputed | Reclassified as a conditional shared-infrastructure interaction; one-sided documented/current. Moved from View 4 to View 5. | POS uses Audit for sensitive operations within platform-controlled services. Ordinary in-store sales, cash-drawer activity, and shifts remain business-internal under D-049 and `audit.md` §1. Event list and minimum payload remain open. |
+| E-040, E-093, E-097, E-104, E-105, E-152 | Required domain/contract dependencies | Reclassified as optional/scenario-dependent. | Respectively: paid advertising charges; Marketplace order-payment references; returns with a financial effect; seller/platform-funded discount components relevant to settlement; and delivery/picker reviews. Direct versus mediated paths and detailed contracts remain open where noted in the graph. |
+| E-078 | Direction conflict with E-072 | No direction conflict. ARCH_SEQ's statement that Orders receives Cart input describes the same `cart → orders` interaction in `cart.md`; E-078 is not a separate edge. | `cart.md` and ARCH_SEQ §5. |
 
-The owner approved these two corrections in chat before the graph was changed. No module ownership, service contract, API design, or new architecture rule was approved by this edit.
+These corrections refine evidence, direction, classification, and presentation only. They do not approve new module ownership, API/service contracts, event payloads, database access, or implementation choices.
 
 ### 18.2 Corrected matrix counts
 
 | Check | Recalculated result |
 |---|---:|
-| Relationship rows in the module matrix | 170 |
-| Unique directed module pairs | 168 |
+| Relationship rows in the module matrix | 169 |
+| Unique directed module pairs | 167 |
 | Parallel pair `commerce → inventory` | E-045 and E-170 |
 | Parallel pair `cart → inventory` | E-070 and E-171 |
-| Required domain/contract dependencies | 80 |
-| Optional/scenario relationships | 51 |
-| Shared infrastructure relationships | 30 |
-| Unknown/disputed relationships | 9 |
-| Evidence: confirmed | 52 |
-| Evidence: one-sided documented | 97 |
-| Evidence: hypothesis | 21 |
-| Validity: documented/current | 145 |
-| Validity: proposal/hypothesis | 21 |
+| Required domain/contract dependencies | 73 |
+| Optional/scenario relationships | 57 |
+| Shared infrastructure relationships | 31 |
+| Unknown/disputed relationships | 8 |
+| Evidence: confirmed | 51 |
+| Evidence: one-sided documented | 99 |
+| Evidence: hypothesis | 19 |
+| Validity: documented/current | 147 |
+| Validity: proposal/hypothesis | 19 |
 | Validity: owner decision dependent | 1 |
-| Validity: conflicting/insufficient evidence | 3 |
-| Confidence: high / medium / low | 115 / 31 / 24 |
+| Validity: conflicting/insufficient evidence | 2 |
+| Confidence: high / medium / low | 115 / 32 / 22 |
 
-All category totals sum to 170. The two retained parallel pairs are distinct relationships, not duplicate rows.
+All category totals sum to 169. The two retained parallel pairs represent distinct concerns, not duplicate rows.
 
 ### 18.3 Graph views, Mermaid and adjacency
 
 | View | Relationship IDs |
 |---|---:|
-| View 1 — identity, structure, reference data | 22 |
+| View 1 — identity, structure, reference data | 21 |
 | View 2 — market and commerce | 45 |
 | View 3 — order, payment, logistics, returns, finance and trust | 61 |
-| View 4 — Business Management Suite | 12 |
-| View 5 — shared infrastructure | 30 |
-| **Total** | **170** |
+| View 4 — Business Management Suite | 11 |
+| View 5 — shared infrastructure | 31 |
+| **Total** | **169** |
 
-The 170 matrix relationship IDs appear exactly once across the five Mermaid views; there are no missing, extra, or repeated IDs. Mermaid `linkStyle` indices were reindexed after removing the two edge statements and remain within each view's edge range.
+The 169 matrix relationship IDs appear exactly once across the five Mermaid views; there are no missing, extra, or repeated IDs. Mermaid `linkStyle` indices were regenerated and checked to remain within each view's edge range. E-128 is represented in the shared-infrastructure view.
 
-The 29-row outgoing adjacency list sums to 170. The incoming adjacency counts and distinct consumer lists were checked against the corrected matrix. The per-module degree table was adjusted for `pos`, `store_promotion`, `platform_accounting`, and `platform_promotions`.
+The 29-row outgoing adjacency list sums to 169, and incoming counts/distinct consumer lists were regenerated from the matrix. The node-degree table reflects the removal of E-011 and the reclassification of E-128: Verification has one fewer domain outgoing edge; Stores has one fewer domain incoming edge; POS has one fewer domain outgoing edge and one infrastructure outgoing edge; Audit has one fewer domain incoming edge and one additional infrastructure incoming edge.
 
 ### 18.4 U-series and module coverage
 
 All U-01 through U-27 identifiers remain present exactly once and in sequence; no U-series item was converted into a confirmed dependency. The graph still has 29 module nodes: 28 participate in at least one relationship and `common` remains isolated.
 
-### 18.5 Independent SCC recalculation after correction
+### 18.5 Independent SCC recalculation
 
 Tarjan SCC analysis was rerun on the corrected matrix, collapsing only parallel edges with identical directed endpoints for topology:
 
 | Cut | Unique directed pairs | Non-trivial SCCs |
 |---|---:|---|
-| R+O with confirmed/one-sided evidence (CB/OS) | 123 | {organizations, stores, verification}; {b2b, commerce, logistics, orders, payments, platform_promotions, pricing, returns, store_promotion}; {settlements, support} |
-| R+O+U including hypotheses/unknown relations | 138 | {b2b, catalog, commerce, inventory, logistics, orders, organizations, payments, platform_promotions, pricing, returns, store_promotion, stores, verification}; {settlements, support} |
-| All matrix relations, including shared infrastructure | 168 | {accounts, audit, notifications}; {b2b, catalog, commerce, inventory, logistics, orders, organizations, payments, platform_promotions, pricing, returns, store_promotion, stores, verification}; {settlements, support} |
+| R+O with confirmed/one-sided evidence (CB/OS) | 124 | {organizations, verification}; {b2b, commerce, logistics, orders, payments, platform_promotions, pricing, returns, store_promotion}; {settlements, support} |
+| R+O+U including hypotheses/unknown relations | 136 | {b2b, catalog, commerce, inventory, logistics, orders, organizations, payments, platform_promotions, pricing, returns, store_promotion, stores, verification}; {settlements, support} |
+| All matrix relations, including shared infrastructure | 167 | {accounts, audit, notifications}; {b2b, catalog, commerce, inventory, logistics, orders, organizations, payments, platform_promotions, pricing, returns, store_promotion, stores, verification}; {settlements, support} |
 
 These are graph-theoretic results only. They do not prove an architectural cycle, a forbidden dependency, or a module ownership violation. Paths containing optional, one-sided, or hypothetical edges must not be interpreted as confirmed mandatory dependencies.
 
 ### 18.6 Source and write verification
 
-- `app-docs/pos.md` blob SHA: `251f43de2956ec1f7719989f09cc8f38119a20bd`
-- `app-docs/store_promotion.md` blob SHA: `b3f95f39265edee0a143a02880a7c4722d7aeee9`
-- `app-docs/platform_accounting.md` blob SHA: `dea10100ee5d886aba4df47d44d1f33407c45d95`
-- `app-docs/platform_promotions.md` blob SHA: `d82dcb22f1bb1deb85dcc22834c528c899b3cef3`
+| Source path | Blob SHA on `audit-06-working-notes` |
+|---|---|
+| `app-docs/geo.md` | `7a6e29a258506250dbd64e502c6f8fbced12a8f9` |
+| `app-docs/organizations.md` | `ecd8ea0abd29281ae01ee97b93a519662f34e884` |
+| `app-docs/orders.md` | `634306158852f2ae9d8c06afd27fe7e2846f1e62` |
+| `app-docs/verification.md` | `648a59f0fc81e16f5ea58367af2da05fe9239b90` |
+| `app-docs/stores.md` | `65145f821e927ab475c8b492f804158daea4a98c` |
+| `app-docs/pos.md` | `251f43de2956ec1f7719989f09cc8f38119a20bd` |
+| `app-docs/audit.md` | `0cff0191d9a23b202afbaa20bdde572c589169e9` |
+| `app-docs/payments.md` | `9c12fc8f0135442654371568bb06a64f5d795014` |
+| `app-docs/settlements.md` | `8de4f6291c46a51a713a5bccf00b5f0999ea07e3` |
+| `app-docs/returns.md` | `bca30275546e60cb39db094120ec326d65480c22` |
+| `app-docs/store_promotion.md` | `b3f95f39265edee0a143a02880a7c4722d7aeee9` |
+| `app-docs/platform_promotions.md` | `d82dcb22f1bb1deb85dcc22834c528c899b3cef3` |
+| `app-docs/reviews.md` | `e1c20ecd71feb3c45c86c465572d6709a5b666ac` |
+| `app-docs/advertising.md` | `8c7bf4f419f3d6ebe5e0d249ed6516545b466d2e` |
+| `app-docs/logistics.md` | `1a5bfbcb1549fbeafddb405f16f0e5e335d3b781` |
+| `app-docs/cart.md` | `519d93f4e51592a88d6ae8343ec2879681b9acc7` |
+
 - Corrected graph report: `review-reports/06-module-dependency-graph-review.md`
-- Final corrected graph blob SHA after read-back: `9abd8eb98989740812176689b8bfda99ce2f8208`
+- Graph report blob SHA after GitHub read-back: `e0682c02905d11501c6c5cdfa008cb25b2278f13`
+- Graph update commit: `6cbbebecde15f34c95b6ac707aab525417f20536`
 
-**Disposition:** The two unsupported direct edges have been removed from the working graph, and all dependent counts, Mermaid views, adjacency tables, module degrees, and SCC cuts have been recalculated. This resolves the identified structural/semantic discrepancy for E-123 and E-135. The graph remains provisional pending the remaining owner-level AUDIT-06 assessment; AUDIT-07 has not started. `main` remains untouched.
-
+**Disposition:** The graph, counts, Mermaid views, adjacency tables, module degrees, and SCC cuts were updated and independently re-read from GitHub. All changes remain on `audit-06-working-notes`; `main` was not changed and AUDIT-07 has not started.
 
 ## 19. Classification of U-01…U-27 — unresolved consumers, not graph edges
 
-**Interpretation:** U-01…U-27 are unresolved consumer-side requirements or references whose provider/owner is not established by the cited material. They are not confirmed module-to-module edges and must not be added to the 170-edge matrix merely to complete the picture.
+**Interpretation:** U-01…U-27 are unresolved consumer-side requirements or references whose provider/owner is not established by the cited material. They are not confirmed module-to-module edges and must not be added to the 169-edge matrix merely to complete the picture.
 
 | U IDs | Theme | Classification | Open point / safe treatment |
 |---|---|---|---|
@@ -577,18 +598,18 @@ These are graph-theoretic results only. They do not prove an architectural cycle
 
 ### 20.1 Work completed
 
-1. Revalidated all 54 relationships labelled “confirmed” in six batches against consumer/provider module documents. Two were not supported as direct edges (E-123 and E-135) and were removed from the corrected graph after the owner's explicit approval.
+1. Revalidated all 54 relationships initially labelled “confirmed” in six batches. E-123 and E-135 were removed as unsupported direct edges with the owner's explicit approval; the Codex cross-check then identified E-011 as an information-flow statement rather than a reverse dependency, so it was also removed from the dependency graph. The remaining matrix has 51 confirmed evidence labels.
 2. Reviewed K-01…K-13 and separated conceptual associations from module dependencies; K-12 and K-13 require decomposition.
 3. Reviewed P-01…P-07 and recorded which concepts are partly resolved versus still open.
 4. Reviewed C-01…C-12. C-01…C-10 are supported with scenario qualifications or overlap notes; C-11 and C-12 remain inferred/plausible interactions, not confirmed dependencies.
-5. Recalculated the corrected graph structure: 170 relationship rows, 168 unique directed pairs, two intentional parallel pairs, five Mermaid views, adjacency tables, module degrees, and three SCC cuts.
+5. Recalculated the corrected graph structure: 169 relationship rows, 167 unique directed pairs, two intentional parallel pairs, five Mermaid views, adjacency tables, module degrees, and three SCC cuts.
 6. Classified all 27 U items without inventing providers.
-7. Corrected stale report metadata and graph-view totals; the latest graph report was fetched again and its content/SHA verified.
+7. Completed the independent read-only Codex cross-check of all 29 active module documents and the graph report; incorporated the accepted semantic corrections and verified the updated graph report by GitHub read-back.
 
 ### 20.2 Material limitations and residual risks
 
-- The original Claude report did not fully reopen all 29 module documents during AUDIT-06. The independent revalidation covered all 54 rows labelled confirmed, but did not independently reopen every source for all 97 one-sided documented rows. Those 97 retain their inherited evidence classification and should not be described as fully revalidated in this pass.
-- The 21 hypothesis rows remain hypotheses. E-168 and E-172…E-175 in particular must not be interpreted as established event contracts.
+- The original Claude report did not fully reopen all 29 module documents during AUDIT-06. Codex subsequently reviewed all 29 active module documents, but that cross-check does not mean every one of the 99 one-sided documented rows was independently revalidated edge by edge. Those 99 retain their evidence classification and must not be described as individually revalidated in this pass.
+- The 19 hypothesis rows remain hypotheses. E-168 and E-172…E-175 in particular must not be interpreted as established event contracts.
 - The U-series remains unresolved by design; classification is complete, provider ownership is not.
 - K/P questions concerning Offer/Business Item/Catalog mapping, authorization/connection, platform staff access, local/central synchronization, delivery financial policy, reservation initiation, and order/Shipment cardinality remain open.
 - SCC membership is a graph-theoretic result, not proof of an architectural cycle or a violation. Resolving cycles belongs to AUDIT-07.
@@ -599,12 +620,12 @@ These are graph-theoretic results only. They do not prove an architectural cycle
 **Recommendation: PASS WITH CONDITIONS for the AUDIT-06 graph-synthesis deliverable; not unconditional architecture approval.**
 
 Conditions:
-1. Accept the corrected 170-row graph only as a traceable working dependency map, not as a final approved architecture or a claim that every edge is fully revalidated.
+1. Accept the corrected 169-row graph only as a traceable working dependency map, not as a final approved architecture or a claim that every edge is fully revalidated.
 2. Preserve all one-sided, hypothesis, conditional, and unresolved labels and qualifications.
 3. Keep U-01…U-27 outside the module-edge matrix until a provider/owner is evidenced and explicitly approved.
 4. Keep C-11/C-12 as plausible Composition interactions rather than confirmed module dependencies.
 5. Carry unresolved P-series and graph-cycle questions into their designated later stages; do not solve them by editing AUDIT-06.
-6. Before formal closure, the owner may request one additional read-only Codex cross-check of the corrected report against all 29 current module documents. This is a recommended confidence check, not a prerequisite imposed by the original AUDIT-06 mandate.
+6. The independent read-only Codex cross-check of all 29 active module documents has been completed. No further cross-check is currently required unless a new material discrepancy is identified.
 
 ### 20.4 Owner decision required
 
@@ -612,6 +633,5 @@ This recommendation is not the owner's approval. The following remain unapproved
 - Accept AUDIT-06 as **PASS WITH CONDITIONS** and close the stage.
 - Approve the corrected graph/report as the accepted AUDIT-06 output.
 - Permit AUDIT-07 to begin.
-- Decide whether to run the optional read-only Codex cross-check first.
 
 Until then, the working branch remains separate, `main` remains untouched, and AUDIT-07 remains blocked.
