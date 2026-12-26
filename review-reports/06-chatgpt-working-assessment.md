@@ -1,6 +1,6 @@
 # AUDIT-06 — ChatGPT Working Assessment (Non-authoritative)
 
-> **Status:** Working notes for the owner's ongoing review. Not an approved architecture decision, not a replacement for the Claude review report, and not yet suitable for merging into `main`.
+> **Status:** Owner-accepted AUDIT-06 assessment (`PASS WITH CONDITIONS`) and accepted working-branch deliverable. This is not unconditional architecture approval and does not replace the original Claude review report. Prepared for final PR review and possible merge into `main`.
 > **Last updated:** 2026-12-26
 > **Working branch:** `audit-06-working-notes`
 > **Base branch / starting commit:** `main` at `8ad69e156988110b8da5b637450eb4f4f19671d3`
@@ -11,10 +11,10 @@
 
 This file preserves interim findings from the independent owner/ChatGPT review of AUDIT-06 so work can resume without relying on chat history alone.
 
-- These notes are provisional and may change as source documents and all relevant relationships are re-checked.
+- The assessment findings and corrected graph are accepted by the owner as the AUDIT-06 output, subject to the limitations and conditions recorded in Section 20. This acceptance does not convert hypotheses or one-sided evidence into approved architecture.
 - A relationship assessment here does not itself approve a dependency, data ownership rule, API contract, event, or architecture decision.
-- Do not treat any proposed correction as accepted until the owner explicitly approves it.
-- Do not merge this branch into `main), and do not edit official architecture decisions or module documents based only on these notes.
+- The owner-approved corrections recorded in Sections 18–20 are accepted for the AUDIT-06 report. No additional architecture or implementation decision is implied.
+- Do not merge this branch into `main` without the owner's explicit authorization for the merge. Do not edit official architecture decisions or module documents based only on these assessment notes.
 - Record evidence with source paths and the exact source blob SHAs where available.
 - Keep the original AUDIT-06 relationship IDs (E-xxx), concept IDs (K-xx), and Composition IDs (C-xx) for traceability.
 - The review is being conducted internally first; do not consume Claude's limited allowance unless a genuinely independent external review is necessary.
@@ -102,7 +102,7 @@ Additional documents already opened during the same review include `app-docs/acc
 4. Complete the K-01..K-13 and C-01..C-12 review, including graph counts and duplicate directed pairs.
 5. Reconcile every proposed correction with the primary report and Claude follow-up.
 6. Present a consolidated owner assessment for explicit approval.
-7. Only after owner approval, prepare any official updates on `main`. AUDIT-07 remains blocked until AUDIT-06 is completed and accepted.
+7. After the owner's acceptance of AUDIT-06, prepare its approved report changes for PR review and merge only with explicit merge authorization. AUDIT-07 may proceed independently on `audit-07-working-notes`; keep its changes separate from this branch until its own review is complete.
 
 ## 8. Decision log
 
@@ -110,10 +110,10 @@ Additional documents already opened during the same review include `app-docs/acc
 |---|---|
 | Use a dedicated working branch for interim AUDIT-06 notes | Approved by owner |
 | Create this initial working assessment file | Approved by owner |
-| Accept any graph correction or module dependency change | Not approved |
+| Accept the corrected AUDIT-06 graph/report as the stage output | Approved by owner (`PASS WITH CONDITIONS`) |
 | Change official architecture/module documents | Not approved |
-| Merge this branch into `main` | Not approved |
-| Start AUDIT-07 | Not approved; blocked pending AUDIT-06 completion |
+| Merge this branch into `main` | Not yet authorized; requires a separate explicit approval |
+| Start AUDIT-07 | Approved; work proceeds on `audit-07-working-notes` |
 
 
 ## 9. Revalidation batch 1 — first 10 confirmed relationships
@@ -564,7 +564,7 @@ These are graph-theoretic results only. They do not prove an architectural cycle
 - Graph report blob SHA after GitHub read-back: `c3a8a5a72cd56c8a2527cbfed95e9fb19b02420b`
 - Graph update commit: `6cbbebecde15f34c95b6ac707aab525417f20536`
 
-**Disposition:** The graph, counts, Mermaid views, adjacency tables, module degrees, and SCC cuts were updated and independently re-read from GitHub. All changes remain on `audit-06-working-notes`; `main` was not changed and AUDIT-07 has not started.
+**Disposition:** The graph, counts, Mermaid views, adjacency tables, module degrees, and SCC cuts were updated and independently re-read from GitHub. The owner accepted this corrected graph as the AUDIT-06 output (`PASS WITH CONDITIONS`). All changes remain on `audit-06-working-notes`; `main` has not been changed. AUDIT-07 has since been authorized and is proceeding on its separate working branch.
 
 ## 19. Classification of U-01…U-27 — unresolved consumers, not graph edges
 
@@ -594,7 +594,7 @@ These are graph-theoretic results only. They do not prove an architectural cycle
 - U-22…U-27: shared platform-staff authorization question; not six independent edges.
 - This classification closes the structural task of categorizing the U-series for AUDIT-06. It does not resolve the business/architecture questions, which remain inputs to the relevant later design/audit stages.
 
-## 20. Consolidated AUDIT-06 owner assessment — recommendation pending owner approval
+## 20. Consolidated AUDIT-06 owner assessment — owner accepted
 
 ### 20.1 Work completed
 
@@ -627,11 +627,11 @@ Conditions:
 5. Carry unresolved P-series and graph-cycle questions into their designated later stages; do not solve them by editing AUDIT-06.
 6. The independent read-only Codex cross-check of all 29 active module documents has been completed. No further cross-check is currently required unless a new material discrepancy is identified.
 
-### 20.4 Owner decision required
+### 20.4 Owner decision and approval record
 
-This recommendation is not the owner's approval. The following remain unapproved until explicitly confirmed:
+The owner explicitly approved the following on 2026-12-26:
 - Accept AUDIT-06 as **PASS WITH CONDITIONS** and close the stage.
-- Approve the corrected graph/report as the accepted AUDIT-06 output.
-- Permit AUDIT-07 to begin.
+- Accept the corrected 169-row graph and the assessment report as the AUDIT-06 output, subject to the limitations and conditions in this section.
+- Begin AUDIT-07 on the separate `audit-07-working-notes` branch.
 
-Until then, the working branch remains separate, `main` remains untouched, and AUDIT-07 remains blocked.
+This approval does **not** authorize merging AUDIT-06 into `main`. The merge remains a separate action requiring explicit owner authorization after the final PR review. Until then, the accepted AUDIT-06 deliverables remain on `audit-06-working-notes`, and `main` remains unchanged.
