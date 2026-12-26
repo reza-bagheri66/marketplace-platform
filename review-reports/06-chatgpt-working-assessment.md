@@ -296,3 +296,29 @@ Additional documents already opened during the same review include `app-docs/acc
 ### Batch 5 disposition
 
 **8/10 relationships are supported as direct or explicitly conditional domain dependencies.** E-123 and E-135 are not validated as direct edges: E-123 is mediated through Pricing; E-135's accounting effect is evidenced through transaction/order source data rather than direct access to Platform Promotions. These two rows require graph/report reclassification, not a new architecture decision. E-127 and E-142 are conditional and must not be presented as universal mandatory dependencies.
+
+
+## 14. Revalidation batch 6 — final 4 confirmed relationships
+
+| ID | Relationship | Outcome | Evidence and qualification |
+|---|---|---|---|
+| E-143 | logistics → verification | Supported, conditional on courier/vehicle eligibility checks | `logistics.md` states that Verification owns document review and eligibility for persons/vehicles, while Logistics consumes the authoritative eligibility result for operational readiness and must not own or duplicate the verification record. `verification.md` establishes the independent eligibility domain and the need to publish a result to operational modules. The dependency is conditional on the relevant courier/vehicle and operation; Logistics remains owner of mission readiness and dispatch. |
+| E-144 | logistics → geo | Supported | `logistics.md` identifies Geo as the provider of shared geographic data and location services consumed by Logistics. `geo.md` defines common geographic/location capabilities. This supports a domain dependency, but does not imply that Geo already provides road-network routing, traffic-aware ETA, or multi-stop route optimization; the reviewed Geo evidence distinguishes direct-distance calculation from full routing. |
+| E-145 | logistics → inventory | Supported as a conditional coordination contract; operational trigger remains open | `logistics.md` explicitly says Logistics records physical pickup/Custody evidence, while Inventory owns stock, reservations, release, and definitive inventory movements. A physical handoff alone is not an inventory movement; any required stock effect must be coordinated with Inventory through a contract. This validates the coordination relationship, not an unconditional direct stock update at pickup. The exact event, timing, idempotency, and cases that require an Inventory effect remain open. |
+| E-161 | support → settlements | Supported, optional/referral scenario | `support.md` says Support may manage a financial dispute or inquiry while Settlements remains the authoritative owner of obligations, balances, and settlement discrepancies. `settlements.md` explicitly describes Support as handling the case, communications, evidence, and follow-up while Settlements owns the financial discrepancy and status. This is a valid optional collaboration/referral dependency; Support must not determine or overwrite financial status. |
+
+### Batch 6 source blob SHAs
+
+| Source path | Blob SHA |
+|---|---|
+| `app-docs/logistics.md` | `1a5bfbcb1549fbeafddb405f16e0e5e335d3b781` |
+| `app-docs/verification.md` | `648a59f0fc81e16f5ea58367af2da05fe9239b90` |
+| `app-docs/geo.md` | `7a6e29a258506250dbd64e502c6f8fbced12a8f9` |
+| `app-docs/support.md` | `dc858e984844c236745d532c670458f22a310148` |
+| `app-docs/settlements.md` | `8de4f6291c46a51a713a5bccf00b5f0999ea07e3` |
+
+### Batch 6 disposition
+
+All 4 rows are supported at the domain-interaction level. E-143 and E-145 are conditional/scenario-based; E-145's operational trigger and stock-effect contract remain open. E-161 is an optional case-referral relationship, not transfer of financial ownership to Support.
+
+**Confirmed-row revalidation complete: 54/54 rows reviewed across six batches.** This does not mean all 54 are accepted as direct graph edges: E-123 and E-135 were found to be unsupported as direct dependencies and require reclassification; conditional and mediated relationships must retain their qualifications. The next step is a consolidated reconciliation of the 54 rows against the graph, plus separate completion of K-01..K-13, C-01..C-12, unknown U-xx relations, and structural graph checks. No owner decision or official architecture change is implied by this working assessment.
