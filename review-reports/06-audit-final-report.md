@@ -1045,7 +1045,7 @@ flowchart TB
 
 این بخش جزئیات بازاعتبارسنجی ۵۴ رابطه، منبع هر دسته و ارزیابی مستقل K/P/C را حفظ می‌کند. «پشتیبانی‌شده» در این جداول به معنی پشتیبانی شواهد از جهت و مسئولیت دامنه‌ای است؛ به معنی مجوز دسترسی مستقیم به جداول یا نهایی‌شدن قرارداد فنی نیست.
 
-### ۱۰.۱ بازاعتبارسنجی — دسته اول (۱۰ رابطه) — first 10 confirmed relationships
+### ۱۰.۱ بازاعتبارسنجی — دسته اول (۱۰ رابطه)
 
 **Review method:** Both consumer and provider module documents were checked where applicable. “Supported” means the direction and domain responsibility are evidenced; it does not authorize direct table access or settle the implementation-level API/event contract.
 
@@ -1078,7 +1078,7 @@ flowchart TB
 
 
 
-### ۱۰.۲ بازاعتبارسنجی — دسته دوم (۱۰ رابطه) — next 10 confirmed relationships
+### ۱۰.۲ بازاعتبارسنجی — دسته دوم (۱۰ رابطه)
 
 **Review method:** Consumer/provider module documents were re-read on the working branch. The assessment separates a supported domain interaction from whether it is mandatory in every channel or scenario. A confirmed interaction does not imply direct table access.
 
@@ -1118,7 +1118,7 @@ flowchart TB
 
 
 
-### ۱۰.۳ بازاعتبارسنجی — دسته سوم (۱۰ رابطه) — next 10 confirmed relationships
+### ۱۰.۳ بازاعتبارسنجی — دسته سوم (۱۰ رابطه)
 
 **Review method:** The source module documents were re-read on the working branch. The classification validates the domain interaction and direction separately from any unapproved implementation detail. In particular, availability checks are not treated as reservations.
 
@@ -1152,7 +1152,7 @@ flowchart TB
 
 
 
-### ۱۰.۴ بازاعتبارسنجی — دسته چهارم (۱۰ رابطه) — next 10 confirmed relationships
+### ۱۰.۴ بازاعتبارسنجی — دسته چهارم (۱۰ رابطه)
 
 **Review method:** Re-read the current source documents for both sides of each relationship. The assessment below validates the documented domain interaction and its direction; it does not imply direct database access or that every interaction is mandatory in every business scenario.
 
@@ -1184,12 +1184,12 @@ flowchart TB
 | `app-docs/catalog.md` | `fdd0bcbb06d5d81fc055d7bfec12cc5c956f6903` |
 | `app-docs/pos.md` | `251f43de2956ec1f7719989f09cc8f38119a20bd` |
 
-### Batch 4 disposition
+#### نتیجه دسته چهارم
 
 **10/10 relationships are supported** at the documented domain-interaction level. Three classifications need explicit qualification in the final graph/report: E-099 is limited to courier/transport obligations; E-118 is conditional on business/store/branch context; E-119 is optional for local-only Business Items but required to link an item for Marketplace listing. E-121 is a core integration contract for the integrated POS + Inventory product. No new architecture decision is made.
 
 
-### ۱۰.۵ بازاعتبارسنجی — دسته پنجم (۱۰ رابطه) — next 10 confirmed relationships
+### ۱۰.۵ بازاعتبارسنجی — دسته پنجم (۱۰ رابطه)
 
 **Review method:** Re-read both source documents for each relationship on the working branch. This batch found two material overstatements in the original “confirmed” set: E-123 and E-135 do not establish direct edges in the dependency graph. A domain concept may be financially or operationally related without being a direct module dependency.
 
@@ -1222,12 +1222,12 @@ flowchart TB
 | `app-docs/logistics.md` | `1a5bfbcb1549fbeafddb405f16e0e5e335d3b781` |
 | `app-docs/accounts.md` | `ecdffbd031ba68141a93c9c60312278d773d700d` |
 
-### Batch 5 disposition
+#### نتیجه دسته پنجم
 
 **8/10 relationships are supported as direct or explicitly conditional domain dependencies.** E-123 and E-135 are not validated as direct edges: E-123 is mediated through Pricing; E-135's accounting effect is evidenced through transaction/order source data rather than direct access to Platform Promotions. These two rows require graph/report reclassification, not a new architecture decision. E-127 and E-142 are conditional and must not be presented as universal mandatory dependencies.
 
 
-### ۱۰.۶ بازاعتبارسنجی — دسته ششم (۴ رابطه) — final 4 confirmed relationships
+### ۱۰.۶ بازاعتبارسنجی — دسته ششم (۴ رابطه)
 
 | ID | Relationship | Outcome | Evidence and qualification |
 |---|---|---|---|
@@ -1246,7 +1246,7 @@ flowchart TB
 | `app-docs/support.md` | `dc858e984844c236745d532c670458f22a310148` |
 | `app-docs/settlements.md` | `8de4f6291c46a51a713a5bccf00b5f0999ea07e3` |
 
-### Batch 6 disposition
+#### نتیجه دسته ششم
 
 All 4 rows are supported at the domain-interaction level. E-143 and E-145 are conditional/scenario-based; E-145's operational trigger and stock-effect contract remain open. E-161 is an optional case-referral relationship, not transfer of financial ownership to Support.
 
@@ -1471,7 +1471,7 @@ Tarjan SCC analysis was rerun on the corrected matrix, collapsing only parallel 
 These are graph-theoretic results only. They do not prove an architectural cycle, a forbidden dependency, or a module ownership violation. Paths containing optional, one-sided, or hypothetical edges must not be interpreted as confirmed mandatory dependencies.
 
 
-## ۱۱.۶ طبقه‌بندی U-01…U-27 — موارد حل‌نشده، نه یال گراف
+### ۱۱.۶ طبقه‌بندی U-01…U-27 — موارد حل‌نشده، نه یال گراف
 
 **Interpretation:** U-01…U-27 are unresolved consumer-side requirements or references whose provider/owner is not established by the cited material. They are not confirmed module-to-module edges and must not be added to the 169-edge matrix merely to complete the picture.
 
@@ -1491,7 +1491,7 @@ These are graph-theoretic results only. They do not prove an architectural cycle
 
 **Count reconciliation:** 2 + 4 + 1 + 1 + 1 + 2 + 4 + 2 + 3 + 1 + 6 = 27 U items. U-08 and U-14/U-15 carry explicit “possible/inferred consumer” qualifications. No U item was promoted to a confirmed graph edge and no provider was invented.
 
-### ۱۱.۷ وضعیت نهایی U-series
+#### ۱۱.۷ وضعیت نهایی U-series
 
 - U-01…U-11: delivery and financial-policy topics; they need decomposition into separate concepts before provider ownership can be decided.
 - U-12…U-17: product/offer identity and mapping topics; they are central to Marketplace listing and inventory consistency, but mapping ownership and record shape remain open.
@@ -1527,7 +1527,7 @@ These are graph-theoretic results only. They do not prove an architectural cycle
 **نتیجه نهایی: PASS WITH CONDITIONS.** این نتیجه به معنی پذیرش خروجی ممیزی و بسته‌شدن AUDIT-06 است، نه تصویب بی‌قیدوشرط معماری تفصیلی.
 
 Conditions:
-1. Accept the corrected 169-row graph only as a traceable working dependency map, not as a final approved architecture or a claim that every edge is fully revalidated.
+1. گراف اصلاح‌شده ۱۶۹ ردیفی به‌عنوان خروجی قابل ردیابی ممیزی پذیرفته شود؛ نه به‌عنوان معماری تفصیلی نهایی یا ادعای بازاعتبارسنجی کامل تک‌تک یال‌ها.
 2. Preserve all one-sided, hypothesis, conditional, and unresolved labels and qualifications.
 3. Keep U-01…U-27 outside the module-edge matrix until a provider/owner is evidenced and explicitly approved.
 4. Keep C-11/C-12 as plausible Composition interactions rather than confirmed module dependencies.
@@ -1536,12 +1536,12 @@ Conditions:
 
 ### ۱۲.۴ سابقه تأیید مالک و وضعیت ادغام
 
-The owner explicitly approved the following on 2026-12-26:
-- Accept AUDIT-06 as **PASS WITH CONDITIONS** and close the stage.
-- پذیرش گراف اصلاح‌شده ۱۶۹ ردیفی و ارزیابی‌های تکمیلی به‌عنوان خروجی AUDIT-06، با حفظ محدودیت‌ها و شروط این گزارش.
-- Begin AUDIT-07 on the separate `audit-07-working-notes` branch.
+مالک در ۲۰۲۶-۱۲-۲۶ موارد زیر را صریحاً تأیید کرد:
+- پذیرش نتیجه `PASS WITH CONDITIONS` و بستن مرحله AUDIT-06.
+- پذیرش گراف اصلاح‌شده ۱۶۹ ردیفی و ارزیابی‌های تکمیلی به‌عنوان خروجی ممیزی، با حفظ محدودیت‌ها و شروط این گزارش.
+- آغاز AUDIT-07 در شاخه مستقل `audit-07-working-notes`.
 
-This approval does **not** authorize merging AUDIT-06 into `main`. The merge remains a separate action requiring explicit owner authorization after the final PR review. Until then, the accepted AUDIT-06 deliverables remain on `audit-06-working-notes`, and `main` remains unchanged.
+پس از پذیرش خروجی ممیزی، مالک به‌صورت جداگانه ادغام PR #113 را نیز صریحاً مجاز کرد. PR #113 در ۲۰۲۶-۱۲-۲۶ با Commit `dc5a92224655cd38e4aa3a83cd6705e5faf91ac0` در `main` ادغام شد. گزارش یکپارچه حاضر در شاخه `audit-06-final-report-working` برای بازبینی آماده شده و هنوز در `main` ادغام نشده است.
 
 
 ## ۱۳. جایگاه این گزارش و اسناد تاریخی
