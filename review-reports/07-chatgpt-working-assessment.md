@@ -163,7 +163,53 @@ The two directions represent different semantics: authoritative input data flowi
 
 No new domain or architecture decision is requested at this stage. The unresolved points are contract and responsibility clarifications for later detailed design. No source module document or graph is changed by this assessment.
 
-## 6. Remaining AUDIT-07 work
+## 6. Batch 3 — Settlements / Support discrepancy and case-handling cycle candidates
+
+### 6.1 Relevant graph edges in the accepted AUDIT-06 baseline
+
+| Edge | Direction | AUDIT-06 classification | Evidence summary |
+|---|---|---|---|
+| E-102 | `settlements → support` | Required domain/contract; one-sided documented; current; high confidence | Settlements receives the outcome of Support's investigation into a financial discrepancy or dispute. |
+| E-161 | `support → settlements` | Optional/scenario-dependent; confirmed; current; high confidence | Support may consume financial-obligation/discrepancy context from Settlements while handling a financial case; it does not own or change financial state. |
+
+The pair is a reciprocal graph-level candidate, but the directions have distinct purposes: Support may read relevant financial context; Settlements receives the result of the case investigation.
+
+### 6.2 Current source evidence read in this batch
+
+| Source | Current `main` blob SHA | Relevant evidence |
+|---|---|---|
+| `app-docs/settlements.md` | `8de4f6291c46a51a713a5bccf00b5f0999ea07e3` | §4.8 explicitly assigns financial discrepancy records/status to Settlements, case investigation, communication and evidence gathering to Support, and requires the investigation result to be transferred to Settlements through a defined contract. Support may not directly change obligations, amounts, allocations or balances. |
+| `app-docs/support.md` | `dc858e984844c236745d532c670458f22a310148` | §3 distinguishes Support's case follow-up from Payments' transaction/refund authority and Settlements' obligation/balance/settlement authority. It may investigate financial questions but must not independently determine or rewrite specialist financial status. |
+
+### 6.3 Initial analysis — provisional
+
+**Finding G — the reciprocal pair describes a bounded collaboration, not shared ownership.**
+
+Settlements owns the financial discrepancy record and its financial state. Support owns the customer/business-facing case workflow: communication, evidence collection, follow-up and investigation. This is a meaningful separation of financial truth from case management.
+
+**Finding H — E-161 is an optional context-read relationship; E-102 is the result handoff.**
+
+The current documents support Support consulting Settlements for relevant financial context and Settlements receiving the investigation outcome. They do not establish that Support can decide whether an obligation, allocation or balance changes. Any financial state transition remains a Settlements responsibility, based on the received result and its own rules.
+
+**Finding I — the cycle does not prove mutual synchronous invocation.**
+
+The interaction can be implemented as a read/query of limited financial context followed by a result command/event from Support to Settlements. That is a possible contract shape, not an approved implementation. No evidence in the reviewed documents requires either module to synchronously call back into the other.
+
+### 6.4 Provisional risk assessment
+
+| Concern | Initial severity | Why | What would resolve it |
+|---|---|---|---|
+| Support needs financial context (E-161) | Low / scenario-dependent | Support may need to explain or investigate a financial issue, but financial authority remains in Settlements | Define the minimum read-only context Support may access and the case scenarios that justify it |
+| Support investigation result updates Settlements (E-102) | Medium / contract open | Result handoff is required, but result schema, validation, idempotency and permitted financial consequences are unspecified | Define a narrow result contract; Settlements validates and applies any financial change under its own rules |
+| Settlements ↔ Support graph cycle | No confirmed runtime violation | One edge is contextual reading; the other is an investigation-result handoff | Keep the read and result directions separate; avoid reciprocal synchronous callbacks and preserve ownership boundaries |
+
+**No architecture violation is confirmed in Batch 3.** The current documents distinguish financial records from support cases and prohibit Support from changing Settlements-owned financial state. Contract details remain open.
+
+### 6.5 Owner decisions not requested yet
+
+No new domain or architecture decision is requested. The open items are implementation-contract details: read scope, result payload, validation, idempotency and the exact effect a case outcome may have on a discrepancy.
+
+## 7. Remaining AUDIT-07 work
 
 The next batches should examine, in order of risk and evidence:
 1. `settlements ↔ support` — discrepancy handling and referral/result feedback.
