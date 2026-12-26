@@ -2,7 +2,7 @@
 
 > **وضعیت:** سند تاریخی و غیرمرجع ارزیابی و بازاعتبارسنجی؛ محتوای آن در گزارش نهایی یکپارچه `06-audit-final-report.md` ادغام شده است. این فایل صرفاً برای ردیابی منبع و تاریخچه حفظ می‌شود.
 
-> **Status:** Source assessment for the integrated final-report draft. The accepted initial outputs were merged through PR #113 on 2026-12-26; this file remains a traceability source until the owner approves the integrated draft.
+> **Status:** Historical, non-authoritative source assessment. Its evidence-validation and review history have been consolidated into `06-audit-final-report.md`; this file is retained for traceability only.
 > **Last updated:** 2026-12-26
 > **Working branch:** `audit-06-working-notes`
 > **Base branch / starting commit:** `main` at `8ad69e156988110b8da5b637450eb4f4f19671d3`
@@ -636,4 +636,4 @@ The owner explicitly approved the following on 2026-12-26:
 - Accept the corrected 169-row graph and the assessment report as the AUDIT-06 output, subject to the limitations and conditions in this section.
 - Begin AUDIT-07 on the separate `audit-07-working-notes` branch.
 
-After accepting the AUDIT-06 deliverables, the owner separately authorized merging PR #113. PR #113 was merged into `main` on 2026-12-26 with commit `dc5a92224655cd38e4aa3a83cd6705e5faf91ac0`. The later integrated final report is being reviewed separately on `audit-06-final-report-working` and has not yet been merged into `main`.
+After accepting the AUDIT-06 deliverables, the owner separately authorized merging PR #113. PR #113 was merged into `main` on 2026-12-26 with commit `dc5a92224655cd38e4aa3a83cd6705e5faf91ac0`. The integrated final report was approved for publication and merged into `main` through PR #114 on 2026-12-26. This file remains historical and is not the current AUDIT-06 reference.
