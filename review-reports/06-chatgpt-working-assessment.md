@@ -114,3 +114,36 @@ Additional documents already opened during the same review include `app-docs/acc
 | Change official architecture/module documents | Not approved |
 | Merge this branch into `main` | Not approved |
 | Start AUDIT-07 | Not approved; blocked pending AUDIT-06 completion |
+
+
+## 9. Revalidation batch 1 — first 10 confirmed relationships
+
+**Review method:** Both consumer and provider module documents were checked where applicable. “Supported” means the direction and domain responsibility are evidenced; it does not authorize direct table access or settle the implementation-level API/event contract.
+
+| ID | Relationship | Outcome | Evidence and qualification |
+|---|---|---|---|
+| E-001 | accounts → geo | Supported, with contract details open | `accounts.md` describes address validation and use of a shared location helper; `geo.md` §3.1 explicitly says Accounts may use Geo for required location services while retaining ownership of personal addresses. This supports the consumer-to-provider direction. The exact service boundary and whether all address operations need Geo remain open. |
+| E-004 | organizations → accounts | Supported | `organizations.md` assigns person identity/account ownership to Accounts and organization membership to Organizations; its module communication section explicitly consumes the authoritative person identity through a defined contract. |
+| E-009 | verification → organizations | Supported | `organizations.md` says Verification receives organization and related membership references for review; `verification.md` distinguishes the verification case from ownership of organization and membership records. The exact contract/result shape remains open. |
+| E-010 | verification → media_assets | Supported | `verification.md` distinguishes the evidence file reference from the verification case; Media Assets owns the file, technical metadata, and file lifecycle. The edge must not imply that Verification owns or mutates the asset itself. |
+| E-011 | verification → stores | Supported, scenario-based | `verification.md` and `stores.md` establish that eligibility/approval outcomes from Verification inform Stores' operational decisions. Stores retains its own operational status; the edge is not a transfer of that status or ownership. |
+| E-013 | verification → notifications | Supported | `notifications.md` §5 explicitly identifies Verification as the source of case/document/result/expiry-related notification requests; Notifications handles delivery and does not own verification state. |
+| E-015 | stores → organizations | Supported | `stores.md` §§1, 3 and 6 require each active seller business/store to be associated with an Organization and consume organization identity through a stable identifier/contract. Organizations retains ownership of the organization and memberships. |
+| E-016 | stores → verification | Supported, scenario-based | `stores.md` §§2, 5 and 6 says a store's category assignment is owned by Stores but additions/changes must pass Verification review before becoming valid for B2B eligibility; Verification owns the review/approval decision. This is a distinct direction and responsibility from E-011. |
+| E-017 | stores → geo | Supported | `stores.md` §§2 and 6 assigns operational store/branch locations and service areas to Stores and explicitly identifies Geo as the provider of geographic data and capabilities. |
+| E-019 | stores → media_assets | Supported, with split ownership | `media_assets.md` §“ارتباط با Stores” assigns the file, derivatives, technical metadata and technical lifecycle to Media Assets, while Stores owns the semantic association of a logo with a store/branch and its profile role. Coordination must use explicit contracts. |
+
+### Batch 1 source blob SHAs
+
+| Source path | Blob SHA |
+|---|---|
+| `app-docs/accounts.md` | `ecdffbd031ba68141a93c9c60312278d773d700d` |
+| `app-docs/geo.md` | `7a6e29a258506250dbd64e502c6f8fbced12a8f9` |
+| `app-docs/organizations.md` | `ecd8ea0abd29281ae01ee97b93a519662f34e884` |
+| `app-docs/verification.md` | `648a59f0fc81e16f5ea58367af2da05fe9239b90` |
+| `app-docs/media_assets.md` | SHA captured during this batch; re-fetch before any future source edit |
+| `app-docs/stores.md` | `65145f821e927ab475c8b492f804158daea4a98c` |
+| `app-docs/notifications.md` | `f6f2a938bd01490b66ca270720143d6788f881da` |
+
+**Batch 1 disposition:** 10/10 relationships supported at the domain-responsibility/direction level. No architecture decision or official module document is changed by this assessment. The open API/event details are not blockers for classifying the edges as supported.
+
