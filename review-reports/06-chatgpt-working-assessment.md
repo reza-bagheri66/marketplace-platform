@@ -627,11 +627,25 @@ Conditions:
 5. Carry unresolved P-series and graph-cycle questions into their designated later stages; do not solve them by editing AUDIT-06.
 6. The independent read-only Codex cross-check of all 29 active module documents has been completed. No further cross-check is currently required unless a new material discrepancy is identified.
 
-### 20.4 Owner decision required
+### 20.4 Owner decision — approved 2026-12-26
 
-This recommendation is not the owner's approval. The following remain unapproved until explicitly confirmed:
-- Accept AUDIT-06 as **PASS WITH CONDITIONS** and close the stage.
-- Approve the corrected graph/report as the accepted AUDIT-06 output.
-- Permit AUDIT-07 to begin.
+The owner explicitly approved all three requested items:
+1. Accept AUDIT-06 with the disposition **PASS WITH CONDITIONS** and close the stage.
+2. Accept the corrected graph report and this assessment as the AUDIT-06 working-branch outputs. This acceptance does not merge either report into `main` and does not approve every relationship as a final architecture decision.
+3. Authorize the start of AUDIT-07.
 
-Until then, the working branch remains separate, `main` remains untouched, and AUDIT-07 remains blocked.
+**Closure boundary:** AUDIT-06 is closed as a graph-synthesis deliverable only. Its qualifications remain binding inputs: the 169-row graph is traceable working evidence, not final architecture; one-sided/hypothesis/conditional labels remain; U-series and P-series questions remain open; C-11/C-12 are not confirmed dependencies; SCCs are graph-theoretic and do not by themselves prove architectural cycles. AUDIT-07 will examine cycle paths and direction/ownership risks without assuming every SCC is a forbidden cycle.
+
+**Repository handling:** the accepted AUDIT-06 reports remain on `audit-06-working-notes`; no merge to `main` is authorized. AUDIT-07 work begins on the separate `audit-07-working-notes` branch. The roadmap update on that branch is a working-branch status update; `main` remains unchanged.
+
+## 21. Owner approval record — AUDIT-06 closure and AUDIT-07 authorization
+
+- **Date:** 2026-12-26
+- **Owner decision:** approved
+- **AUDIT-06 disposition:** PASS WITH CONDITIONS; closed as graph-synthesis deliverable.
+- **Accepted outputs:** `review-reports/06-module-dependency-graph-review.md` and `review-reports/06-chatgpt-working-assessment.md` on `audit-06-working-notes`.
+- **Merge status:** not merged to `main`; no merge authorization was given.
+- **Next stage:** AUDIT-07 — review cycles and dependency direction.
+- **Authorized working branch:** `audit-07-working-notes`.
+- **Scope boundary:** AUDIT-07 may analyze cycle paths, dependency direction, potential reverse dependencies, ambiguous ownership, and unnecessary dependencies. It must distinguish confirmed/one-sided/conditional/hypothetical edges and must not infer that every graph SCC is an architectural violation.
+
