@@ -147,3 +147,43 @@ Additional documents already opened during the same review include `app-docs/acc
 
 **Batch 1 disposition:** 10/10 relationships supported at the domain-responsibility/direction level. No architecture decision or official module document is changed by this assessment. The open API/event details are not blockers for classifying the edges as supported.
 
+
+
+## 10. Revalidation batch 2 — next 10 confirmed relationships
+
+**Review method:** Consumer/provider module documents were re-read on the working branch. The assessment separates a supported domain interaction from whether it is mandatory in every channel or scenario. A confirmed interaction does not imply direct table access.
+
+| ID | Relationship | Outcome | Evidence and qualification |
+|---|---|---|---|
+| E-020 | catalog → measurement | Supported | `catalog.md` §2.6 explicitly says Catalog may use a specific published Measurement Unit Revision; `measurement.md` identifies standard units, dimensions and conversion rules as its ownership. Catalog owns product sales/package units; Measurement owns standard physical units. |
+| E-021 | catalog → media_assets | Supported | `catalog.md` assigns semantic attachment of media to Product/Variant revisions to Catalog; `media_assets.md` §“ارتباط با Catalog” confirms Media Assets owns the physical file and technical lifecycle while Catalog owns the relation to its exact revision. |
+| E-036 | search → reviews | Supported, optional/contract-dependent | `search.md` §3.5 explicitly permits Search to consume review summaries/derived signals for filtering or ranking if needed and after a contract is defined; Reviews retains ownership. This is not a mandatory dependency for all search requests. |
+| E-040 | advertising → payments | Supported, conditional on paid charges | `advertising.md` says Payments owns the advertising charge transaction and Advertising consumes payment status/result through a contract; `payments.md` explicitly includes advertising cost as a payment subject. This interaction applies when an advertising payment is due, not to every advertising operation. |
+| E-045 | commerce → inventory | Supported, scenario/channel-dependent; reservation remains separate | `commerce.md` says Commerce owns Offer status/conditions and consumes availability results from Inventory; `inventory.md` owns physical stock, availability and reservation. This supports an availability interaction for eligible/online Offer flows, but does not establish that Commerce owns or initiates reservation. Availability and reservation must remain separate edges/contracts. |
+| E-050 | pricing → store_promotion | Supported | `pricing.md` assigns calculation/execution of price and discount results to Pricing; `store_promotion.md` explicitly provides seller promotion rules to Pricing for calculation. Store Promotion owns eligibility/rules, not price calculation. |
+| E-051 | pricing → platform_promotions | Supported | `pricing.md` assigns calculation to Pricing; `platform_promotions.md` explicitly provides platform-funded promotion rules to Pricing. Platform Promotions owns campaign/rules and funding source, not calculation. |
+| E-052 | store_promotion → commerce | Supported, Marketplace-only/optional by channel | `store_promotion.md` explicitly consumes Offer reference data and offer conditions from Commerce only for Marketplace-channel eligibility; it says this dependency is not required for POS, where Business Item information comes from Inventory. The edge must remain channel-qualified and must not imply that POS requires Commerce Offer. |
+| E-060 | b2b → commerce | Supported | `b2b.md` says B2B evaluates Offer eligibility and consumes offer/conditions from Commerce through a contract; Commerce owns Offer and non-price commercial conditions (minimum/maximum, step, packaging, seller credit terms). B2B owns buyer qualification and trade rules, not Offer data. |
+| E-062 | b2b → stores | Supported | `b2b.md` explicitly assigns business activity categories to Stores and says B2B consumes approved categories to evaluate category matching and access; `stores.md` confirms it owns category assignments and Verification approves changes. B2B owns the matching/eligibility rule, not the category source data. |
+
+### Batch 2 source blob SHAs
+
+| Source path | Blob SHA |
+|---|---|
+| `app-docs/catalog.md` | `fdd0bcbb06d5d81fc055d7bfec12cc5c956f6903` |
+| `app-docs/measurement.md` | `350ce9f0b3bf38c28f3a52b8d8fe942c402d4a0f` |
+| `app-docs/media_assets.md` | `b7a1b18375aa42072fc6e1c96d6a7230585ede64` |
+| `app-docs/search.md` | `d4085c4524ef0b9e2a57eb1b75cc9ff80c396326` |
+| `app-docs/reviews.md` | `e1c20ecd71feb3c45c86c465572d6709a5b666ac` |
+| `app-docs/advertising.md` | `8c7bf4f419f3d6ebe5e0d249ed6516545b466d2e` |
+| `app-docs/payments.md` | `9c12fc8f0135442654371568bb06a64f5d795014` |
+| `app-docs/commerce.md` | `7eb94a834e3c3e10b3ad070c015b04323420dfe4` |
+| `app-docs/inventory.md` | `952d554b8f5fb8ad447a8df1bba9aa7e8f9b7b8c` |
+| `app-docs/pricing.md` | `9872647094d41c381b3dba55afcb4e40d8070f6b` |
+| `app-docs/store_promotion.md` | `b3f95f39265edee0a143a02880a7c4722d7aeee9` |
+| `app-docs/platform_promotions.md` | `d82dcb22f1bb1deb85dcc22834c528c899b3cef3` |
+| `app-docs/b2b.md` | `231cbdc9fb284e904d7ffbd2ff324817ab73db8d` |
+| `app-docs/stores.md` | `65145f821e927ab475c8b492f804158daea4a98c` |
+
+**Batch 2 disposition:** 10/10 relationships are supported at the domain-responsibility/direction level, with explicit channel/scenario qualifications for E-036, E-040, E-045 and E-052. No new architecture decision is made. The Commerce–Inventory availability interaction does not resolve who initiates or owns reservation.
+
