@@ -141,7 +141,7 @@ Additional documents already opened during the same review include `app-docs/acc
 | `app-docs/geo.md` | `7a6e29a258506250dbd64e502c6f8fbced12a8f9` |
 | `app-docs/organizations.md` | `ecd8ea0abd29281ae01ee97b93a519662f34e884` |
 | `app-docs/verification.md` | `648a59f0fc81e16f5ea58367af2da05fe9239b90` |
-| `app-docs/media_assets.md` | SHA captured during this batch; re-fetch before any future source edit |
+| `app-docs/media_assets.md` | `b7a1b18375aa42072fc6e1c96d6a7230585ede64` |
 | `app-docs/stores.md` | `65145f821e927ab475c8b492f804158daea4a98c` |
 | `app-docs/notifications.md` | `f6f2a938bd01490b66ca270720143d6788f881da` |
 
