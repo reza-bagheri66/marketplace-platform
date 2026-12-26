@@ -221,3 +221,40 @@ Additional documents already opened during the same review include `app-docs/acc
 
 **Batch 3 disposition:** 10/10 relationships are supported at the domain-interaction/direction level. E-070 is confirmed only for availability checking; it does not confirm reservation initiation by Cart. E-084 is confirmed for Orders–Inventory reservation coordination, while the operational contract remains open. E-071 and E-083 are limited to B2B scenarios. No new architecture decision is made.
 
+
+
+## 12. Revalidation batch 4 — next 10 confirmed relationships
+
+**Review method:** Re-read the current source documents for both sides of each relationship. The assessment below validates the documented domain interaction and its direction; it does not imply direct database access or that every interaction is mandatory in every business scenario.
+
+| ID | Relationship | Outcome | Evidence and qualification |
+|---|---|---|---|
+| E-085 | orders → payments | Supported | `orders.md` identifies Payments as the owner of payment/refund transactions and says Orders receives transaction status/reference and coordinates the payment outcome; `payments.md` confirms Orders owns the order and accepted amount while Payments owns payment attempts, transactions and provider results. The dependency is for Marketplace/platform payment flows, not a transfer of order ownership. |
+| E-086 | orders → logistics | Supported | `orders.md` says Orders coordinates delivery execution while Logistics owns missions and physical transport; `logistics.md` says Orders remains owner of order lifecycle and must receive valid delivery results from Logistics. This is a coordination relationship with distinct state ownership, not one shared lifecycle. |
+| E-091 | orders → notifications | Supported, event/notification-dependent | `orders.md` provides selected order lifecycle events for notification; `notifications.md` confirms Orders is the source of order events and Notifications owns message preparation, delivery attempts and delivery records. Notifications must not change order state. |
+| E-094 | payments → notifications | Supported, event/notification-dependent | `payments.md` explicitly includes Notifications for informing recipients of valid payment/refund outcomes; `notifications.md` confirms Payments is authoritative for transaction outcomes and Notifications only communicates those outcomes. Notifications is not a payment verifier or transaction owner. |
+| E-098 | settlements → payments | Supported | `settlements.md` §4.1 and §5 explicitly receive valid payment/refund transaction information from Payments and allocate it to obligations; `payments.md` confirms Payments owns the transaction while Settlements owns obligations, allocations, balances and settlement status. Successful payment alone does not mean settlement is complete. |
+| E-099 | settlements → logistics | Supported, conditional on courier/transport obligations | `settlements.md` §4.6 says verified delivery and mission-performance data from Logistics provide the operational basis for courier obligations; `logistics.md` confirms it owns mission/delivery evidence while Settlements calculates and maintains the resulting financial obligation. This does not make every Logistics activity a settlement event. |
+| E-116 | inventory → measurement | Supported, where standardized quantities/conversions are needed | `measurement.md` owns standard units, dimensions, revisions and valid conversions; `inventory.md` requires quantities and movements to use a clear product-unit contract and explicitly lists Measurement as a reference dependency. Inventory consumes standardized measurement capability; it must not redefine standard units or conversion rules. |
+| E-118 | inventory → stores | Supported, optional/scenario-dependent | `inventory.md` uses Stores for business/store context; `stores.md` owns stores and branches and says any warehouse-to-store/branch association is established through identifiers and contracts, while Inventory owns warehouses and stock. The edge is valid when the business/branch context or an explicit association is needed; it is not evidence that Stores owns inventory or that every Inventory deployment requires a Marketplace Store. |
+| E-119 | inventory → catalog | Supported, optional by business/Marketplace connection; required for Marketplace listing linkage | `inventory.md` says a Business Item may be operated locally without a Catalog link, but connection to an approved Catalog product is required if the business lists that item in Marketplace; `catalog.md` owns reference product identity while Inventory owns the Business Item and stock. The original matrix's blanket “mandatory” label is too broad; the dependency is conditional on the online Marketplace channel. |
+| E-121 | pos → inventory | Supported, required for integrated POS + Inventory sales | `pos.md` says POS sends the finalized in-person sale effect to Inventory through a contract and forbids direct table changes; `inventory.md` says POS reports physical-sale effects and Inventory remains the stock/movement source of truth. This interaction is central to the integrated POS + Inventory product, while ownership of the sale stays with POS and ownership of stock stays with Inventory. |
+
+### Batch 4 source blob SHAs
+
+| Source path | Blob SHA |
+|---|---|
+| `app-docs/orders.md` | `634306158852f2ae9d8c06afd27fe7e2846f1e62` |
+| `app-docs/payments.md` | `9c12fc8f0135442654371568bb06a64f5d795014` |
+| `app-docs/logistics.md` | `1a5bfbcb1549fbeafddb405f16e0e5e335d3b781` |
+| `app-docs/notifications.md` | `f6f2a938bd01490b66ca270720143d6788f881da` |
+| `app-docs/settlements.md` | `8de4f6291c46a51a713a5bccf00b5f0999ea07e3` |
+| `app-docs/inventory.md` | `952d554b8f5fb8ad447a8df1bba9aa7e8f9b7b8c` |
+| `app-docs/measurement.md` | `350ce9f0b3bf38c28f3a52b8d8fe942c402d4a0f` |
+| `app-docs/stores.md` | `65145f821e927ab475c8b492f804158daea4a98c` |
+| `app-docs/catalog.md` | `fdd0bcbb06d5d81fc055d7bfec12cc5c956f6903` |
+| `app-docs/pos.md` | `251f43de2956ec1f7719989f09cc8f38119a20bd` |
+
+### Batch 4 disposition
+
+**10/10 relationships are supported** at the documented domain-interaction level. Three classifications need explicit qualification in the final graph/report: E-099 is limited to courier/transport obligations; E-118 is conditional on business/store/branch context; E-119 is optional for local-only Business Items but required to link an item for Marketplace listing. E-121 is a core integration contract for the integrated POS + Inventory product. No new architecture decision is made.
