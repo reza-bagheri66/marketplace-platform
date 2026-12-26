@@ -7,9 +7,9 @@
 
 ---
 
-## ۹.۱ خلاصهٔ اجرایی
+## ۱. خلاصهٔ اجرایی
 
-**دامنه.** گردآوری روابط AUDIT-03 (۱۶۷ رابطه)، جریان‌های AUDIT-04 و ۴۵ تعامل AUDIT-05 در یک گراف جهت‌دار اولیه از ۲۹ ماژول فعال، به‌همراه نمایش جداگانهٔ مفاهیم دامنه‌ای و لایهٔ Composition. چرخه‌ها حل یا ارزیابی نشده‌اند.
+**دامنه.** گردآوری روابط AUDIT-03 (۱۶۷ رابطه)، جریان‌های AUDIT-04 و ۴۵ تعامل AUDIT-05 در یک گراف جهت‌دار اصلاح‌شده از ۲۹ ماژول فعال، به‌همراه نمایش جداگانهٔ مفاهیم دامنه‌ای و لایهٔ Composition. در AUDIT-06 چرخه‌ها فقط استخراج و به‌عنوان ورودی AUDIT-07 ثبت شده‌اند؛ ارزیابی معماری آن‌ها در دامنه این ممیزی نبوده است.
 
 **قاعدهٔ جهت (Legend).** `A → B` یعنی **«مصرف‌کننده/نیازمند → ارائه‌دهنده/مالک قابلیت یا داده»**. این فقط قرارداد خواندن گراف است و به معنی فراخوانی مستقیم، import یا حق دسترسی به جدول‌ها نیست. هر جا سند جهت دیگری را توصیف کرده، یال معکوس ساخته نشده و اختلاف در بخش «اختلاف جهت» آمده است.
 
@@ -50,13 +50,13 @@
 
 **مهم‌ترین ابهام‌ها و محدودیت‌ها:**
 - ۲۷ یال بدون مقصد (U-xx) نشان می‌دهد مصرف‌کننده‌ای وجود دارد اما ارائه‌دهنده در اسناد نام‌برده نشده است؛ این‌ها در ماتریس اصلی نیستند.
-- 99 یال «مستند یک‌طرفه» است؛ این به معنی نبود رابطه در سند طرف مقابل نیست. برچسب از ستون شواهد AUDIT-03 استخراج شده و ممکن است با بازخوانی کامل ارتقا یابد (بخش ۹.۸).
+- 99 یال «مستند یک‌طرفه» است؛ این به معنی نبود رابطه در سند طرف مقابل نیست. برچسب از ستون شواهد AUDIT-03 استخراج شده و ممکن است با بازخوانی کامل ارتقا یابد (بخش ۸).
 - **بازطبقه‌بندی E-123:** از ماتریس و نمودار مستقیم حذف شد؛ `pos.md` مسیر POS → Pricing → Store Promotion را مستند می‌کند، نه وابستگی مستقیم POS → Store Promotion. دو رابطهٔ واسطه‌ای مستند در گراف باقی می‌مانند.
 - **بازطبقه‌بندی E-135:** از ماتریس و نمودار مستقیم حذف شد؛ `platform_accounting.md` §4.7 تصریح می‌کند Platform Accounting آثار حسابداری را از اطلاعات مبدأ دریافت می‌کند و به داده‌های داخلی Platform Promotions دسترسی مستقیم ندارد. رابطهٔ مفهومی اثر مالی محفوظ است، اما یال مستقیم ماژولی تأیید نشده است.
 - لایهٔ Composition در گراف ماژول‌ها نیامده و در View جداگانه است؛ هیچ گزینه‌ای تصویب نشده.
-- در مأموریت اصلی Claude همهٔ ۲۹ سند ماژولی دوباره کامل خوانده نشدند؛ یک بازبینی مستقل و فقط‌خواندنی Codex در ۲۰۲۶-۱۲-۲۶ هر ۲۹ سند فعال را مرور کرد و یافته‌های معنایی آن در بخش ۹.۸ ثبت شده است.
+- در مأموریت اصلی Claude همهٔ ۲۹ سند ماژولی دوباره کامل خوانده نشدند؛ یک بازبینی مستقل و فقط‌خواندنی Codex در ۲۰۲۶-۱۲-۲۶ هر ۲۹ سند فعال را مرور کرد و یافته‌های معنایی آن در بخش ۸ ثبت شده است.
 
-## ۹.۲ فهرست گره‌ها
+## ۲. فهرست گره‌ها
 
 ### الف) ماژول‌های فعال (۲۹ گره)
 
@@ -96,17 +96,17 @@
 
 ### ب) گره‌های مفهومی فرعی (نه Django app)
 
-Offer، Business Item، محصول/گونهٔ Catalog، Customer Order، Store Order، Shipment، Mission، Assignment، Custody (شاهد تحویل‌گیری)، Reservation، Payment transaction، Settlement obligation، «مجوز خدمت/وضعیت اتصال Marketplace»، «سیاست/برآورد/قاعدهٔ پرداخت‌کنندهٔ هزینهٔ تحویل». این‌ها فقط در View مفهومی (بخش ۹.۴.۷) آمده‌اند و ماژول یا Django app معرفی نمی‌شوند.
+Offer، Business Item، محصول/گونهٔ Catalog، Customer Order، Store Order، Shipment، Mission، Assignment، Custody (شاهد تحویل‌گیری)، Reservation، Payment transaction، Settlement obligation، «مجوز خدمت/وضعیت اتصال Marketplace»، «سیاست/برآورد/قاعدهٔ پرداخت‌کنندهٔ هزینهٔ تحویل». این‌ها فقط در View مفهومی (بخش ۴.۷) آمده‌اند و ماژول یا Django app معرفی نمی‌شوند.
 
 ### پ) گرهٔ Composition
 
-«لایهٔ API/Application Composition» (D-051): لایه/بازیگر معماری، نه ماژول، نه Django app، نه مالک داده یا قواعد؛ فقط در View جداگانه (بخش ۹.۴.۶).
+«لایهٔ API/Application Composition» (D-051): لایه/بازیگر معماری، نه ماژول، نه Django app، نه مالک داده یا قواعد؛ فقط در View جداگانه (بخش ۴.۶).
 
 ### ت) خارج از دامنه
 
 ماژول‌های آتی `reporting`، `services_marketplace`، `digital_products`، `tax` (`app-docs/future/`) وارد گراف نشدند. `core` (زیرساخت) با `common` (اپ دامنه‌ای) یکی فرض نشد؛ هیچ سندی رابطهٔ `core` را با ماژول‌ها نیاورد و در گراف نیامده است.
 
-## ۹.۳ ماتریس یال‌ها
+## ۳. ماتریس یال‌ها
 
 > این ماتریس مرجع کامل است. هر رابطه فقط یک بار ثبت شده؛ زوج‌های دارای دو رابطهٔ مستقل (`commerce→inventory`: E-045 و E-170؛ `cart→inventory`: E-070 و E-171) شناسهٔ جدا دارند. «Validity» محور اعتبار است و با «Evidence Status» و «Confidence» ادغام نشده.
 
@@ -284,7 +284,7 @@ Offer، Business Item، محصول/گونهٔ Catalog، Customer Order، Store O
 
 **نحوهٔ استخراج وضعیت شواهد [RA]:** «تأییدشده» یعنی ستون شواهد AUDIT-03 دست‌کم دو سند/تصمیم را برای همان رابطه نام برده است؛ «مستند یک‌طرفه» یعنی فقط یک سند نام برده شده یا ستون AUDIT-03 صراحتاً «یک‌سویه/ذکر نمی‌کند» نوشته است. در بازخوانی کامل ممکن است برخی از «یک‌طرفه» به «تأییدشده» ارتقا یابند.
 
-### ۹.۳.۱ روابط حذف‌شده یا خارج‌شده از ماتریس اصلی
+### ۳.۱ روابط حذف‌شده یا خارج‌شده از ماتریس اصلی
 
 | شناسه | رابطه | وضعیت | دلیل | منبع |
 |---|---|---|---|---|
@@ -293,7 +293,7 @@ Offer، Business Item، محصول/گونهٔ Catalog، Customer Order، Store O
 | E-011 | `verification → stores` | خارج از گراف وابستگی؛ جریان اطلاعاتی جداگانه | Verification نتیجه بررسی/صلاحیت را به Stores اعلام می‌کند؛ Stores نتیجه را مصرف و اثر عملیاتی را اعمال می‌کند. وابستگی مصرف‌کننده→ارائه‌دهنده در E-016 نمایش داده می‌شود. | verification.md §9؛ stores.md §5،§6 |
 | E-078 | `orders → cart` | یال مستقل/اختلاف جهت نیست؛ توصیف همان تعامل E-072 | عبارت ARCH_SEQ §5 مبنی بر دریافت ورودی Orders از Cart با جریان `cart → orders` در `cart.md` سازگار است. | AUDIT-03 §۸؛ ARCH_SEQ §5؛ cart.md §۳ |
 
-### ۹.۳.۲ اختلاف جهت
+### ۳.۲ اختلاف جهت
 
 | مورد | جهت‌های مستند | وضعیت |
 |---|---|---|
@@ -301,7 +301,7 @@ Offer، Business Item، محصول/گونهٔ Catalog، Customer Order، Store O
 | Composition ↔ `advertising` | C-03: Composition → `advertising` (advertising.md) در برابر قرارگیری قرارداد در ستون وابستگی‌های `advertising` (ARCH_SEQ §5) | اختلاف قرائت ستون جدول |
 | `accounts` ↔ `cart` | `cart → accounts` (E-066، `cart.md`)؛ محل ادغام سبد مهمان در `accounts.md` باز است | بدون یال معکوس؛ فقط ابهام |
 
-### ۹.۳.۳ یال‌های بدون مقصد (U-xx؛ ارائه‌دهنده در اسناد نام‌برده نشده)
+### ۳.۳ یال‌های بدون مقصد (U-xx؛ ارائه‌دهنده در اسناد نام‌برده نشده)
 
 | U-ID | From (Consumer) | To (Provider) | مبنای مصرف‌کننده | ارجاع | وضعیت ارائه‌دهنده |
 |---|---|---|---|---|---|
@@ -335,7 +335,7 @@ Offer، Business Item، محصول/گونهٔ Catalog، Customer Order، Store O
 
 27 یال بدون مقصد (برخی مصرف‌کننده‌های «احتمالی/استنباطی» با برچسب مشخص‌اند). این‌ها یال معماری نیستند و برای هیچ مالکی فرض نشده‌اند.
 
-### ۹.۳.۴ پیش‌نیازهای مفهومی (فقط نمایش؛ یال اجرایی نیستند)
+### ۳.۴ پیش‌نیازهای مفهومی (فقط نمایش؛ یال اجرایی نیستند)
 
 | شناسه | پیش‌نیاز | وابستگی‌هایی که تحت‌تأثیرند | ارجاع |
 |---|---|---|---|
@@ -347,15 +347,15 @@ Offer، Business Item، محصول/گونهٔ Catalog، Customer Order، Store O
 | P-06 | نقطهٔ رزرو و آغازکننده | E-084, E-070, E-171, E-170 | Q5-02 |
 | P-07 | ماشین حالت سفارش و نسبت Shipment/Store Order | E-086, E-139 | D-006؛ Q5-09 |
 
-## ۹.۴ گراف‌ها
+## ۴. گراف‌ها
 
-### ۹.۴.۱ Legend
+### ۴.۱ Legend
 
 - جهت: **مصرف‌کننده → ارائه‌دهنده**.
 - برچسب یال: `نوع·شناسه` — R الزامی دامنه‌ای/قراردادی؛ O اختیاری/سناریومحور؛ I زیرساخت مشترک؛ U نامشخص/مورد اختلاف.
 - خط ممتد سیاه = تأییدشده (دوطرفه یا تصمیم)؛ خط‌چین آبی = مستند یک‌طرفه؛ خط‌چین نارنجی = فرضیه؛ قرمز ضخیم = شواهد متعارض یا وابسته به تصمیم مالک.
-- هر یال ماتریس فقط در یکی از Viewهای ۹.۴.۲ تا ۹.۴.۵ آمده است (مجموع: 21 + 45 + 61 + 11 + 31 = 169 یال). یال‌های زیرساختی (نوع I) صرف‌نظر از مبدأ در View ۵ آمده‌اند.
-### ۹.۴.۲ View 1: هویت، ساختار و داده مرجع (21 یال)
+- هر یال ماتریس فقط در یکی از Viewهای ۴.۲ تا ۴.۵ آمده است (مجموع: 21 + 45 + 61 + 11 + 31 = 169 یال). یال‌های زیرساختی (نوع I) صرف‌نظر از مبدأ در View ۵ آمده‌اند.
+### ۴.۲ View 1: هویت، ساختار و داده مرجع (21 یال)
 
 ```mermaid
 flowchart LR
@@ -405,7 +405,7 @@ flowchart LR
   linkStyle 20 stroke:#1565c0
 ```
 
-### ۹.۴.۳ View 2: بازار و تجارت (عرضه، قیمت، تخفیف، جست‌وجو، سبد، B2B) (45 یال)
+### ۴.۳ View 2: بازار و تجارت (عرضه، قیمت، تخفیف، جست‌وجو، سبد، B2B) (45 یال)
 
 ```mermaid
 flowchart LR
@@ -507,7 +507,7 @@ flowchart LR
   linkStyle 44 stroke:#c62828,stroke-width:2px
 ```
 
-### ۹.۴.۴ View 3: سفارش، پرداخت، لجستیک، مرجوعی، مالی و اعتماد (61 یال)
+### ۴.۴ View 3: سفارش، پرداخت، لجستیک، مرجوعی، مالی و اعتماد (61 یال)
 
 ```mermaid
 flowchart LR
@@ -643,7 +643,7 @@ flowchart LR
   linkStyle 60 stroke:#1565c0
 ```
 
-### ۹.۴.۵ View 4: Business Management Suite (`pos` و `inventory`) (11 یال)
+### ۴.۵ View 4: Business Management Suite (`pos` و `inventory`) (11 یال)
 
 ```mermaid
 flowchart LR
@@ -673,7 +673,7 @@ flowchart LR
   linkStyle 10 stroke:#ef6c00,stroke-width:1.5px
 ```
 
-### ۹.۴.۵ب View 5: زیرساخت مشترک (روابط به `audit` و `notifications`) (31 یال)
+### ۴.۵ب View 5: زیرساخت مشترک (روابط به `audit` و `notifications`) (31 یال)
 
 ```mermaid
 flowchart LR
@@ -760,7 +760,7 @@ flowchart LR
   linkStyle 30 stroke:#1565c0
 ```
 
-### ۹.۴.۶ View لایهٔ Composition (جدا از گراف ماژول‌ها؛ ۱۲ یال)
+### ۴.۶ View لایهٔ Composition (جدا از گراف ماژول‌ها؛ ۱۲ یال)
 
 ```mermaid
 flowchart LR
@@ -804,7 +804,7 @@ flowchart LR
 | C-11 | Composition | `cart` | نامشخص (U) | استنباط‌شده از سناریو | استنباطی | پایین | AUDIT-04 E3–E4؛ IMPLEMENTATION_SEQUENCE §6 (تعریف عمومی نقش) | کلاینت‌ها سبد را از طریق لایهٔ API مصرف می‌کنند؛ هیچ سندی مسیر الزامی را تصریح نکرده |
 | C-12 | Composition | `orders` | نامشخص (U) | استنباط‌شده از سناریو | استنباطی | پایین | AUDIT-04 E4–E6 | همان |
 
-### ۹.۴.۷ View مفهومی (گره‌های فرعی؛ نه Django app)
+### ۴.۷ View مفهومی (گره‌های فرعی؛ نه Django app)
 
 ```mermaid
 flowchart TB
@@ -855,7 +855,7 @@ flowchart TB
 
 (این View شامل تعامل اجرایی نیست؛ فقط نسبت‌های مفهومی مستند یا باز را نشان می‌دهد. یال‌های قرمز= مفهوم بدون مالک یا نگاشت بدون مالک.)
 
-### ۹.۴.۸ فهرست همسایگی (Adjacency List) — خروجی هر ماژول
+### ۴.۸ فهرست همسایگی (Adjacency List) — خروجی هر ماژول
 
 | From (Consumer) | To (Provider) [Edge ID (نوع/وضعیت غیر از CB)] | تعداد یال خروجی |
 |---|---|---|
@@ -926,7 +926,7 @@ flowchart TB
 
 مجموع یال‌های ماتریس اصلی = 169؛ مجموع خروجی همهٔ ماژول‌ها = 169.
 
-## ۹.۵ تحلیل لایهٔ Composition
+## ۵. تحلیل لایهٔ Composition
 
 **آنچه مستند است [RV]:** D-051 وجود لایهٔ API/Application Composition را تأیید و محل و قراردادهایش را باز گذاشته است؛ لایه «هماهنگ و ترکیب‌کننده» است و مالک قواعد دامنه، مالک داده یا واسطهٔ اجباری همهٔ تعامل‌ها نیست (`inventory.md`، `DECISIONS.md`). `PROJECT_STRUCTURE.md` پوشه/اپی برای آن ندارد (مرحلهٔ صفر). `IMPLEMENTATION_SEQUENCE.md` §۶ نقش آن را عمومی توضیح می‌دهد.
 
@@ -942,26 +942,26 @@ flowchart TB
 
 **پرسش‌های باز دربارهٔ Composition (بدون راه‌حل):** کدام قراردادها را مصرف می‌کند و کدام را «هماهنگ» می‌کند؛ آیا ترتیب مراحل Checkout با آن است یا نه (A1-05/T4-14: هیچ سندی مالک ترتیب را نام نبرده)؛ مرز آن با `cart` و `orders`.
 
-## ۹.۶ ابهام‌ها و تصمیم‌های مالک
+## ۶. ابهام‌ها و تصمیم‌های مالک
 
-### ۹.۶.۱ تطبیق با موارد قبلی
+### ۶.۱ تطبیق با موارد قبلی
 
 | مورد | وضعیت در اسناد جاری و گراف |
 |---|---|
 | D3-01 (استقلال Suite) | D-052 دامنهٔ Offer را روشن کرد؛ E-052 و E-049 اکنون وابسته به کانال Marketplace‌اند. وابستگی‌های مستقیم مسیر حضوری در گراف: `pos` → `inventory`، `pricing`، `organizations`، `measurement` (و اختیاری `accounts`، `stores`)؛ تخفیف فروشنده از مسیر واسطه‌ای `pos` → `pricing` → `store_promotion` ارزیابی می‌شود؛ `store_promotion` → `inventory` (E-169، جدید). بقیه (مدل شناسه، قرارداد ورودی) باز و در P-01؛ F-010 در دفتر پیگیری به AUDIT-11 رفته است |
 | D3-02 (ارائه‌دهنده‌های بدون مالک) | در گراف به‌صورت U-01…U-27 (۲۷ یال بدون مقصد) و گره‌های مفهومی K-12/K-13 نمایش داده شد؛ هیچ مالکی فرض نشد |
-| D3-03 (گره‌های پرارتباط) | جدول ۹.۲ تعداد یال را نشان می‌دهد؛ شمارش به‌تنهایی نتیجهٔ معماری ندارد |
-| D3-04 | در ۹.۷ به‌عنوان ورودی AUDIT-07 |
+| D3-03 (گره‌های پرارتباط) | جدول ۲ تعداد یال را نشان می‌دهد؛ شمارش به‌تنهایی نتیجهٔ معماری ندارد |
+| D3-04 | در ۷ به‌عنوان ورودی AUDIT-07 |
 | D3-05 (یک‌طرفه) | در ستون Evidence Status؛ نبود اشارهٔ طرف مقابل نبود رابطه تلقی نشد |
-| D3-06 (Composition) | بخش ۹.۵ |
+| D3-06 (Composition) | بخش ۵ |
 | D-047 تا D-052 | رعایت شد؛ اثر در E-052، E-049، E-169، E-128 و K-02/K-03 |
 | E-145 / I-39 | اصل هماهنگی از طریق قرارداد تأییدشده؛ زمان و ماهیت اثر موجودی باز (E-145) |
 | E-155 / I-40 | فرضیه (E-155) |
 | AUDIT-05 | مرجع گزارش ثبت‌شده: ۴۵ تعامل (۱۹ تأییدشده، ۱۱ شکاف، ۱ فرضیه، ۱۴ نیازمند تصمیم) |
 
-### ۹.۶.۲ فهرست تصمیم‌ها و پرسش‌های باز (ادغام‌شده)
+### ۶.۲ فهرست تصمیم‌ها و پرسش‌های باز (ادغام‌شده)
 
-**یادداشت اصلاح گراف:** E-123 و E-135 با تأیید مالک از گراف روابط مستقیم حذف شده‌اند. آثار مفهومی آن‌ها در توضیحات بخش ۹.۱ حفظ شده است؛ هیچ مالکیت داده یا قرارداد جدیدی تصویب نشده است.
+**یادداشت اصلاح گراف:** E-123 و E-135 با تأیید مالک از گراف روابط مستقیم حذف شده‌اند. آثار مفهومی آن‌ها در توضیحات بخش ۱ حفظ شده است؛ هیچ مالکیت داده یا قرارداد جدیدی تصویب نشده است.
 
 | شناسه | موضوع | گزینه‌های قابل بررسی | پیامد بر گراف | شواهد لازم |
 |---|---|---|---|---|
@@ -975,7 +975,7 @@ flowchart TB
 | Q5-10 | فهرست رویدادهای پلتفرمی برای Audit | رده‌ها | E-128، E-172…E-175 | سیاست حریم |
 | Q5-11 | وضعیت E-155 (و ثبت I-39 برای E-145) | فرضیه/تأیید/حذف | E-155 | سناریو |
 | M2-03 | مدل هویت/مجوز کارکنان پلتفرم | مدل واحد/ماژولی/ترکیبی | U-22…U-27 | `accounts.md` §۷ |
-| G6-01 | نمایش Composition | گزینه ۱/۲/۳ (بخش ۹.۵) | ساختار گراف | تصمیم مالک |
+| G6-01 | نمایش Composition | گزینه ۱/۲/۳ (بخش ۵) | ساختار گراف | تصمیم مالک |
 | G6-02 | یال‌های فرضیه در گراف نهایی | وارد با علامت؛ جدا از گراف | شمار یال‌های نمایش‌داده‌شده | — |
 | G6-03 | یال‌های بدون مقصد | گرهٔ جانشین؛ فهرست جدا | یکنواختی گراف | — |
 | G6-04 | E-128 تا تصمیم Q5-10 | «متعارض» بماند؛ حذف؛ ثابت‌شدن به‌صورت رویداد پلتفرمی | وضعیت E-128 | فهرست رویدادها |
@@ -985,7 +985,7 @@ flowchart TB
 
 **مشاهدهٔ مستنداتی (بدون تغییر):** `IMPLEMENTATION_SEQUENCE.md` §۵.۶ هنوز می‌گوید `LOGISTICS_MODEL.md` تخصیص مأموریت را «تعیین‌نشده» می‌داند، در حالی که `LOGISTICS_MODEL.md` (خوانده‌شده در Commit قبلی) با D-011 هم‌سو است؛ و §۱۰ هنوز ممیزی مرحلهٔ سوم را «باید تکمیل شود» می‌نویسد. این اثری بر گراف ندارد.
 
-## ۹.۷ ورودی AUDIT-07 (فقط فهرست؛ بدون تحلیل)
+## ۷. ورودی‌های استخراج‌شده برای AUDIT-07 (فهرست ساختاری، نه نتیجه ممیزی)
 
 ### الف) روابط دوطرفه
 
@@ -1016,13 +1016,13 @@ flowchart TB
 
 ### پ) جهت‌های نامشخص و یال‌های مشکوک
 
-- جهت: بخش ۹.۳.۲ (search/advertising، Composition/advertising، accounts/cart).
+- جهت: بخش ۳.۲ (search/advertising، Composition/advertising، accounts/cart).
 - یال‌های با شواهد متعارض یا وابسته به تصمیم: E-049, E-170, E-171.
 - یال‌های فرضیه: E-002, E-003, E-012, E-025, E-041, E-048, E-089, E-090, E-106, E-120, E-129, E-136, E-137, E-155, E-168, E-172, E-173, E-174, E-175 (19 یال).
 - گره‌های پرارتباط (بدون نتیجه‌گیری): `orders`، `settlements`، `search`، `support`، `cart`، `pos`.
 
 
-## ۹.۸ محدودیت‌ها، پوشش اعتبارسنجی و جمع‌بندی گراف
+## ۸. محدودیت‌ها، پوشش اعتبارسنجی و جمع‌بندی گراف
  
 **وضعیت پوشش اسناد و بازاعتبارسنجی:**
 
@@ -1041,11 +1041,11 @@ flowchart TB
 
 **مرز تصمیم:** گزارش گراف و اعتبارسنجی آن، تصمیم جدیدی درباره مالکیت داده، API، Schema، Event Payload، فناوری، ترتیب Checkout، مرز ماژول‌ها یا پیاده‌سازی ایجاد نمی‌کند. D-051 و سایر تصمیمات رسمی در `docs/DECISIONS.md` مرجع باقی می‌مانند.
 
-## ۱۰. سابقه بازاعتبارسنجی و ارزیابی روابط مفهومی
+## ۹. سابقه بازاعتبارسنجی و ارزیابی روابط مفهومی
 
 این بخش جزئیات بازاعتبارسنجی ۵۴ رابطه، منبع هر دسته و ارزیابی مستقل K/P/C را حفظ می‌کند. «پشتیبانی‌شده» در این جداول به معنی پشتیبانی شواهد از جهت و مسئولیت دامنه‌ای است؛ به معنی مجوز دسترسی مستقیم به جداول یا نهایی‌شدن قرارداد فنی نیست.
 
-### ۱۰.۱ بازاعتبارسنجی — دسته اول (۱۰ رابطه)
+### ۹.۱ بازاعتبارسنجی — دسته اول (۱۰ رابطه)
 
 **Review method:** Both consumer and provider module documents were checked where applicable. “Supported” means the direction and domain responsibility are evidenced; it does not authorize direct table access or settle the implementation-level API/event contract.
 
@@ -1078,7 +1078,7 @@ flowchart TB
 
 
 
-### ۱۰.۲ بازاعتبارسنجی — دسته دوم (۱۰ رابطه)
+### ۹.۲ بازاعتبارسنجی — دسته دوم (۱۰ رابطه)
 
 **Review method:** Consumer/provider module documents were re-read on the working branch. The assessment separates a supported domain interaction from whether it is mandatory in every channel or scenario. A confirmed interaction does not imply direct table access.
 
@@ -1118,7 +1118,7 @@ flowchart TB
 
 
 
-### ۱۰.۳ بازاعتبارسنجی — دسته سوم (۱۰ رابطه)
+### ۹.۳ بازاعتبارسنجی — دسته سوم (۱۰ رابطه)
 
 **Review method:** The source module documents were re-read on the working branch. The classification validates the domain interaction and direction separately from any unapproved implementation detail. In particular, availability checks are not treated as reservations.
 
@@ -1152,7 +1152,7 @@ flowchart TB
 
 
 
-### ۱۰.۴ بازاعتبارسنجی — دسته چهارم (۱۰ رابطه)
+### ۹.۴ بازاعتبارسنجی — دسته چهارم (۱۰ رابطه)
 
 **Review method:** Re-read the current source documents for both sides of each relationship. The assessment below validates the documented domain interaction and its direction; it does not imply direct database access or that every interaction is mandatory in every business scenario.
 
@@ -1189,7 +1189,7 @@ flowchart TB
 **10/10 relationships are supported** at the documented domain-interaction level. Three classifications need explicit qualification in the final graph/report: E-099 is limited to courier/transport obligations; E-118 is conditional on business/store/branch context; E-119 is optional for local-only Business Items but required to link an item for Marketplace listing. E-121 is a core integration contract for the integrated POS + Inventory product. No new architecture decision is made.
 
 
-### ۱۰.۵ بازاعتبارسنجی — دسته پنجم (۱۰ رابطه)
+### ۹.۵ بازاعتبارسنجی — دسته پنجم (۱۰ رابطه)
 
 **Review method:** Re-read both source documents for each relationship on the working branch. This batch found two material overstatements in the original “confirmed” set: E-123 and E-135 do not establish direct edges in the dependency graph. A domain concept may be financially or operationally related without being a direct module dependency.
 
@@ -1227,7 +1227,7 @@ flowchart TB
 **8/10 relationships are supported as direct or explicitly conditional domain dependencies.** E-123 and E-135 are not validated as direct edges: E-123 is mediated through Pricing; E-135's accounting effect is evidenced through transaction/order source data rather than direct access to Platform Promotions. These two rows require graph/report reclassification, not a new architecture decision. E-127 and E-142 are conditional and must not be presented as universal mandatory dependencies.
 
 
-### ۱۰.۶ بازاعتبارسنجی — دسته ششم (۴ رابطه)
+### ۹.۶ بازاعتبارسنجی — دسته ششم (۴ رابطه)
 
 | ID | Relationship | Outcome | Evidence and qualification |
 |---|---|---|---|
@@ -1253,7 +1253,7 @@ All 4 rows are supported at the domain-interaction level. E-143 and E-145 are co
 **Confirmed-row revalidation complete: 54/54 rows reviewed across six batches.** This does not mean all 54 are accepted as direct graph edges: E-123 and E-135 were found to be unsupported as direct dependencies and require reclassification; conditional and mediated relationships must retain their qualifications. The next step is a consolidated reconciliation of the 54 rows against the graph, plus separate completion of K-01..K-13, C-01..C-12, unknown U-xx relations, and structural graph checks. No owner decision or official architecture change is implied by this working assessment.
 
 
-### ۱۰.۷ ارزیابی روابط مفهومی K-01…K-13
+### ۹.۷ ارزیابی روابط مفهومی K-01…K-13
 
 **Scope and interpretation:** The K-series in the Claude report is placed in a conceptual view, not the module dependency matrix. Revalidation confirms that these entries are not all “prerequisites” in the architectural/dependency sense. Most are relationships between domain concepts/entities. They must not be counted as module-to-module dependency edges or used to infer Django app boundaries. The separate P-01…P-07 list in the report is the actual list of conceptual prerequisites/open design topics.
 
@@ -1298,7 +1298,7 @@ All 4 rows are supported at the domain-interaction level. E-143 and E-145 are co
 - No new architecture decision is made here. This is a working assessment for owner review only.
 
 
-### ۱۰.۸ ارزیابی پیش‌نیازهای مفهومی P-01…P-07
+### ۹.۸ ارزیابی پیش‌نیازهای مفهومی P-01…P-07
 
 The P-series is distinct from K-01…K-13. These are cross-cutting design prerequisites/open questions, not module dependency edges. Their value is to identify which contracts or workflows cannot be finalized until a shared concept is clarified.
 
@@ -1345,7 +1345,7 @@ The P-series is distinct from K-01…K-13. These are cross-cutting design prereq
 - P-07: conceptual ownership boundaries are known; state machine and shipment cardinality/grouping remain unresolved.
 - No new architecture decision is made here. These are working assessment findings for owner review.
 
-### ۱۰.۹ ارزیابی روابط Composition با شناسه‌های C-01…C-12
+### ۹.۹ ارزیابی روابط Composition با شناسه‌های C-01…C-12
 
 **Interpretation rule:** D-051 approves a shared API/Application Composition layer inside the Django Modular Monolith. It does not create a new Django app, data owner, or automatic mandatory dependency on every domain module. The C-series should be read as composition/use-case interactions, not as ordinary module-to-module domain dependency edges. Each relation must retain its scenario and evidence strength.
 
@@ -1397,11 +1397,11 @@ The P-series is distinct from K-01…K-13. These are cross-cutting design prereq
 
 
 
-## ۱۱. کنترل یکپارچگی ساختاری و اعتبارسنجی متقاطع Codex
+## ۱۰. کنترل یکپارچگی ساختاری و اعتبارسنجی متقاطع Codex
 
 **Scope:** Independent parsing of the relationship matrix, Mermaid views, adjacency tables, U-series, and SCC calculations; the owner's earlier approval to remove E-123/E-135; and the read-only Codex cross-check completed on 2026-12-26. These are working-branch report corrections, not new architecture decisions.
 
-### ۱۱.۱ اصلاحات معنایی نهایی
+### ۱۰.۱ اصلاحات معنایی نهایی
 
 | Edge / item | Previous treatment | Corrected treatment | Evidence / qualification |
 |---|---|---|---|
@@ -1416,7 +1416,7 @@ The P-series is distinct from K-01…K-13. These are cross-cutting design prereq
 
 These corrections refine evidence, direction, classification, and presentation only. They do not approve new module ownership, API/service contracts, event payloads, database access, or implementation choices.
 
-### ۱۱.۲ کنترل مجدد شمارش ماتریس
+### ۱۰.۲ کنترل مجدد شمارش ماتریس
 
 | Check | Recalculated result |
 |---|---:|
@@ -1439,7 +1439,7 @@ These corrections refine evidence, direction, classification, and presentation o
 
 All category totals sum to 169. The two retained parallel pairs represent distinct concerns, not duplicate rows.
 
-### ۱۱.۳ کنترل نمودارها، Mermaid و فهرست همسایگی
+### ۱۰.۳ کنترل نمودارها، Mermaid و فهرست همسایگی
 
 | View | Relationship IDs |
 |---|---:|
@@ -1454,11 +1454,11 @@ The 169 matrix relationship IDs appear exactly once across the five Mermaid view
 
 The 29-row outgoing adjacency list sums to 169, and incoming counts/distinct consumer lists were regenerated from the matrix. The node-degree table reflects the removal of E-011 and the reclassification of E-128: Verification has one fewer domain outgoing edge; Stores has one fewer domain incoming edge; POS has one fewer domain outgoing edge and one infrastructure outgoing edge; Audit has one fewer domain incoming edge and one additional infrastructure incoming edge.
 
-### ۱۱.۴ پوشش ماژول‌ها و U-series
+### ۱۰.۴ پوشش ماژول‌ها و U-series
 
 All U-01 through U-27 identifiers remain present exactly once and in sequence; no U-series item was converted into a confirmed dependency. The graph still has 29 module nodes: 28 participate in at least one relationship and `common` remains isolated.
 
-### ۱۱.۵ محاسبه مستقل SCC
+### ۱۰.۵ محاسبه مستقل SCC
 
 Tarjan SCC analysis was rerun on the corrected matrix, collapsing only parallel edges with identical directed endpoints for topology:
 
@@ -1471,7 +1471,7 @@ Tarjan SCC analysis was rerun on the corrected matrix, collapsing only parallel 
 These are graph-theoretic results only. They do not prove an architectural cycle, a forbidden dependency, or a module ownership violation. Paths containing optional, one-sided, or hypothetical edges must not be interpreted as confirmed mandatory dependencies.
 
 
-### ۱۱.۶ طبقه‌بندی U-01…U-27 — موارد حل‌نشده، نه یال گراف
+### ۱۰.۶ طبقه‌بندی U-01…U-27 — موارد حل‌نشده، نه یال گراف
 
 **Interpretation:** U-01…U-27 are unresolved consumer-side requirements or references whose provider/owner is not established by the cited material. They are not confirmed module-to-module edges and must not be added to the 169-edge matrix merely to complete the picture.
 
@@ -1491,7 +1491,7 @@ These are graph-theoretic results only. They do not prove an architectural cycle
 
 **Count reconciliation:** 2 + 4 + 1 + 1 + 1 + 2 + 4 + 2 + 3 + 1 + 6 = 27 U items. U-08 and U-14/U-15 carry explicit “possible/inferred consumer” qualifications. No U item was promoted to a confirmed graph edge and no provider was invented.
 
-#### ۱۱.۷ وضعیت نهایی U-series
+#### ۱۰.۷ وضعیت نهایی U-series
 
 - U-01…U-11: delivery and financial-policy topics; they need decomposition into separate concepts before provider ownership can be decided.
 - U-12…U-17: product/offer identity and mapping topics; they are central to Marketplace listing and inventory consistency, but mapping ownership and record shape remain open.
@@ -1501,9 +1501,9 @@ These are graph-theoretic results only. They do not prove an architectural cycle
 
 
 
-## ۱۲. نتیجه نهایی ممیزی و تأیید مالک
+## ۱۱. نتیجه نهایی ممیزی و تأیید مالک
 
-### ۱۲.۱ کارهای انجام‌شده
+### ۱۱.۱ کارهای انجام‌شده
 
 1. Revalidated all 54 relationships initially labelled “confirmed” in six batches. E-123 and E-135 were removed as unsupported direct edges with the owner's explicit approval; the Codex cross-check then identified E-011 as an information-flow statement rather than a reverse dependency, so it was also removed from the dependency graph. The remaining matrix has 51 confirmed evidence labels.
 2. Reviewed K-01…K-13 and separated conceptual associations from module dependencies; K-12 and K-13 require decomposition.
@@ -1513,7 +1513,7 @@ These are graph-theoretic results only. They do not prove an architectural cycle
 6. Classified all 27 U items without inventing providers.
 7. Completed the independent read-only Codex cross-check of all 29 active module documents and the graph report; incorporated the accepted semantic corrections and verified the updated graph report by GitHub read-back.
 
-### ۱۲.۲ محدودیت‌ها و ریسک‌های باقی‌مانده
+### ۱۱.۲ محدودیت‌ها و ریسک‌های باقی‌مانده
 
 - The original Claude report did not fully reopen all 29 module documents during AUDIT-06. Codex subsequently reviewed all 29 active module documents, but that cross-check does not mean every one of the 99 one-sided documented rows was independently revalidated edge by edge. Those 99 retain their evidence classification and must not be described as individually revalidated in this pass.
 - The 19 hypothesis rows remain hypotheses. E-168 and E-172…E-175 in particular must not be interpreted as established event contracts.
@@ -1522,7 +1522,7 @@ These are graph-theoretic results only. They do not prove an architectural cycle
 - SCC membership is a graph-theoretic result, not proof of an architectural cycle or a violation. Resolving cycles belongs to AUDIT-07.
 - No API, schema, event payload, transaction boundary, technology, module boundary, or implementation sequence has been approved by this assessment.
 
-### ۱۲.۳ نتیجه ممیزی و شروط
+### ۱۱.۳ نتیجه ممیزی و شروط
 
 **نتیجه نهایی: PASS WITH CONDITIONS.** این نتیجه به معنی پذیرش خروجی ممیزی و بسته‌شدن AUDIT-06 است، نه تصویب بی‌قیدوشرط معماری تفصیلی.
 
@@ -1534,7 +1534,7 @@ Conditions:
 5. Carry unresolved P-series and graph-cycle questions into their designated later stages; do not solve them by editing AUDIT-06.
 6. The independent read-only Codex cross-check of all 29 active module documents has been completed. No further cross-check is currently required unless a new material discrepancy is identified.
 
-### ۱۲.۴ سابقه تأیید مالک و وضعیت ادغام
+### ۱۱.۴ سابقه تأیید مالک و وضعیت ادغام
 
 مالک در ۲۰۲۶-۱۲-۲۶ موارد زیر را صریحاً تأیید کرد:
 - پذیرش نتیجه `PASS WITH CONDITIONS` و بستن مرحله AUDIT-06.
@@ -1544,7 +1544,7 @@ Conditions:
 پس از پذیرش خروجی ممیزی، مالک به‌صورت جداگانه ادغام PR #113 را نیز صریحاً مجاز کرد. PR #113 در ۲۰۲۶-۱۲-۲۶ با Commit `dc5a92224655cd38e4aa3a83cd6705e5faf91ac0` در `main` ادغام شد. گزارش یکپارچه حاضر در شاخه `audit-06-final-report-working` برای بازبینی آماده شده و هنوز در `main` ادغام نشده است.
 
 
-## ۱۳. جایگاه این گزارش و اسناد تاریخی
+## پیوست: جایگاه این گزارش و اسناد تاریخی
 
 - این فایل تنها مرجع یکپارچه و جاری برای خروجی AUDIT-06 است.
 - `06-module-dependency-graph-review.md` و `06-chatgpt-working-assessment.md` به‌عنوان اسناد تاریخی و منابع ردیابی حفظ می‌شوند؛ محتوای معتبر آن‌ها در این گزارش ادغام شده و دیگر مرجع جاری مستقل نیستند.
