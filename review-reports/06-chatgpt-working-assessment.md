@@ -1,6 +1,8 @@
 # AUDIT-06 — ChatGPT Working Assessment (Non-authoritative)
 
-> **Status:** Owner-accepted AUDIT-06 assessment (`PASS WITH CONDITIONS`) and accepted working-branch deliverable. This is not unconditional architecture approval and does not replace the original Claude review report. Prepared for final PR review and possible merge into `main`.
+> **وضعیت تاریخی:** محتوای ارزیابی، بازاعتبارسنجی ۵۴ رابطه، K/P/C/U، اصلاحات Codex و نتیجه مالک در `06-audit-final-report.md` ادغام شده است. این فایل برای ردیابی تاریخچه حفظ شده و دیگر مرجع جاری یا مستقل AUDIT-06 نیست.
+
+> **Status:** Historical working assessment; use `review-reports/06-audit-final-report.md` as the sole current AUDIT-06 reference.
 > **Last updated:** 2026-12-26
 > **Working branch:** `audit-06-working-notes`
 > **Base branch / starting commit:** `main` at `8ad69e156988110b8da5b637450eb4f4f19671d3`
@@ -13,11 +15,11 @@ This file preserves interim findings from the independent owner/ChatGPT review o
 
 - The assessment findings and corrected graph are accepted by the owner as the AUDIT-06 output, subject to the limitations and conditions recorded in Section 20. This acceptance does not convert hypotheses or one-sided evidence into approved architecture.
 - A relationship assessment here does not itself approve a dependency, data ownership rule, API contract, event, or architecture decision.
-- The owner-approved corrections recorded in Sections 18–20 are accepted for the AUDIT-06 report. No additional architecture or implementation decision is implied.
-- Do not merge this branch into `main` without the owner's explicit authorization for the merge. Do not edit official architecture decisions or module documents based only on these assessment notes.
+- The owner-approved corrections recorded in Sections 18–20 are consolidated in the final report. No additional architecture or implementation decision is implied.
+- The accepted AUDIT-06 outputs were merged into `main` through PR #113 on 2026-12-26. This historical file is superseded by `06-audit-final-report.md`.
 - Record evidence with source paths and the exact source blob SHAs where available.
 - Keep the original AUDIT-06 relationship IDs (E-xxx), concept IDs (K-xx), and Composition IDs (C-xx) for traceability.
-- The review is being conducted internally first; do not consume Claude's limited allowance unless a genuinely independent external review is necessary.
+- This file is retained only for historical traceability; consult the integrated final report for the current audit result.
 
 ## 2. Review baseline and known report limitations
 
