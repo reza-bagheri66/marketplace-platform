@@ -16,24 +16,24 @@
 
 **شمار ماژول‌ها.** هر ۲۹ ماژول با فهرست پوشهٔ `app-docs/` در Commit مبنا کنترل شد (۲۹ فایل اصلی + ۴ فایل `future/` که در گراف نیامده‌اند). `common` در گراف فقط یک گرهٔ منفرد است (هیچ رابطه‌ای ندارد).
 
-**شمار روابط در ماتریس اصلی:** 172 یال؛ هر کدام فقط یک بار. این عدد از ۱۶۷ رابطهٔ AUDIT-03 با کسر ۳ مورد (E-073 و E-074 که طبق ارزیابی مالک AUDIT-04 از نقشهٔ وابستگی حذف شده‌اند؛ E-078 که جهت جایگزین E-072 است و در جدول اختلاف جهت آمده) و افزودن ۸ رابطهٔ تازهٔ برگرفته از AUDIT-04/05 (E-168 تا E-175) به‌دست می‌آید. یال‌های «بدون مقصد» (U-xx)، یال‌های Composition (C-xx) و روابط مفهومی (K-xx) جدا شمرده می‌شوند و در 172 نیستند.
+**شمار روابط در ماتریس اصلی:** 170 یال و 168 زوج جهت‌دار یکتا؛ هر رابطه فقط یک بار ثبت شده است. این عدد از ۱۶۷ رابطهٔ AUDIT-03 با کسر ۳ مورد (E-073 و E-074 که طبق ارزیابی مالک AUDIT-04 از نقشهٔ وابستگی حذف شده‌اند؛ E-078 که جهت جایگزین E-072 است و در جدول اختلاف جهت آمده) و افزودن ۸ رابطهٔ تازهٔ برگرفته از AUDIT-04/05 (E-168 تا E-175) به‌دست می‌آید. یال‌های «بدون مقصد» (U-xx)، یال‌های Composition (C-xx) و روابط مفهومی (K-xx) جدا شمرده می‌شوند و در 172 نیستند.
 
 **تفکیک سه محور مستقل:**
 
 | محور | مقدار | تعداد یال |
 |---|---|---|
-| نوع رابطه | وابستگی الزامی دامنه‌ای/قراردادی | 81 |
-| نوع رابطه | همکاری اختیاری/سناریومحور | 52 |
+| نوع رابطه | وابستگی الزامی دامنه‌ای/قراردادی | 80 |
+| نوع رابطه | همکاری اختیاری/سناریومحور | 51 |
 | نوع رابطه | زیرساخت مشترک | 30 |
 | نوع رابطه | نامشخص/مورد اختلاف | 9 |
-| وضعیت شواهد | تأییدشده (دوطرفه یا تصمیم مصوب) | 54 |
+| وضعیت شواهد | تأییدشده (دوطرفه یا تصمیم مصوب) | 52 |
 | وضعیت شواهد | مستند یک‌طرفه | 97 |
 | وضعیت شواهد | فرضیه/نیازمند راستی‌آزمایی | 21 |
-| وضعیت اعتبار | مستند و جاری | 147 |
+| وضعیت اعتبار | مستند و جاری | 145 |
 | وضعیت اعتبار | پیشنهاد/فرضیه | 21 |
 | وضعیت اعتبار | وابسته به تصمیم مالک | 1 |
 | وضعیت اعتبار | شواهد متعارض/ناکافی | 3 |
-| اطمینان | بالا | 117 |
+| اطمینان | بالا | 115 |
 | اطمینان | متوسط | 31 |
 | اطمینان | پایین | 24 |
 
@@ -41,17 +41,19 @@
 
 | نوع رابطه \ وضعیت شواهد | تأییدشده (دوطرفه یا تصمیم مصوب) | مستند یک‌طرفه | استنباط‌شده از سناریو | فرضیه/نیازمند راستی‌آزمایی | نیازمند تصمیم مالک | جمع |
 |---|---|---|---|---|---|---|
-| وابستگی الزامی دامنه‌ای/قراردادی | 37 | 44 | 0 | 0 | 0 | 81 |
-| همکاری اختیاری/سناریومحور | 14 | 30 | 0 | 8 | 0 | 52 |
+| وابستگی الزامی دامنه‌ای/قراردادی | 36 | 44 | 0 | 0 | 0 | 80 |
+| همکاری اختیاری/سناریومحور | 13 | 30 | 0 | 8 | 0 | 51 |
 | زیرساخت مشترک | 3 | 20 | 0 | 7 | 0 | 30 |
 | نامشخص/مورد اختلاف | 0 | 3 | 0 | 6 | 0 | 9 |
-| **جمع** | 54 | 97 | 0 | 21 | 0 | 172 |
+| **جمع** | 52 | 97 | 0 | 21 | 0 | 170 |
 
 (وضعیت‌های «استنباط‌شده از سناریو» و «نیازمند تصمیم مالک» در ماتریس اصلی به‌عنوان وضعیت شواهد استفاده نشد؛ آن موارد در محور اعتبار یا در جدول‌های جانبی آمده‌اند.)
 
 **مهم‌ترین ابهام‌ها و محدودیت‌ها:**
 - ۲۷ یال بدون مقصد (U-xx) نشان می‌دهد مصرف‌کننده‌ای وجود دارد اما ارائه‌دهنده در اسناد نام‌برده نشده است؛ این‌ها در ماتریس اصلی نیستند.
 - 97 یال «مستند یک‌طرفه» است؛ این به معنی نبود رابطه در سند طرف مقابل نیست. برچسب از ستون شواهد AUDIT-03 استخراج شده و ممکن است با بازخوانی کامل ارتقا یابد (بخش ۹.۸).
+- **بازطبقه‌بندی E-123:** از ماتریس و نمودار مستقیم حذف شد؛ `pos.md` مسیر POS → Pricing → Store Promotion را مستند می‌کند، نه وابستگی مستقیم POS → Store Promotion. دو رابطهٔ واسطه‌ای مستند در گراف باقی می‌مانند.
+- **بازطبقه‌بندی E-135:** از ماتریس و نمودار مستقیم حذف شد؛ `platform_accounting.md` §4.7 تصریح می‌کند Platform Accounting آثار حسابداری را از اطلاعات مبدأ دریافت می‌کند و به داده‌های داخلی Platform Promotions دسترسی مستقیم ندارد. رابطهٔ مفهومی اثر مالی محفوظ است، اما یال مستقیم ماژولی تأیید نشده است.
 - لایهٔ Composition در گراف ماژول‌ها نیامده و در View جداگانه است؛ هیچ گزینه‌ای تصویب نشده.
 - در این مرحله ۲۹ سند ماژولی دوباره کامل خوانده نشدند؛ گراف بر جدول‌های ثبت‌شدهٔ AUDIT-03/04/05 و خوانش‌های همین جلسه استوار است (بخش ۹.۸).
 
@@ -73,8 +75,8 @@
 | `advertising` | بازار و تجارت | تبلیغ پولی، جایگاه، بودجه | ماژول دامنه‌ای | حاضر در ماتریس | 5 | 3 | 1 | 0 |
 | `commerce` | بازار و تجارت | Offer و شرایط غیرقیمتی (عرضهٔ Marketplace، D-052) | ماژول دامنه‌ای | حاضر در ماتریس | 7 | 9 | 1 | 0 |
 | `pricing` | بازار و تجارت | داده قیمت فروشنده و اجرای محاسبه | ماژول دامنه‌ای | حاضر در ماتریس | 3 | 6 | 1 | 0 |
-| `store_promotion` | بازار و تجارت | قواعد تخفیف فروشنده | ماژول دامنه‌ای | حاضر در ماتریس | 4 | 4 | 1 | 0 |
-| `platform_promotions` | بازار و تجارت | قواعد تخفیف تأمین‌شده توسط پلتفرم (فقط Marketplace) | ماژول دامنه‌ای | حاضر در ماتریس | 3 | 4 | 1 | 0 |
+| `store_promotion` | بازار و تجارت | قواعد تخفیف فروشنده | ماژول دامنه‌ای | حاضر در ماتریس | 4 | 3 | 1 | 0 |
+| `platform_promotions` | بازار و تجارت | قواعد تخفیف تأمین‌شده توسط پلتفرم (فقط Marketplace) | ماژول دامنه‌ای | حاضر در ماتریس | 3 | 3 | 1 | 0 |
 | `b2b` | بازار و تجارت | قواعد صلاحیت خرید عمده و رابطهٔ همکاری | ماژول دامنه‌ای | حاضر در ماتریس | 5 | 4 | 1 | 0 |
 | `cart` | خرید و سفارش | سبد و آماده‌سازی Checkout | ماژول دامنه‌ای | حاضر در ماتریس | 9 | 0 | 0 | 0 |
 | `orders` | خرید و سفارش | سفارش مشتری/فروشگاهی، Snapshot، چرخهٔ عمر | ماژول دامنه‌ای | حاضر در ماتریس | 15 | 8 | 2 | 0 |
@@ -82,8 +84,8 @@
 | `settlements` | خرید و سفارش | تعهد مالی، تخصیص، مانده، تسویه | ماژول دامنه‌ای | حاضر در ماتریس | 11 | 2 | 2 | 0 |
 | `returns` | خرید و سفارش | مرجوعی سفارش Marketplace | ماژول دامنه‌ای | حاضر در ماتریس | 5 | 3 | 2 | 0 |
 | `inventory` | عملیات کسب‌وکار | Business Item، موجودی، انبار، رزرو | ماژول دامنه‌ای | حاضر در ماتریس | 4 | 12 | 2 | 0 |
-| `pos` | عملیات کسب‌وکار | فروش حضوری، صندوق، شیفت | ماژول دامنه‌ای | حاضر در ماتریس | 9 | 2 | 0 | 0 |
-| `platform_accounting` | عملیات کسب‌وکار | حسابداری شرکت بهره‌بردار پلتفرم | ماژول دامنه‌ای | حاضر در ماتریس | 8 | 0 | 1 | 0 |
+| `pos` | عملیات کسب‌وکار | فروش حضوری، صندوق، شیفت | ماژول دامنه‌ای | حاضر در ماتریس | 8 | 2 | 0 | 0 |
+| `platform_accounting` | عملیات کسب‌وکار | حسابداری شرکت بهره‌بردار پلتفرم | ماژول دامنه‌ای | حاضر در ماتریس | 7 | 0 | 1 | 0 |
 | `logistics` | لجستیک | Shipment، Mission، Assignment، Custody، شواهد تحویل | ماژول دامنه‌ای | حاضر در ماتریس | 7 | 6 | 2 | 0 |
 | `notifications` | ارتباط و اعتماد | اعلان‌ها (حوض زیرساختی) | حوض زیرساختی | حاضر در ماتریس | 2 | 0 | 1 | 12 |
 | `reviews` | ارتباط و اعتماد | امتیاز و نظر | ماژول دامنه‌ای | حاضر در ماتریس | 6 | 2 | 0 | 0 |
@@ -230,7 +232,6 @@ Offer، Business Item، محصول/گونهٔ Catalog، Customer Order، Store O
 | E-120 | `inventory` | `notifications` | زیرساخت مشترک | فرضیه/نیازمند راستی‌آزمایی | پیشنهاد/فرضیه | پایین | سناریو: B — اعلان تغییر مرجع به فروشگاه (ارسال‌کننده نامشخص) | inventory.md؛ catalog.md تصمیم | E-120 (AUDIT-03)؛ AUDIT-05: I-02 | — |
 | E-121 | `pos` | `inventory` | وابستگی الزامی دامنه‌ای/قراردادی | تأییدشده (دوطرفه یا تصمیم مصوب) | مستند و جاری | بالا | سناریو: C — کالا و موجودی؛ اعلام اثر فروش و کاهش موجودی | pos.md مرز؛ inventory.md | E-121 (AUDIT-03)؛ AUDIT-04 §10؛ AUDIT-05: I-12 | — |
 | E-122 | `pos` | `pricing` | وابستگی الزامی دامنه‌ای/قراردادی | تأییدشده (دوطرفه یا تصمیم مصوب) | مستند و جاری | بالا | سناریو: C، D — قیمت معتبر فروش حضوری | pos.md؛ pricing.md | E-122 (AUDIT-03)؛ AUDIT-04 §10؛ AUDIT-05: I-33، I-37 | — |
-| E-123 | `pos` | `store_promotion` | وابستگی الزامی دامنه‌ای/قراردادی | تأییدشده (دوطرفه یا تصمیم مصوب) | مستند و جاری | بالا | سناریو: C، D — تخفیف‌های مجاز کانال حضوری | pos.md؛ store_promotion.md | E-123 (AUDIT-03)؛ AUDIT-04 §10 | جدول §5: اختیاری |
 | E-124 | `pos` | `organizations` | وابستگی الزامی دامنه‌ای/قراردادی | تأییدشده (دوطرفه یا تصمیم مصوب) | مستند و جاری | بالا | سناریو: A، C — عضویت و مجوز کاربران | pos.md؛ organizations.md | E-124 (AUDIT-03)؛ AUDIT-04 §10؛ AUDIT-05: I-24 | — |
 | E-125 | `pos` | `measurement` | وابستگی الزامی دامنه‌ای/قراردادی | تأییدشده (دوطرفه یا تصمیم مصوب) | مستند و جاری | بالا | سناریو: C — واحد و تبدیل در فروش حضوری | pos.md؛ measurement.md §4 | E-125 (AUDIT-03)؛ AUDIT-04 §10 | در جدول §5 نیامده |
 | E-126 | `pos` | `accounts` | همکاری اختیاری/سناریومحور | مستند یک‌طرفه | مستند و جاری | متوسط | سناریو: C — هویت صندوقدار/کاربر (ضمنی) | pos.md (صریح نیست)؛ D-048 | E-126 (AUDIT-03)؛ AUDIT-04 §10 | دسترسی در حالت آفلاین باز |
@@ -242,7 +243,6 @@ Offer، Business Item، محصول/گونهٔ Catalog، Customer Order، Store O
 | E-132 | `platform_accounting` | `orders` | همکاری اختیاری/سناریومحور | مستند یک‌طرفه | مستند و جاری | بالا | سناریو: E — مبالغ و شرایط معتبر سفارش | platform_accounting.md §4.3 | E-132 (AUDIT-03)؛ AUDIT-04 §10 | — |
 | E-133 | `platform_accounting` | `returns` | همکاری اختیاری/سناریومحور | تأییدشده (دوطرفه یا تصمیم مصوب) | مستند و جاری | بالا | سناریو: F — اثر مرجوعی بر حسابداری شرکت | platform_accounting.md §4.3؛ returns.md | E-133 (AUDIT-03)؛ AUDIT-04 §10 | — |
 | E-134 | `platform_accounting` | `advertising` | همکاری اختیاری/سناریومحور | مستند یک‌طرفه | مستند و جاری | بالا | هزینه/درآمد کمپین تبلیغ | platform_accounting.md §4.4 | E-134 (AUDIT-03) | — |
-| E-135 | `platform_accounting` | `platform_promotions` | همکاری اختیاری/سناریومحور | تأییدشده (دوطرفه یا تصمیم مصوب) | مستند و جاری | بالا | اثر مالی تخفیف تأمین‌شده توسط پلتفرم | platform_accounting.md §4.7؛ platform_promotions.md | E-135 (AUDIT-03) | — |
 | E-136 | `platform_accounting` | `pos` | همکاری اختیاری/سناریومحور | فرضیه/نیازمند راستی‌آزمایی | پیشنهاد/فرضیه | متوسط | سناریو: C — پیش‌فرض نیست؛ فقط اگر اثر واقعی شرکت و قرارداد جدا باشد | platform_accounting.md §4.5 | E-136 (AUDIT-03)؛ AUDIT-04 §10 | — |
 | E-137 | `platform_accounting` | `inventory` | همکاری اختیاری/سناریومحور | فرضیه/نیازمند راستی‌آزمایی | پیشنهاد/فرضیه | متوسط | سناریو: C — پیش‌فرض نیست؛ مانند بالا | platform_accounting.md §4.5 | E-137 (AUDIT-03)؛ AUDIT-04 §10 | — |
 | E-138 | `platform_accounting` | `audit` | زیرساخت مشترک | مستند یک‌طرفه | مستند و جاری | بالا | تکمیل‌کنندهٔ audit عمومی | platform_accounting.md §2.5،§4.6 | E-138 (AUDIT-03) | — |
@@ -510,7 +510,7 @@ flowchart LR
   linkStyle 44 stroke:#c62828,stroke-width:2px
 ```
 
-### ۹.۴.۴ View 3: سفارش، پرداخت، لجستیک، مرجوعی، مالی و اعتماد (62 یال)
+### ۹.۴.۴ View 3: سفارش، پرداخت، لجستیک، مرجوعی، مالی و اعتماد (61 یال)
 
 ```mermaid
 flowchart LR
@@ -576,7 +576,6 @@ flowchart LR
   platform_accounting -.->|"O·E-132"| orders
   platform_accounting -->|"O·E-133"| returns
   platform_accounting -.->|"O·E-134"| advertising
-  platform_accounting -->|"O·E-135"| platform_promotions
   platform_accounting -.->|"O·E-136"| pos
   platform_accounting -.->|"O·E-137"| inventory
   logistics -.->|"R·E-139"| orders
@@ -628,26 +627,26 @@ flowchart LR
   linkStyle 33 stroke:#1565c0
   linkStyle 34 stroke:#1565c0
   linkStyle 36 stroke:#1565c0
+  linkStyle 37 stroke:#ef6c00,stroke-width:1.5px
   linkStyle 38 stroke:#ef6c00,stroke-width:1.5px
-  linkStyle 39 stroke:#ef6c00,stroke-width:1.5px
-  linkStyle 40 stroke:#1565c0
+  linkStyle 39 stroke:#1565c0
+  linkStyle 46 stroke:#1565c0
   linkStyle 47 stroke:#1565c0
   linkStyle 48 stroke:#1565c0
   linkStyle 49 stroke:#1565c0
   linkStyle 50 stroke:#1565c0
-  linkStyle 51 stroke:#1565c0
-  linkStyle 52 stroke:#ef6c00,stroke-width:1.5px
+  linkStyle 51 stroke:#ef6c00,stroke-width:1.5px
+  linkStyle 52 stroke:#1565c0
   linkStyle 53 stroke:#1565c0
   linkStyle 54 stroke:#1565c0
   linkStyle 55 stroke:#1565c0
   linkStyle 56 stroke:#1565c0
-  linkStyle 57 stroke:#1565c0
+  linkStyle 58 stroke:#1565c0
   linkStyle 59 stroke:#1565c0
   linkStyle 60 stroke:#1565c0
-  linkStyle 61 stroke:#1565c0
 ```
 
-### ۹.۴.۵ View 4: Business Management Suite (`pos` و `inventory`) (13 یال)
+### ۹.۴.۵ View 4: Business Management Suite (`pos` و `inventory`) (12 یال)
 
 ```mermaid
 flowchart LR
@@ -667,7 +666,6 @@ flowchart LR
   inventory -->|"O·E-119"| catalog
   pos -->|"R·E-121"| inventory
   pos -->|"R·E-122"| pricing
-  pos -->|"R·E-123"| store_promotion
   pos -->|"R·E-124"| organizations
   pos -->|"R·E-125"| measurement
   pos -.->|"O·E-126"| accounts
@@ -675,9 +673,9 @@ flowchart LR
   pos -.->|"U·E-128"| audit
   pos -.->|"U·E-129"| catalog
   linkStyle 1 stroke:#1565c0
-  linkStyle 9 stroke:#1565c0
-  linkStyle 11 stroke:#c62828,stroke-width:2px
-  linkStyle 12 stroke:#ef6c00,stroke-width:1.5px
+  linkStyle 8 stroke:#1565c0
+  linkStyle 10 stroke:#c62828,stroke-width:2px
+  linkStyle 11 stroke:#ef6c00,stroke-width:1.5px
 ```
 
 ### ۹.۴.۵ب View 5: زیرساخت مشترک (روابط به `audit` و `notifications`) (30 یال)
@@ -791,15 +789,6 @@ flowchart LR
   Composition -.->|"C-10"| commerce
   Composition -.->|"C-11"| cart
   Composition -.->|"C-12"| orders
-  linkStyle 0 stroke:#1565c0
-  linkStyle 1 stroke:#1565c0
-  linkStyle 2 stroke:#c62828,stroke-width:2px
-  linkStyle 3 stroke:#1565c0
-  linkStyle 7 stroke:#1565c0
-  linkStyle 8 stroke:#1565c0
-  linkStyle 9 stroke:#1565c0
-  linkStyle 10 stroke:#ef6c00,stroke-width:1.5px
-  linkStyle 11 stroke:#ef6c00,stroke-width:1.5px
 ```
 
 | C-ID | From | To | نوع | وضعیت شواهد | صریح/استنباطی | اطمینان | منبع | یادداشت |
@@ -848,9 +837,6 @@ flowchart TB
   Obligation -->|"K-11"| StoreOrder
   Permit -.-> Offer
   Delivery -.-> StoreOrder
-  linkStyle 1 stroke:#c62828,stroke-width:2px
-  linkStyle 11 stroke:#c62828,stroke-width:2px
-  linkStyle 12 stroke:#c62828,stroke-width:2px
 ```
 
 | شناسه | From | To | وضعیت مستند | منبع | یادداشت |
@@ -896,8 +882,8 @@ flowchart TB
 | `settlements` | `advertising` [E-106(O/HV)]، `audit` [E-108(I/OS)]، `b2b` [E-101(O/OS)]، `commerce` [E-100(O/OS)]، `logistics` [E-099(R)]، `notifications` [E-107(I/OS)]، `orders` [E-096(R/OS)]، `payments` [E-098(R)]، `platform_promotions` [E-105(R/OS)]، `pos` [E-103(O/OS)]، `returns` [E-097(R/OS)]، `store_promotion` [E-104(R/OS)]، `support` [E-102(R/OS)] | 13 |
 | `returns` | `audit` [E-115(I/OS)]، `inventory` [E-111(R/OS)]، `logistics` [E-112(O/OS)]، `media_assets` [E-110(R/OS)]، `notifications` [E-114(I/OS)]، `orders` [E-109(R/OS)]، `payments` [E-113(R/OS)] | 7 |
 | `inventory` | `audit` [E-173(I/HV)]، `catalog` [E-119(O)]، `measurement` [E-116(R)]، `notifications` [E-120(I/HV)]، `organizations` [E-117(R/OS)]، `stores` [E-118(O)] | 6 |
-| `pos` | `accounts` [E-126(O/OS)]، `audit` [E-128(U/OS)]، `catalog` [E-129(U/HV)]، `inventory` [E-121(R)]، `measurement` [E-125(R)]، `organizations` [E-124(R)]، `pricing` [E-122(R)]، `store_promotion` [E-123(R)]، `stores` [E-127(O)] | 9 |
-| `platform_accounting` | `advertising` [E-134(O/OS)]، `audit` [E-138(I/OS)]، `inventory` [E-137(O/HV)]، `orders` [E-132(O/OS)]، `payments` [E-130(R/OS)]، `platform_promotions` [E-135(O)]، `pos` [E-136(O/HV)]، `returns` [E-133(O)]، `settlements` [E-131(R/OS)] | 9 |
+| `pos` | `accounts` [E-126(O/OS)]، `audit` [E-128(U/OS)]، `catalog` [E-129(U/HV)]، `inventory` [E-121(R)]، `measurement` [E-125(R)]، `organizations` [E-124(R)]، `pricing` [E-122(R)]، `stores` [E-127(O)] | 8 |
+| `platform_accounting` | `advertising` [E-134(O/OS)]، `audit` [E-138(I/OS)]، `inventory` [E-137(O/HV)]، `orders` [E-132(O/OS)]، `payments` [E-130(R/OS)]، `pos` [E-136(O/HV)]، `returns` [E-133(O)]، `settlements` [E-131(R/OS)] | 8 |
 | `logistics` | `accounts` [E-141(R)]، `audit` [E-172(I/HV)]، `geo` [E-144(R)]، `inventory` [E-145(O)]، `notifications` [E-146(I/OS)]، `orders` [E-139(R/OS)]، `organizations` [E-142(O)]، `stores` [E-140(R)]، `verification` [E-143(R)] | 9 |
 | `notifications` | `accounts` [E-147(R/OS)]، `audit` [E-148(I/OS)]، `geo` [E-149(O/OS)] | 3 |
 | `reviews` | `accounts` [E-150(R/OS)]، `audit` [E-155(O/HV)]، `catalog` [E-153(O/OS)]، `logistics` [E-152(R/OS)]، `orders` [E-151(R/OS)]، `stores` [E-154(O/OS)] | 6 |
@@ -921,8 +907,8 @@ flowchart TB
 | `advertising` | 3 | platform_accounting, search, settlements |
 | `commerce` | 9 | advertising, b2b, cart, orders, platform_promotions, pricing, search, settlements, store_promotion |
 | `pricing` | 6 | b2b, cart, commerce, orders, pos, search |
-| `store_promotion` | 4 | orders, pos, pricing, settlements |
-| `platform_promotions` | 4 | orders, platform_accounting, pricing, settlements |
+| `store_promotion` | 3 | orders, pricing, settlements |
+| `platform_promotions` | 3 | orders, pricing, settlements |
 | `b2b` | 4 | cart, orders, search, settlements |
 | `cart` | 0 | — |
 | `orders` | 8 | cart, logistics, payments, platform_accounting, returns, reviews, settlements, support |
@@ -939,7 +925,7 @@ flowchart TB
 | `audit` | 20 | accounts, catalog, commerce, inventory, logistics, media_assets, notifications, orders, organizations, payments, platform_accounting, platform_promotions, pos, pricing, returns, reviews, settlements, store_promotion, support, verification |
 | `common` | 0 | — |
 
-مجموع یال‌های ماتریس اصلی = 172؛ مجموع خروجی همهٔ ماژول‌ها = 172.
+مجموع یال‌های ماتریس اصلی = 170؛ مجموع خروجی همهٔ ماژول‌ها = 170.
 
 ## ۹.۵ تحلیل لایهٔ Composition
 
@@ -975,6 +961,8 @@ flowchart TB
 | AUDIT-05 | مرجع گزارش ثبت‌شده: ۴۵ تعامل (۱۹ تأییدشده، ۱۱ شکاف، ۱ فرضیه، ۱۴ نیازمند تصمیم) |
 
 ### ۹.۶.۲ فهرست تصمیم‌ها و پرسش‌های باز (ادغام‌شده)
+
+**یادداشت اصلاح گراف:** E-123 و E-135 با تأیید مالک از گراف روابط مستقیم حذف شده‌اند. آثار مفهومی آن‌ها در توضیحات بخش ۹.۱ حفظ شده است؛ هیچ مالکیت داده یا قرارداد جدیدی تصویب نشده است.
 
 | شناسه | موضوع | گزینه‌های قابل بررسی | پیامد بر گراف | شواهد لازم |
 |---|---|---|---|---|
@@ -1022,9 +1010,9 @@ flowchart TB
 
 | برش | یال یکتا | مجموعه‌ها |
 |---|---|---|
-| R+O با شواهد CB/OS | 125 | {organizations، stores، verification}؛ {b2b، commerce، logistics، orders، payments، platform_promotions، pricing، returns، store_promotion}؛ {settlements، support} |
-| R+O+U (شامل فرضیه/نامشخص) | 140 | {b2b، catalog، commerce، inventory، logistics، orders، organizations، payments، platform_promotions، pricing، returns، store_promotion، stores، verification}؛ {settlements، support} |
-| همهٔ یال‌ها (شامل زیرساخت) | 170 | {accounts، audit، notifications}؛ {b2b، catalog، commerce، inventory، logistics، orders، organizations، payments، platform_promotions، pricing، returns، store_promotion، stores، verification}؛ {settlements، support} |
+| R+O با شواهد CB/OS | 123 | {organizations، stores، verification}؛ {b2b، commerce، logistics، orders، payments، platform_promotions، pricing، returns، store_promotion}؛ {settlements، support} |
+| R+O+U (شامل فرضیه/نامشخص) | 138 | {b2b، catalog، commerce، inventory، logistics، orders، organizations، payments، platform_promotions، pricing، returns، store_promotion، stores، verification}؛ {settlements، support} |
+| همهٔ یال‌ها (شامل زیرساخت) | 168 | {accounts، audit، notifications}؛ {b2b، catalog، commerce، inventory، logistics، orders، organizations، payments، platform_promotions، pricing، returns، store_promotion، stores، verification}؛ {settlements، support} |
 
 یادداشت: در برش اول، مجموعهٔ بزرگ‌تر از مسیرهایی مانند `commerce → pricing → platform_promotions → commerce` (E-046، E-051، E-057) و `commerce → pricing → store_promotion → commerce` (E-050، E-052) و مسیرهای عبوری از `platform_promotions → payments → orders` (E-058، E-093) ساخته می‌شود. این‌ها فقط فهرست‌اند؛ قاعدهٔ مستند «promotions به pricing وابسته نشوند» (pricing.md) در این مسیرها نقض نشده است و ارزیابی آن با AUDIT-07 است.
 
@@ -1052,6 +1040,6 @@ flowchart TB
 
 **اطمینان:** بالا برای ماتریس نسبت به گزارش‌های ثبت‌شده؛ متوسط برای برچسب‌های «یک‌طرفه»؛ پایین برای یال‌های فرضیه و C-11/C-12.
 
-**جمع‌بندی.** گراف اولیه دارای ۲۹ گره و 172 یال است که 54 مورد تأییدشده، 97 مورد یک‌طرفه و 21 فرضیه‌اند؛ ۲۷ مصرف‌کنندهٔ بدون ارائه‌دهنده و ۱۲ رابطهٔ Composition جدا ثبت شد. همهٔ نتیجه‌های معماری (چرخه‌ها، استقلال، ترتیب، MVP) به مراحل بعدی و تصمیم مالک واگذار شده‌اند.
+**جمع‌بندی.** گراف اصلاح‌شده دارای ۲۹ گره و 170 یال است که 52 مورد تأییدشده، 97 مورد یک‌طرفه و 21 فرضیه‌اند؛ ۲۷ مصرف‌کنندهٔ بدون ارائه‌دهنده و ۱۲ رابطهٔ Composition جدا ثبت شد. همهٔ نتیجه‌های معماری (چرخه‌ها، استقلال، ترتیب، MVP) به مراحل بعدی و تصمیم مالک واگذار شده‌اند.
 
-**تأییدیه:** فقط خواندن انجام شد. هیچ فایل، سند رسمی، Branch، Commit یا Pull Request در GitHub ایجاد یا تغییر داده نشد. این گزارش فقط فایل محلی است. AUDIT-07 آغاز نشده است.
+**تأییدیه:** این نسخه در شاخهٔ کاری `audit-06-working-notes` اصلاح شده است؛ `main` تغییر نکرده است. این اصلاح صرفاً بازطبقه‌بندی دو رابطهٔ مستقیمِ پشتیبانی‌نشده است و تصمیم معماری تازه‌ای ایجاد نمی‌کند. AUDIT-07 آغاز نشده است.
