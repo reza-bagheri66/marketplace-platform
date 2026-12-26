@@ -504,7 +504,7 @@ These corrections refine evidence, direction, classification, and presentation o
 | Validity: proposal/hypothesis | 19 |
 | Validity: owner decision dependent | 1 |
 | Validity: conflicting/insufficient evidence | 2 |
-| Confidence: high / medium / low | 115 / 32 / 22 |
+| Confidence: high / medium / low | 113 / 34 / 22 |
 
 All category totals sum to 169. The two retained parallel pairs represent distinct concerns, not duplicate rows.
 
@@ -561,7 +561,7 @@ These are graph-theoretic results only. They do not prove an architectural cycle
 | `app-docs/cart.md` | `519d93f4e51592a88d6ae8343ec2879681b9acc7` |
 
 - Corrected graph report: `review-reports/06-module-dependency-graph-review.md`
-- Graph report blob SHA after GitHub read-back: `e0682c02905d11501c6c5cdfa008cb25b2278f13`
+- Graph report blob SHA after GitHub read-back: `c3a8a5a72cd56c8a2527cbfed95e9fb19b02420b`
 - Graph update commit: `6cbbebecde15f34c95b6ac707aab525417f20536`
 
 **Disposition:** The graph, counts, Mermaid views, adjacency tables, module degrees, and SCC cuts were updated and independently re-read from GitHub. All changes remain on `audit-06-working-notes`; `main` was not changed and AUDIT-07 has not started.
