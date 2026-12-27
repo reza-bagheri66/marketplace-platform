@@ -259,14 +259,14 @@ CYC در گزارش Claude به‌صورت cross-cutting تعریف شده و د
 | `app-docs/pos.md` | پرداخت حضوری و موارد باز | `251f43de2956ec1f7719989f09cc8f38119a20bd` |
 | `app-docs/pricing.md` | مرزبندی و اصل ردیابی تخفیف | `9872647094d41c381b3dba55afcb4e40d8070f6b` |
 | `app-docs/orders.md` | Snapshot و چرخه سفارش | `634306158852f2ae9d8c06afd27fe7e2846f1e62` |
-| `app-docs/returns.md` | تصمیم، دریافت، بازپرداخت و آثار مالی | `[تطبیق CA-04 لازم]` |
-| `app-docs/settlements.md` | تعهد، تخصیص، مانده و تسویه | `[تطبیق CA-04 لازم]` |
-| `app-docs/platform_promotions.md` | منبع تأمین و اصلاح سهم در لغو/مرجوعی | `[تطبیق CA-04 لازم]` |
+| `app-docs/returns.md` | تصمیم، دریافت، بازپرداخت و آثار مالی | `bca30275546e60cb39db094120ec326d65480c22` |
+| `app-docs/settlements.md` | تعهد، تخصیص، مانده و تسویه | `8de4f6291c46a51a713a5bccf00b5f0999ea07e3` |
+| `app-docs/platform_promotions.md` | منبع تأمین و اصلاح سهم در لغو/مرجوعی | `d82dcb22f1bb1deb85dcc22834c528c899b3cef3` |
 | `app-docs/inventory.md` | مالکیت رزرو و همگام‌سازی | `952d554b8f5fb8ad447a8df1bba9aa7e8f9b7b8c` |
 | `app-docs/cart.md` | بررسی موجودی و رزرو | `519d93f4e51592a88d6ae8343ec2879681b9acc7` |
 | `app-docs/payments.md` | مرز تراکنش، بازپرداخت و تطبیق | `9c12fc8f0135442654371568bb06a64f5d795014` |
 
-**نکته درباره SHAهای ناموجود:** برای سه سندی که Blob SHA آن‌ها در این اجرای استخراج در خروجی ابزار قابل اتکا ثبت نشد، مقدار حدسی درج نشده است؛ CA-04 باید SHA و شواهد دقیق آن‌ها را بازخوانی و تکمیل کند.
+**کنترل نسخه شواهد:** Blob SHA هر سه سند Returns، Settlements و Platform Promotions در بازخوانی مستقیم GitHub دریافت و در جدول بالا ثبت شد. CA-04 همچنان باید شواهد اختصاصی هر برش را تکمیل کند؛ این امر به معنی نقص SHA در این نقشه نیست.
 
 ---
 
