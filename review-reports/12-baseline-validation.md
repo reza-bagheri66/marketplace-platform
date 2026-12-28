@@ -31,8 +31,8 @@
 | `docs/FINANCIAL_ARCHITECTURE.md` | `518089209caaf1da88b68690a88df6df94351809` |
 | `docs/LOGISTICS_MODEL.md` | `8dc0fa6d4694cc2d48813e76370329d9f4c3b718` |
 | `docs/SELLER_ONLINE_OFFLINE_MODES.md` | `9363327b7c8827a90eb9550598928cf35c0aa67a` |
-| `docs/USER_JOURNEY_AND_MODULE_MAPPING.md` | در فهرست منابع Baseline موجود؛ بررسی محتوایی/پوشش آن در مرحله استخراج و ردیابی ادامه می‌یابد. |
-| `docs/PROJECT_STRUCTURE.md` | در فهرست منابع Baseline موجود؛ ساختار هدف و مرزهای پوشه‌ها در تحلیل وابستگی لحاظ می‌شود. |
+| `docs/USER_JOURNEY_AND_MODULE_MAPPING.md` | `961dfb37b1f71e0446e6aac00f54cce72ccb8566` |
+| `docs/PROJECT_STRUCTURE.md` | `7bf05eb2d2d96e380fa3db7eed8b35ae9b5bc636` |
 | `review-reports/11-stage-4-mvp-capability-matrix.md` | `944cf4cad67d8395c6d811d1a4a9a4ae71427038` |
 | `review-reports/11-stage-4-coherence-and-mvp-proposal.md` | `e65f03dc52d1f8575d643dc3620eb76ed7b1ffc1` |
 
