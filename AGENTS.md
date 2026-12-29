@@ -2,7 +2,7 @@
 
 ## 1. Project Context
 
-This repository contains the architecture and documentation for a large-scale multi-vendor marketplace targeting the Iranian market.
+This repository contains the architecture, planning documents, and implementation work for a large-scale multi-vendor marketplace targeting the Iranian market.
 
 The planned platform includes:
 - B2C multi-vendor marketplace
@@ -11,7 +11,7 @@ The planned platform includes:
 
 The project follows a **Django Modular Monolith** architecture.
 
-The current phase is architecture and documentation. Do not assume that application implementation has started.
+The project has entered the implementation phase's preparation and execution-planning work. Product application coding has not yet started. Do not treat module selection, planning status, or the existence of an implementation roadmap as authorization to begin coding. Every new execution stage requires an explicitly approved scope and acceptance criteria.
 
 ## 2. AI Collaboration Roles
 
@@ -64,8 +64,8 @@ ChatGPT is an advisor and coordinator, not the project owner or final decision-m
 The project owner:
 - Makes final product and architectural decisions.
 - Defines priorities and approves consequential changes.
-- Approves implementation plans when required.
-- Authorizes commits, pushes, pull requests, and merges.
+- Approves the scope and acceptance criteria for execution stages.
+- Authorizes work that requires explicit approval under the collaboration rules.
 - Resolves disagreements between AI tools.
 
 No AI tool may independently change approved project decisions or assume final decision-making authority.
@@ -77,23 +77,23 @@ The permissions in this section apply to Codex as the primary implementation age
 Codex may perform these activities without asking for approval:
 - Read and analyze repository files.
 - Search the repository and inspect Git history.
-- Edit files within the assigned workspace and task scope.
+- Edit files within an explicitly assigned and approved task scope.
 - Run ordinary development commands and tests.
 - Create dedicated working branches for scoped tasks.
 
-Codex MUST obtain explicit user approval before:
-- Creating commits.
-- Pushing to any remote.
-- Creating or submitting pull requests.
-- Merging pull requests.
-- Changing the `main` branch.
+Before starting a new implementation or other consequential execution stage, Codex MUST obtain explicit owner approval of that stage's scope and acceptance criteria. Selection of a module in a plan or roadmap is not, by itself, implementation authorization.
+
+Within an explicitly approved task, Codex may perform the necessary, limited actions that are directly within its agreed scope, including edits, validation, commits, pushes, and preparation or creation of a pull request, in accordance with `COLLABORATION_CHARTER.md`.
+
+Explicit owner approval is always required before:
+- Merging a pull request or otherwise bringing changes into `main`.
+- Expanding the approved task scope or changing its intended outcome.
 - Making consequential architectural or product decisions.
-- Deleting branches or important project files.
+- Deleting important project files or branches.
 - Performing destructive or irreversible operations.
+- Running workflows, deployments, production migrations, or other operations against live environments.
 
-Never commit, push, merge, or modify `main` without explicit approval.
-
-If a task requires a decision that has not been approved, explain the alternatives and ask the project owner.
+If an action falls outside the approved scope or requires a new decision, stop, explain the reason and impact, and ask the project owner before proceeding.
 
 ## 4. Architecture Rules
 
@@ -113,7 +113,7 @@ Before changing architecture documentation:
 1. Read the relevant module documents.
 2. Check related decisions and dependency references.
 3. Identify downstream documents that may be affected.
-4. Explain the proposed change and its consequences.
+4. Explain the proposed change and its consequences when owner input or approval is required.
 
 Clearly distinguish:
 - Approved decisions
@@ -124,22 +124,36 @@ Clearly distinguish:
 
 Do not mark a proposal as approved without explicit owner approval.
 
+Use the repository's designated sources of truth:
+- `COLLABORATION_CHARTER.md` — collaboration roles, authority, permissions, and repository workflow.
+- `IMPLEMENTATION_PLAN.md` — implementation order, module dependencies, parallel work, integration points, and gates.
+- `IMPLEMENTATION_ROADMAP.md` — execution progress, evidence, blockers, and next steps.
+- `roadmap.md` — overall project status and roadmap.
+- `docs/DECISIONS.md` and relevant `app-docs/` — approved decisions and module-specific responsibilities/design.
+
+Do not duplicate these documents' detailed plans or decision records in this operational instruction file. If sources conflict, stop and report the discrepancy rather than silently choosing or rewriting a decision.
+
 ## 6. Working Method
 
 For every assigned task:
-1. Confirm the scope and expected outcome.
-2. Inspect relevant files before editing.
-3. Avoid unrelated changes.
-4. Make the smallest coherent set of changes.
-5. Run relevant validation checks.
-6. Review the final diff.
-7. Report changed files, checks performed, unresolved issues, and required owner decisions.
+1. Confirm the approved scope and expected outcome.
+2. Inspect the current repository state and relevant files before editing.
+3. Check the current content and SHA of each existing file before changing it.
+4. Avoid unrelated changes.
+5. Make the smallest coherent set of changes.
+6. Run relevant validation checks.
+7. Review the final diff and read back changed files.
+8. Report changed files, checks performed, unresolved issues, and required owner decisions.
 
 Do not claim that a test or validation passed unless it was actually executed successfully.
 
 ## 7. Repository Safety
 
 - Work only in the assigned repository and task scope.
+- Never make changes directly on `main`; use a dedicated working branch for every development, documentation, correction, or maintenance task.
+- All changes must enter `main` through a pull request, after appropriate validation and review.
+- A pull request must not be merged without the project owner's explicit approval.
+- Follow `COLLABORATION_CHARTER.md` for the complete branch, commit, pull-request, and approval policy.
 - Do not expose credentials, tokens, secrets, or private configuration.
 - Do not change GitHub settings or repository permissions.
 - Do not delete historical documentation or branches without approval.
@@ -149,6 +163,6 @@ Do not claim that a test or validation passed unless it was actually executed su
 
 Be precise, transparent, and evidence-based.
 
-When information is missing or ambiguous, ask rather than inventing details.
+When information is missing or ambiguous, ask rather than inventing details. Clearly report assumptions, blockers, failed checks, and work not performed.
 
 The project owner has final authority over architecture, product scope, and consequential repository changes.
