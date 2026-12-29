@@ -71,11 +71,16 @@ def _module_for(path):
 
 
 def _resolve_imports(path, tree):
+    for imported, _is_wildcard in _import_targets(path, tree):
+        yield imported
+
+
+def _import_targets(path, tree):
     package = _package_for(path)
     for node in ast.walk(tree):
         if isinstance(node, ast.Import):
             for alias in node.names:
-                yield alias.name
+                yield alias.name, False
         elif isinstance(node, ast.ImportFrom):
             try:
                 module = (
@@ -86,29 +91,56 @@ def _resolve_imports(path, tree):
             except ImportError:
                 continue
             if module:
-                yield module
+                yield module, False
             for alias in node.names:
-                if alias.name != "*":
-                    yield f"{module}.{alias.name}" if module else alias.name
+                if alias.name == "*":
+                    if module:
+                        yield module, True
+                else:
+                    yield f"{module}.{alias.name}" if module else alias.name, False
 
 
-def _scan_dependencies():
+def _module_dependency_graph(sources):
+    module_names = {_module_for(path) for path in sources}
+    graph = {module_name: set() for module_name in module_names}
+    for path, source in sources.items():
+        source_module = _module_for(path)
+        tree = ast.parse(source, filename=str(path))
+        for imported in _resolve_imports(path, tree):
+            if imported in module_names and imported != source_module:
+                graph[source_module].add(imported)
+    return graph
+
+
+def _private_app_module(source_app, imported):
+    parts = imported.split(".")
+    if (
+        len(parts) > 2
+        and parts[0] == "apps"
+        and parts[1] in APP_NAMES
+        and parts[1] != source_app
+        and parts[2] in {"models", "repositories"}
+    ):
+        return ".".join(parts[:3])
+    return None
+
+
+def _is_private_app_target(source_app, imported):
+    return _private_app_module(source_app, imported) is not None
+
+
+def _dependency_findings(sources):
     graph = {name: set() for name in APP_NAMES}
     forbidden_core_common = []
-    private_cross_app_imports = []
-
-    source_paths = list((PROJECT_ROOT / "apps").rglob("*.py"))
-    source_paths += list((PROJECT_ROOT / "core").rglob("*.py"))
-    module_paths = {_module_for(path): path for path in source_paths}
-    module_graph = {module_name: set() for module_name in module_paths}
+    private_cross_app_imports = set()
+    ambiguous_cross_app_wildcards = set()
+    source_paths = list(sources)
+    module_graph = _module_dependency_graph(sources)
     for path in source_paths:
         owner_kind, owner_name = _source_owner(path)
-        tree = ast.parse(path.read_text(encoding="utf-8"), filename=str(path))
-        for imported in _resolve_imports(path, tree):
+        tree = ast.parse(sources[path], filename=str(path))
+        for imported, is_wildcard in _import_targets(path, tree):
             parts = imported.split(".")
-            source_module = _module_for(path)
-            if imported in module_graph:
-                module_graph[source_module].add(imported)
             target_app = parts[1] if len(parts) > 1 and parts[0] == "apps" else None
             if owner_kind is None or target_app not in APP_NAMES:
                 continue
@@ -118,11 +150,37 @@ def _scan_dependencies():
                 )
             if owner_kind == "domain" and owner_name != target_app:
                 graph[owner_name].add(target_app)
-                if len(parts) > 2 and parts[2] in {"models", "repositories"}:
-                    private_cross_app_imports.append(
+                private_module = _private_app_module(owner_name, imported)
+                if private_module:
+                    private_cross_app_imports.add(
+                        f"{path.relative_to(PROJECT_ROOT)} -> {private_module}"
+                    )
+                elif is_wildcard and len(parts) == 2:
+                    ambiguous_cross_app_wildcards.add(
                         f"{path.relative_to(PROJECT_ROOT)} -> {imported}"
                     )
-    return graph, module_graph, forbidden_core_common, private_cross_app_imports
+    return (
+        graph,
+        module_graph,
+        sorted(forbidden_core_common),
+        sorted(private_cross_app_imports),
+        sorted(ambiguous_cross_app_wildcards),
+    )
+
+
+def _scan_dependencies():
+    source_paths = [
+        path
+        for path in (PROJECT_ROOT / "apps").rglob("*.py")
+        if "tests" not in path.relative_to(PROJECT_ROOT).parts
+    ]
+    source_paths += list((PROJECT_ROOT / "core").rglob("*.py"))
+    source_paths += list((PROJECT_ROOT / "config").rglob("*.py"))
+    source_paths.append(PROJECT_ROOT / "manage.py")
+    sources = {
+        path: path.read_text(encoding="utf-8") for path in source_paths
+    }
+    return _dependency_findings(sources)
 
 
 def _find_cycles(graph):
@@ -192,6 +250,7 @@ class DependencyBoundaryTests(unittest.TestCase):
             cls.module_graph,
             cls.forbidden_core_common,
             cls.private_imports,
+            cls.ambiguous_wildcards,
         ) = _scan_dependencies()
 
     def test_core_and_common_do_not_import_domain_apps(self):
@@ -216,10 +275,105 @@ class DependencyBoundaryTests(unittest.TestCase):
         )
         self.assertEqual(_mutual_dependencies(graph), [("accounts", "stores")])
 
+    def test_relative_imports_detect_direct_and_indirect_module_cycles(self):
+        alpha = PROJECT_ROOT / "apps/accounts/alpha.py"
+        beta = PROJECT_ROOT / "apps/accounts/beta.py"
+        gamma = PROJECT_ROOT / "apps/accounts/gamma.py"
+        graph = _module_dependency_graph(
+            {
+                alpha: "from . import beta\n",
+                beta: "from .gamma import value\n",
+                gamma: "from .alpha import value\n",
+            }
+        )
+        self.assertEqual(
+            _find_cycles(graph),
+            [
+                (
+                    "apps.accounts.alpha",
+                    "apps.accounts.beta",
+                    "apps.accounts.gamma",
+                    "apps.accounts.alpha",
+                )
+            ],
+        )
+
+    def test_external_imports_do_not_create_project_dependencies(self):
+        source = PROJECT_ROOT / "apps/accounts/client.py"
+        graph = _module_dependency_graph(
+            {
+                source: (
+                    "import requests\n"
+                    "from django.apps import AppConfig\n"
+                    "from external_package import *\n"
+                ),
+            }
+        )
+        self.assertEqual(graph, {"apps.accounts.client": set()})
+
     def test_relative_imports_resolve_to_the_containing_app(self):
-        path = PROJECT_ROOT / "apps/common/tests/test_foundation.py"
-        tree = ast.parse("from ..apps import CommonConfig")
-        self.assertIn("apps.common.apps", set(_resolve_imports(path, tree)))
+        path = PROJECT_ROOT / "apps/accounts/consumer.py"
+        tree = ast.parse("from . import local\nfrom .. import stores\n")
+        imports = set(_resolve_imports(path, tree))
+        self.assertIn("apps.accounts.local", imports)
+        self.assertIn("apps.stores", imports)
+
+    def test_wildcard_private_model_import_is_detected(self):
+        source = PROJECT_ROOT / "apps/accounts/consumer.py"
+        tree = ast.parse("from apps.stores.models import *\n")
+        imported_targets = list(_import_targets(source, tree))
+        self.assertIn(("apps.stores.models", True), imported_targets)
+        self.assertTrue(_is_private_app_target("accounts", imported_targets[-1][0]))
+        self.assertTrue(
+            _is_private_app_target("accounts", "apps.settlements.repositories.ledger")
+        )
+        self.assertFalse(_is_private_app_target("accounts", "apps.accounts.models"))
+        self.assertFalse(_is_private_app_target("accounts", "apps_external.models"))
+
+    def test_dependency_scan_reports_private_and_ambiguous_imports_only(self):
+        account_source = PROJECT_ROOT / "apps/accounts/consumer.py"
+        account_init = PROJECT_ROOT / "apps/accounts/__init__.py"
+        stores_init = PROJECT_ROOT / "apps/stores/__init__.py"
+        stores_models = PROJECT_ROOT / "apps/stores/models.py"
+        stores_repositories = PROJECT_ROOT / "apps/stores/repositories.py"
+        common_source = PROJECT_ROOT / "apps/common/formatting.py"
+        core_source = PROJECT_ROOT / "core/bootstrap.py"
+        sources = {
+            account_source: (
+                "from apps.stores.models import *\n"
+                "from apps.stores import *\n"
+                "from apps.stores import models as store_models\n"
+                "from apps.settlements.repositories import LedgerRepository\n"
+                "import requests\n"
+            ),
+            account_init: "",
+            stores_init: "",
+            stores_models: "class Store: pass\n",
+            stores_repositories: "class StoreRepository: pass\n",
+            common_source: "import apps.stores.apps\n",
+            core_source: "import apps.accounts.apps\n",
+        }
+        graph, _module_graph, core_common, private, ambiguous = (
+            _dependency_findings(sources)
+        )
+        self.assertEqual(graph["accounts"], {"settlements", "stores"})
+        self.assertEqual(
+            core_common,
+            [
+                "apps/common/formatting.py -> apps.stores.apps",
+                "core/bootstrap.py -> apps.accounts.apps",
+            ],
+        )
+        self.assertEqual(
+            private,
+            [
+                "apps/accounts/consumer.py -> apps.settlements.repositories",
+                "apps/accounts/consumer.py -> apps.stores.models",
+            ],
+        )
+        self.assertEqual(
+            ambiguous, ["apps/accounts/consumer.py -> apps.stores"]
+        )
 
 
 class ReadOnlyDatabaseConnectionTests(unittest.TestCase):
@@ -235,7 +389,7 @@ class ReadOnlyDatabaseConnectionTests(unittest.TestCase):
 
 def dependency_report():
     """Return the detected package dependency edges for diagnostics."""
-    graph, module_graph, forbidden, private = _scan_dependencies()
+    graph, module_graph, forbidden, private, ambiguous = _scan_dependencies()
     return {
         "edges": {name: sorted(edges) for name, edges in sorted(graph.items()) if edges},
         "cycles": _find_cycles(graph),
@@ -243,4 +397,5 @@ def dependency_report():
         "mutual_dependencies": _mutual_dependencies(graph),
         "core_common_violations": forbidden,
         "private_imports": private,
+        "ambiguous_cross_app_wildcards": ambiguous,
     }
