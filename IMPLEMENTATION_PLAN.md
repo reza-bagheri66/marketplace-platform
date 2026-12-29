@@ -91,32 +91,34 @@ W0-W6 در اسناد قبلی به‌عنوان سابقه تحلیل حفظ م
 
 مبنای این ماتریس ۲۴ رابطه AUDIT-12 است. شرح کامل شواهد در `review-reports/12-dependency-analysis.md` قرار دارد.
 
-| شناسه | رابطه و جهت مسئولیت | اثر بر شروع / اتصال / تثبیت |
-|---|---|---|
-| DEP-01 | Accounts → Organizations؛ ارجاع هویت شخص در عضویت | توسعه داخلی موازی؛ قرارداد شناسه شخص برای اتصال |
-| DEP-02 | Accounts + Organizations → Verification | مدل داخلی پرونده مستقل؛ قرارداد مرجع شخص/سازمان برای اتصال |
-| DEP-03 | Organizations + Verification → Stores و مجوز فعالیت | Store پایه و عملیات حضوری از مجوز آنلاین جدا؛ انتشار آنلاین مشروط |
-| DEP-04 | Catalog + Measurement + Media Assets → داده مرجع محصول | توسعه موازی؛ شناسه/Revision، واحد و رابطه رسانه برای اتصال |
-| DEP-05 | Catalog → Commerce/Offer | Business Item داخلی بدون Catalog/Offer ممکن؛ عرضه آنلاین نیازمند محصول مرجع و Offer معتبر |
-| DEP-06 | Inventory → POS | توسعه داخلی موازی؛ POS بدون Inventory ارائه نمی‌شود و اثر فروش باید قراردادی ثبت شود |
-| DEP-07 | Commerce و Promotions → Pricing → مصرف‌کنندگان قیمت | توسعه موازی؛ قرارداد محاسبه و Snapshot پیش از تثبیت فروش |
-| DEP-08 | Store Promotion + Platform Promotions → Pricing | جهت قواعد تخفیف به Pricing؛ جلوگیری از چرخه، تخفیف مضاعف و ابهام منبع مالی |
-| DEP-09 | Geo + Stores + Logistics → صلاحیت ارسال/هزینه حمل در Checkout | هسته داخلی موازی؛ نتیجه معتبر ارسال و هزینه پیش از پذیرش Checkout |
-| DEP-10 | Catalog + Stores + Commerce + Pricing + Geo → Search | طراحی جست‌وجو زودتر ممکن؛ قرارداد ناشران داده، تازگی و بازسازی Index برای اتصال |
-| DEP-11 | B2B → Search و مسیر کشف عمده | طراحی داخلی موازی؛ اعمال صلاحیت پیش از نتایج، فیلتر، شمارنده، Cache و Pagination |
-| DEP-12 | Cart → Orders | توسعه داخلی موازی؛ قرارداد Checkout و Snapshot پیش از اتصال |
-| DEP-13 | Orders + Inventory + Payments → رزرو و نهایی‌سازی سفارش | توسعه داخلی موازی؛ کنترل موجودی، رزرو، پرداخت نامشخص و آزادسازی ایمن Gate بحرانی |
-| DEP-14 | Payments + Settlements → Platform Accounting | هسته‌ها موازی؛ آثار مالی معتبر قراردادی؛ پرداخت موفق مساوی تسویه نیست |
-| DEP-15 | Orders ↔ Logistics | توسعه داخلی موازی؛ فرمان/نتیجه تحویل، لغو، شکست و Custody پیش از تثبیت |
-| DEP-16 | Returns ↔ Orders، Inventory، Logistics، Payments، Settlements | مدل درخواست مستقل؛ استحقاق، دریافت فیزیکی، Refund و اصلاح تعهد جدا هستند |
-| DEP-17 | Logistics → Settlements → Payments برای دستمزد پیک | شواهد معتبر تحویل مبنای تعهد و سپس پرداخت؛ فراخوانی مستقیم Payments توسط Logistics استنباط نمی‌شود |
-| DEP-18 | Orders + Logistics → Reviews | طراحی داخلی مستقل؛ صلاحیت انتشار به شواهد خرید و تحویل متکی است |
-| DEP-19 | ماژول‌های مبدأ → Notifications و Audit | هسته مشترک مستقل؛ رویداد، Actor، Correlation ID، حداقل‌سازی داده و مخاطب قراردادی |
-| DEP-20 | ماژول‌های دامنه‌ای → Support | مدل پرونده مستقل؛ نتیجه تخصصی نزد ماژول مالک باقی می‌ماند |
-| DEP-21 | وضعیت ماژول‌های مبدأ → API/Application Composition | طراحی تجربه مستقل؛ قرارداد خواندن، دسترسی و تازگی داده لازم است |
-| DEP-22 | Advertising → Stores/Commerce/Search/Payments و درخواست کسب‌وکار | هسته کمپین مستقل؛ اتصال جایگاه و هزینه پیش از عرضه؛ تبلیغ B2B در MVP نیست |
-| DEP-23 | POS → Inventory و در صورت تعهد پلتفرمی → Settlements | فروش حضوری مستقل از Payments پلتفرم؛ اثر موجودی قراردادی و انتقال تعهد فقط در صورت وجود تعهد واقعی |
-| DEP-24 | POS ↔ کارت‌خوان دستی/متصل | مدل فروش قابل شروع؛ نتیجه نامعلوم موفق نیست؛ استعلام، تطبیق، Idempotency و بازیابی لازم |
+مبنای این ماتریس ۲۴ رابطه AUDIT-12 است. نوع وابستگی و اثر شروع مستقل/شرط اتصال در جدول زیر از گزارش اصلی حفظ شده‌اند؛ شناسه هر ردیف به همان رابطه در گزارش ممیزی ارجاع می‌دهد. دسته‌بندی‌های منبع (Integration، Stabilization، Release و Critical integration) را نباید به برچسب سخت/نرم تبدیل یا با یکدیگر خلط کرد.
+
+| شناسه | وابستگی و جهت مسئولیت | نوع وابستگی | شروع مستقل چه چیزی را مجاز می‌کند؟ | شرط لازم برای یکپارچه‌سازی/تثبیت |
+|---|---|---|---|---|
+| DEP-01 | Accounts → Organizations؛ ارجاع هویت شخص در عضویت سازمانی | Integration | مدل داخلی حساب و سازمان می‌تواند موازی بررسی شود. | قرارداد شناسه شخص و عضویت؛ Accounts مالک هویت و Organizations مالک عضویت/نقش سازمانی باقی می‌ماند. |
+| DEP-02 | Accounts + Organizations → Verification | Integration / Stabilization | طراحی داخلی پرونده و گردش بررسی می‌تواند مستقل پیش برود. | Verification باید شناسه و زمینه شخص/سازمان را مصرف کند؛ نتیجه احراز نزد Verification می‌ماند و با عضویت یا ورود یکی نیست. |
+| DEP-03 | Organizations + Verification → Stores و مجوز فعالیت | Integration / Release | ایجاد و مدیریت پایه Store و عملیات حضوری می‌تواند از آماده‌سازی مجوز آنلاین جدا باشد. | فعال‌سازی آنلاین فقط پس از مجوز لازم در سطح سازمان و تأیید مستقل شرایط Store؛ Gateهای TEN و LIC بر بخش‌های متأثر اعمال می‌شوند. |
+| DEP-04 | Catalog + Measurement + Media Assets → داده مرجع محصول | Integration | طراحی داخلی Catalog و زیرساخت فایل/واحد می‌تواند موازی انجام شود. | شناسه محصول/گونه، Revision، واحدها و رابطه معنایی رسانه باید قرارداد روشن داشته باشند؛ Measurement مالک واحد استاندارد و Media Assets مالک فایل فیزیکی است. |
+| DEP-05 | Catalog → Commerce/Offer | Integration / Release | Business Item داخلی در Inventory می‌تواند بدون اتصال Catalog و بدون Offer ایجاد شود. | عرضه Marketplace نیازمند محصول مرجع تأییدشده Catalog و Offer معتبر Commerce است؛ اتصال کالا و عرضه باید Gate ID و LIC را رعایت کند. |
+| DEP-06 | Inventory → POS | Domain prerequisite / Integration | طراحی داخلی POS می‌تواند موازی باشد؛ مدل Inventory نیز مستقل طراحی می‌شود. | POS بدون Inventory ارائه نمی‌شود؛ POS کالا/موجودی را از قرارداد Inventory مصرف می‌کند و فروش نهایی را برای ثبت اثر موجودی از مسیر قراردادی اعلام می‌کند. |
+| DEP-07 | Pricing ↔ مصرف‌کنندگان POS، Cart، Orders و B2B؛ Commerce/Promotions داده شرایط خود را به محاسبه می‌رسانند | Integration / Stabilization | طراحی داخلی Pricing، Commerce، Store Promotion و Platform Promotions می‌تواند موازی باشد. | قرارداد محاسبه و نتیجه قیمت، شروط Offer، قواعد تخفیف و Snapshot باید پیش از تثبیت جریان‌های فروش روشن شوند؛ Gate PRC. |
+| DEP-08 | Store Promotion + Platform Promotions → Pricing؛ جهت وابستگی قواعد تخفیف به Pricing معکوس نشود | Stabilization | طراحی داخلی هر ماژول مستقل است. | Pricing قواعد هر دو منبع را مصرف و محاسبه می‌کند؛ Promotions مالک قواعد/چرخه کمپین خود باقی می‌ماند. جلوگیری از چرخه وابستگی، تخفیف مضاعف و ابهام منبع مالی لازم است. |
+| DEP-09 | Geo + Stores + Logistics → صلاحیت ارسال و هزینه حمل در Checkout | Integration / Stabilization | خدمات جغرافیایی، داده Store و مدل داخلی Logistics می‌توانند موازی پیش بروند. | نتیجه معتبر امکان ارسال هر فروشگاه و مبلغ/شرط حمل باید پیش از پذیرش Checkout مشخص باشد؛ Gateهای FEE و DLV در بخش متأثر. |
+| DEP-10 | Catalog + Stores + Commerce + Pricing + Geo → Search | Integration | مدل داخلی جست‌وجو، ایندکس و پرس‌وجو می‌تواند پیش از تکمیل همه ناشران داده آغاز شود. | قرارداد منبع داده، تازگی/بازسازی Index و مرز داده مشتق‌شده لازم است؛ Search مالک داده مرجع محصول، Offer، قیمت یا مکان نمی‌شود. |
+| DEP-11 | B2B → Search و مسیرهای کشف/نمایش عمده | Integration / Stabilization | مدل داخلی صلاحیت B2B و Search می‌تواند موازی طراحی شود. | B2B مالک صلاحیت و دامنه مجاز است؛ Search باید محدودیت را پیش از نتایج، فیلترها، شمارنده‌ها، پیشنهاد عبارت، Cache و Pagination اعمال کند. سیاست fail-open/fail-closed و رفتار نتیجه نامعلوم هنوز باز است. |
+| DEP-12 | Cart → Orders؛ Cart وضعیت انتخاب را می‌سازد و Orders سفارش/Snapshot را ثبت می‌کند | Integration | طراحی سبد مهمان/کاربر و چرخه سفارش می‌تواند موازی باشد. | قرارداد Checkout، اعتبارسنجی نهایی و Snapshot پذیرفته‌شده لازم است؛ Cart مالک سفارش ثبت‌شده نمی‌شود. |
+| DEP-13 | Orders + Inventory + Payments → رزرو و نهایی‌سازی سفارش | Stabilization / Critical integration | مدل داخلی سفارش، موجودی و تراکنش می‌تواند موازی طراحی شود. | کنترل موجودی نهایی، رزرو موقت هنگام ایجاد سفارش و شروع پرداخت، قطعی‌شدن پس از پرداخت معتبر و آزادسازی در شکست/انقضا باید یکپارچه شوند. پرداخت نامشخص نباید با پایان مهلت عادی موجب آزادسازی ناایمن شود. Gate RSV و DG-2. |
+| DEP-14 | Payments و Settlements → Platform Accounting بر اساس آثار مالی معتبر هر منبع | Integration / Stabilization | طراحی داخلی تراکنش، تعهد/تخصیص و دفترکل می‌تواند موازی پیش برود. | نتیجه معتبر Payments به Settlements برای تخصیص تعهد می‌رسد؛ Settlements مالک تعهد/مانده است؛ Platform Accounting آثار حسابداری شرکت پلتفرم را بر پایه داده‌های معتبر منابع ثبت می‌کند. این ردیف تقدم ترتیبی اجباری میان همه پردازش‌های Settlements و Platform Accounting ایجاد نمی‌کند؛ پرداخت موفق مساوی تسویه نیست. |
+| DEP-15 | Orders → Logistics و Logistics → Orders | Integration / Stabilization | مدل داخلی سفارش و Mission/Custody می‌تواند موازی طراحی شود. | Orders مالک سفارش و وضعیت سفارش؛ Logistics مالک مأموریت و شواهد فیزیکی است. فرمان/نتیجه تحویل، لغو، شکست، انتقال Custody و بازیابی باید پیش از تثبیت جریان تحویل روشن شوند؛ Gate DLV. |
+| DEP-16 | Returns ↔ Orders، Inventory، Logistics، Payments و Settlements | Critical integration / Stabilization | مدل داخلی درخواست مرجوعی می‌تواند مستقل طراحی شود. | استحقاق نزد Returns؛ Snapshot سفارش نزد Orders؛ دریافت فیزیکی نزد Inventory؛ حمل برگشتی در صورت نیاز نزد Logistics؛ بازپرداخت نزد Payments؛ اصلاح تعهد نزد Settlements. پذیرش، دریافت فیزیکی و بازپرداخت رویدادهای جدا هستند. |
+| DEP-17 | Logistics → Settlements → Payments برای هزینه حمل/دستمزد پیک | Integration / Stabilization | مدل مأموریت و محاسبه تعهد می‌توانند موازی طراحی شوند. | شواهد معتبر تحویل نهایی از Logistics مبنای تعهد دستمزد پیک در Settlements است؛ پس از تعیین تعهد معتبر، Payments پرداخت را اجرا می‌کند. قید D-009 و Gateهای DLV/FEE رعایت شوند؛ فراخوانی مستقیم Payments توسط Logistics از این نگاشت استنباط نمی‌شود. |
+| DEP-18 | Orders + Logistics → Reviews | Integration / Release | مدل داخلی Review و سیاست انتشار می‌تواند مستقل طراحی شود. | احراز صلاحیت نظر محصول پس از خرید و تحویل واقعی؛ ارزیابی تجربه تحویل/پیک به شواهد معتبر Logistics متکی است. Reviews مالک سفارش یا مأموریت نیست. |
+| DEP-19 | ماژول‌های مبدأ → Notifications و Audit | Integration | قالب‌ها، کانال‌ها، پردازش و مدل داخلی Audit/Notifications می‌توانند مستقل طراحی شوند. | فهرست رویدادها، Actor، شناسه هم‌بستگی، حداقل‌سازی داده، مخاطب/کانال مجاز و نتیجه قابل اثبات باید با ناشران قرارداد شود؛ ماژول مبدأ مالک وضعیت کسب‌وکاری می‌ماند. |
+| DEP-20 | ماژول‌های دامنه‌ای → Support | Integration | مدل پرونده، مکاتبه و ارجاع می‌تواند مستقل طراحی شود. | Support ارجاع و پیگیری می‌کند؛ نتیجه تخصصی سفارش/پرداخت/مرجوعی/احراز نزد ماژول مالک است. دسترسی، محرمانگی و حق پاسخ طرف مورد شکایت باید رعایت شود. |
+| DEP-21 | وضعیت ماژول‌های مبدأ → تجربه C-24 و API/Application Composition | Integration / Stabilization | طراحی تجربه نمایش و ترکیب پاسخ می‌تواند مستقل از مالکیت وضعیت آغاز شود. | قرارداد خواندن وضعیت و تاریخچه، نقش/سطح دسترسی، تازگی داده و نمایش وضعیت نامشخص لازم است؛ منبع حقیقت موازی ایجاد نمی‌شود. |
+| DEP-22 | Advertising → Stores/Commerce/Search/Payments و مسیر درخواست کسب‌وکار | Integration | چرخه داخلی کمپین و مدیریت متمرکز می‌تواند مستقل طراحی شود. | جایگاه/محتوای حمایت‌شده و هزینه تبلیغ باید با داده معتبر و Payments هماهنگ شوند؛ درخواست عمده‌فروش مجاز است اما نمایش تبلیغ در تجربه B2B در MVP نیست. |
+| DEP-23 | POS → Inventory و در صورت ایجاد تعهد پلتفرمی → Settlements | Integration / Stabilization | مدل فروش حضوری، صندوق و دریافت نقدی/کارت‌خوان در POS می‌تواند مستقل از Payments پلتفرم طراحی شود. | فروش حضوری اثر موجودی را از قرارداد Inventory ثبت می‌کند. فقط در صورت ایجاد تعهد واقعی پلتفرمی، داده لازم با قرارداد به Settlements می‌رسد؛ ورود عادی فروش حضوری به Payments/Settlements الزامی نیست. |
+| DEP-24 | POS ↔ کارت‌خوان در حالت دستی/متصل | Critical integration / Stabilization | مدل فروش حضوری و جریان ثبت روش پرداخت قابل طراحی است. | نتیجه نامعلوم کارت‌خوان موفق تلقی نشود؛ شناسه تلاش، استعلام، تطبیق، جلوگیری از ثبت تکراری و بازیابی لازم است. این نقطه همگرایی POS-2 است و با Payments پلتفرم یکی نیست. |
 
 ### قواعد حفظ مرزها و جلوگیری از چرخه
 
