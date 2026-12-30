@@ -1,6 +1,6 @@
 # Frontend Testing and Validation
 
-> Status: Working draft v0.1 — proposed testing guidance pending project-owner review. It does not select a test framework or CI platform.
+> Status: Working draft v0.2 — reviewed testing guidance; pending project-owner approval. It does not select a test framework or CI platform.
 
 ## 1. Purpose
 
@@ -98,37 +98,11 @@ Consider:
 
 The size of the diff alone is not a reliable risk measure.
 
-## 4. Validation Levels
+## 4. Validation Intensity
 
-**Level 1 — Low Risk**
-- Isolated text, style, or presentational adjustment.
-- No meaningful interaction, API, security, or accessibility impact.
+The risk assessment and validation levels that determine testing intensity are defined only in Section 10 of `frontend-workflow.md`. This document defines testing layers and technical practices; it does not independently define risk levels or testing intensity.
 
-Run focused component/visual checks and relevant configured static checks.
-
-**Level 2 — Normal**
-- Component interaction or form changes.
-- Screen changes within one user journey.
-- Limited API integration changes.
-
-Run relevant unit/component tests, focused integration tests, and build/static checks as appropriate.
-
-**Level 3 — High Risk**
-- Authentication, authorization-sensitive UI, or sensitive data handling.
-- Critical API integration or multi-step workflows.
-- Checkout, payment, order, stock, delivery, or operational screens.
-- Offline persistence or synchronization behavior.
-
-Run relevant unit/component, API integration, browser journey, security, and offline tests as applicable. Include failure and recovery paths.
-
-**Level 4 — Broad or Critical**
-- Shared application shell, routing, state foundations, design system, or broad cross-client changes.
-- Major PWA/offline foundation changes.
-- Changes affecting multiple critical user journeys.
-
-Run broad relevant suites, production build, cross-journey browser tests, accessibility checks, and offline/reconnect validation where applicable.
-
-Explain the selected level and why. Expand validation when dependency impact or test results justify it.
+Select the relevant testing layers according to the assigned task and the validation level required by `frontend-workflow.md`.
 
 ## 5. Test Data and Environments
 
