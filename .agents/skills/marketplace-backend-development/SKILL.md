@@ -94,7 +94,7 @@ Legacy code is a source of domain clues, examples, and potentially reusable idea
 
 ## Django Engineering Expectations
 
-Follow the project's selected Django and Python versions and its existing dependency/configuration conventions.
+Follow the Python and Django versions, dependencies, and configuration currently declared by the repository for the assigned task. Treat the current environment and repository configuration as the implementation baseline, not as proof that a project-wide version or tooling policy has been formally approved. Do not independently upgrade or change these standards; report a missing or conflicting policy when it materially affects the task.
 
 Prefer:
 - Explicit domain services and clear application boundaries.
