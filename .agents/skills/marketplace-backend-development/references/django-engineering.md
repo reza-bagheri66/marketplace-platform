@@ -136,9 +136,14 @@ Rules:
 5. Consider existing data and deployment impact.
 6. Never assume a migration is safe merely because Django generated it.
 
-Migration creation, application, rollback, and database modification must remain within the explicit authorization of the task.
+Distinguish the following operations and their authorization:
 
-Codex must not run destructive database operations or modify shared environments without explicit authorization.
+- Generating migration files for an approved model change is part of implementation when it is within the assigned task scope. Review the generated files before reporting completion.
+- Applying migrations to an isolated local development or test database may be performed when required by the task and when the target database is confirmed to be disposable or dedicated to that work.
+- Applying migrations to shared, staging, or production databases requires explicit owner authorization and must follow the approved deployment process.
+- Rolling back migrations, dropping or recreating databases, deleting data, and other destructive or difficult-to-reverse database operations require explicit owner authorization, even in a development environment.
+
+Never assume the database target is safe to modify. Confirm the target and preserve unrelated data before running database-changing commands.
 
 ## 5. ORM and Query Engineering
 
