@@ -127,7 +127,7 @@ Choose validation based on risk and impact, not merely diff size.
 - Report exactly which checks ran, which did not, and why.
 - Never describe unexecuted tests as passing.
 
-The detailed risk-based policy is defined in `references/testing-and-validation.md` and the implementation workflow.
+The risk-based policy for assessing testing intensity and scope is defined only in `references/implementation-workflow.md`. The testing layers and technical validation practices are defined in `references/testing-and-validation.md`.
 
 ## Required Task Report
 
