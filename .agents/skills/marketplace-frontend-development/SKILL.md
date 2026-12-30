@@ -5,7 +5,7 @@ description: Implement and maintain the Marketplace Platform's frontend clients 
 
 # Marketplace Frontend Development
 
-> Status: Working draft v0.1 — initial skill structure. It preserves approved product and architecture decisions while leaving unapproved frontend technologies and implementation choices open.
+> Status: Working draft v0.2 — reviewed for internal consistency and alignment with current approved product and backend architecture decisions. Frontend technology and unresolved product details remain open.
 
 ## Mission
 
@@ -56,7 +56,7 @@ Distinguish approved decisions, proposals, open questions, assumptions, and impl
 ## Frontend Architecture Rules
 
 - Treat frontend clients as consumers of platform capabilities exposed through documented APIs and interface contracts.
-- Respect the shared API/Application Composition layer approved by D-051; do not assume its final code structure, endpoint grouping, or technology has been decided.
+- Respect the API/Application Composition layer principle approved by D-051; do not assume its final executable structure, endpoint grouping, or technology has been decided.
 - Do not connect frontend clients directly to backend databases or another module's private persistence.
 - Keep domain rules and authoritative state in their owning backend modules.
 - Frontend validation improves usability but never replaces backend validation, authorization, or domain invariants.
@@ -87,6 +87,7 @@ Follow existing project configuration for a scoped task where appropriate, but d
 ## Product and Experience Constraints
 
 - Preserve the distinct needs of Customer, Business, Courier, and Business Web experiences.
+- The Business Management Suite includes separate POS and Inventory capabilities; POS is not offered without Inventory. Preserve approved licensing and eligibility behavior, and do not invent its rules.
 - Keep the Business Web Suite's management workflows appropriate for larger screens while ensuring relevant operational workflows remain usable on supported devices.
 - Support Persian-language content and right-to-left presentation where required by the product. Do not assume all future locales or content are exclusively Persian.
 - Make permissions and role differences visible and understandable in the UI, but enforce all access restrictions on the backend/API.
@@ -102,7 +103,8 @@ This does not mean the entire Marketplace Platform or every client must be offli
 For offline-capable work:
 - Read the approved POS and Inventory decisions and current module documentation first.
 - Keep local operational data and central Marketplace data conceptually distinct.
-- Treat local persistence as an operational copy where the approved design requires it, not as permission to create a competing source of truth.
+- Preserve the approved distinction between seller operating modes: non-online sellers use local-only operational inventory data without loading that inventory into central Marketplace resources; online sellers synchronize applicable central resources and retain local data for outage operation. Do not assume one mode or synchronization scope applies to every seller.
+- Do not describe all local persistence as merely a cache or copy; its role depends on the approved seller operating mode and data contract.
 - Do not invent the offline operation list, synchronization triggers, conflict resolution, multi-device behavior, idempotency strategy, or offline authorization rules.
 - Do not silently discard locally recorded operations after a network failure.
 - Make pending, successful, failed, and attention-required synchronization states understandable when required by the approved product behavior.
@@ -134,7 +136,7 @@ For each task:
 7. Review the final diff and validate the result.
 8. Report evidence, limitations, and remaining decisions.
 
-Do not overwrite unrelated user changes. Do not switch branches or modify another worktree without a clear task requirement.
+Use the dedicated working branch assigned for the frontend task, in line with the repository's module/area branch strategy. Do not implement frontend work on `main` or another module's branch unless the owner explicitly assigns that branch. Do not overwrite unrelated user changes or switch branches/worktrees without a clear task requirement.
 
 Codex may edit files and run ordinary development checks within the assigned scope. Explicit owner approval is required before creating commits, pushing, opening pull requests, merging, changing `main`, deleting important files or branches, or performing destructive/irreversible operations.
 
@@ -157,7 +159,7 @@ Depending on the change, consider:
 
 Do not run the entire suite after every trivial change without a reason. Do not skip critical tests to save time. Report exactly which checks ran, which did not, and why. Never describe unexecuted tests as passing.
 
-The detailed workflow and risk-based validation guidance are in `references/frontend-workflow.md` and `references/testing-and-validation.md`.
+The risk-based policy for assessing validation intensity is defined only in `references/frontend-workflow.md`. Testing layers and technical validation practices are defined in `references/testing-and-validation.md`.
 
 ## Required Task Report
 
