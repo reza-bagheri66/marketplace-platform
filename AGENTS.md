@@ -152,3 +152,13 @@ Be precise, transparent, and evidence-based.
 When information is missing or ambiguous, ask rather than inventing details.
 
 The project owner has final authority over architecture, product scope, and consequential repository changes.
+
+## 9. Git and Worktree Workflow — Mandatory Reference
+
+This repository uses Git worktrees for independent branch-based work. Before performing Git synchronization, branch, commit, push, or worktree operations, read and follow:
+
+`docs/development/GIT_WORKTREE_WORKFLOW.md`
+
+This reference applies to all modules, documentation work, and development branches. It defines the required inspection, fetch/compare/integration, commit/push, worktree, safety, and reporting procedures.
+
+The rules in this `AGENTS.md` concerning owner authorization remain authoritative. The workflow document does not grant permission to commit, push, create or submit pull requests, merge, change `main`, or perform destructive operations. Obtain the project owner's explicit approval for those operations.
