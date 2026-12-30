@@ -1,6 +1,6 @@
 # Frontend Implementation Workflow
 
-> Status: Working draft v0.1 — proposed implementation workflow; pending project-owner review. It does not approve a frontend stack or product behavior.
+> Status: Working draft v0.2 — reviewed workflow guidance; pending project-owner approval. It does not approve a frontend stack or product behavior.
 
 ## 1. Purpose
 
@@ -18,6 +18,7 @@ Before changing code:
 5. Identify acceptance criteria and observable states.
 6. Identify relevant API contracts and unresolved questions.
 7. Confirm repository, branch, and working-tree state.
+8. Use the dedicated working branch assigned for the frontend task, following the repository's branch strategy. Do not implement on `main` or another module's branch unless explicitly assigned.
 
 Do not infer missing business rules from a mockup or existing UI. Ask the owner when ambiguity changes product behavior, permission, money, inventory, fulfillment, or other consequential outcomes.
 
@@ -125,20 +126,20 @@ Do not hide failures or weaken tests to obtain a passing result.
 
 Select validation according to user impact, security, data sensitivity, workflow criticality, and integration reach.
 
-**Level 1 — Low Risk**
+**Level 1 — Low-Risk Changes**
 - Isolated presentational correction.
 - Small copy or styling change with no interaction or contract impact.
 
 Run focused component or visual checks and relevant lint/build checks where configured.
 
-**Level 2 — Normal**
+**Level 2 — Normal Changes**
 - Component behavior or local form interaction.
 - A screen change contained within one user journey.
 - A change with limited API integration impact.
 
 Run focused unit/component tests and relevant route or API interaction tests.
 
-**Level 3 — High Risk**
+**Level 3 — High-Risk Changes**
 - Authentication, authorization-sensitive UI, or personal/business data handling.
 - Critical API contract or multi-step workflow changes.
 - Checkout, order, payment, stock, delivery, or business operation screens.
@@ -146,7 +147,7 @@ Run focused unit/component tests and relevant route or API interaction tests.
 
 Run relevant component, integration, contract, browser, and security checks; test affected journeys and failure states.
 
-**Level 4 — Broad or Critical**
+**Level 4 — Broad or Critical Changes**
 - Shared navigation, application shell, shared state architecture, design-system foundations, or broad client-wide changes.
 - Cross-client changes affecting several experiences.
 - Critical offline or synchronization foundations.
