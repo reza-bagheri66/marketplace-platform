@@ -86,7 +86,7 @@ Before reporting completion:
 1. Review the complete diff.
 2. Check for accidental or unrelated changes.
 3. Review imports and module dependencies for boundary violations.
-4. Review migrations and model/database consistency when applicable.
+4. Review generated migrations and model/database consistency when applicable. Before applying a migration, confirm the target database and ensure the operation is within the task's authorization. Applying migrations to shared, staging, or production databases, rolling back migrations, or performing destructive database operations requires explicit owner authorization.
 5. Check security-sensitive paths and error handling.
 6. Run the selected tests and static checks.
 7. Inspect failures and determine whether they are caused by the change, pre-existing, or environmental.
