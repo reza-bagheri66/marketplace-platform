@@ -56,7 +56,7 @@ Distinguish approved decisions, proposals, open questions, assumptions, and impl
 ## Frontend Architecture Rules
 
 - Treat frontend clients as consumers of platform capabilities exposed through documented APIs and interface contracts.
-- Respect the API/Application Composition layer principle approved by D-051; do not assume its final executable structure, endpoint grouping, or technology has been decided.
+- Respect the shared API/Application Composition layer concept approved by D-051; do not assume its final executable structure, endpoint grouping, or technology has been decided.
 - Do not connect frontend clients directly to backend databases or another module's private persistence.
 - Keep domain rules and authoritative state in their owning backend modules.
 - Frontend validation improves usability but never replaces backend validation, authorization, or domain invariants.
@@ -96,14 +96,14 @@ Follow existing project configuration for a scoped task where appropriate, but d
 
 ## Offline and PWA Boundaries
 
-The approved product direction requires the installed PWA used for core POS and Inventory operations to open and support essential local operations without an internet connection.
+The approved product direction requires the installed PWA for the Business Management Suite to open during internet outages and support essential core POS and Inventory operations for all businesses.
 
 This does not mean the entire Marketplace Platform or every client must be offline-first.
 
 For offline-capable work:
 - Read the approved POS and Inventory decisions and current module documentation first.
 - Keep local operational data and central Marketplace data conceptually distinct.
-- Preserve the approved distinction between seller operating modes: non-online sellers use local-only operational inventory data without loading that inventory into central Marketplace resources; online sellers synchronize applicable central resources and retain local data for outage operation. Do not assume one mode or synchronization scope applies to every seller.
+- Preserve the approved distinction between seller operating modes: non-online sellers use local-only operational inventory data without loading that inventory into central Marketplace resources; online sellers synchronize only selected data required for Marketplace operation and retain local operational data for outage operation. This is not full-database synchronization or blanket transfer of ordinary in-store sales, cash-register, or shift records to the central platform. Do not assume one mode or synchronization scope applies to every seller.
 - Do not describe all local persistence as merely a cache or copy; its role depends on the approved seller operating mode and data contract.
 - Do not invent the offline operation list, synchronization triggers, conflict resolution, multi-device behavior, idempotency strategy, or offline authorization rules.
 - Do not silently discard locally recorded operations after a network failure.
