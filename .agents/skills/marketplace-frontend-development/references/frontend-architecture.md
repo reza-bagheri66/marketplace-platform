@@ -1,6 +1,6 @@
 # Frontend Architecture Guidance
 
-> Status: Working draft v0.1 — architecture guidance derived from current approved project principles. Specific frontend topology and technology remain undecided.
+> Status: Working draft v0.2 — reviewed architecture guidance derived from current approved project principles. Specific frontend topology and technology remain undecided.
 
 ## 1. Purpose and Authority
 
@@ -27,11 +27,13 @@ Frontend design should:
 
 Whether experiences share a codebase, component library, runtime, or release cycle remains a design decision.
 
+The Business Management Suite contains distinct POS and Inventory capabilities; POS is not offered without Inventory. Their domain ownership remains separate, and the frontend must preserve the approved product and licensing boundaries.
+
 ## 3. Relationship to the Backend
 
 The approved backend foundation is a Django Modular Monolith with domain modules owning their data and business rules.
 
-D-051 approves a shared API/Application Composition layer within that architecture. It receives requests from different user experiences and coordinates domain capabilities through defined contracts when necessary.
+D-051 approves the API/Application Composition layer principle within that architecture. The layer may coordinate capabilities from multiple domain modules through defined contracts to serve application workflows and API responses. Its final executable structure and detailed responsibilities remain subject to approved design.
 
 The following are not established by D-051 alone:
 - Exact location and package structure of the Composition layer.
@@ -97,6 +99,12 @@ Route guards may improve user experience but backend authorization remains autho
 The approved product direction requires the installed PWA used for core POS and Inventory operations to open during internet outages and support essential local operations.
 
 This requirement is scoped to the approved business operational use cases; it does not make the entire platform or all four experiences offline-first.
+
+The approved product direction distinguishes seller operating modes:
+- Non-online sellers use a local-only operational inventory database; their local inventory is not loaded into central Marketplace inventory resources.
+- Online sellers synchronize applicable central resources and retain a local operational copy to support outage operation.
+
+The frontend must preserve this distinction and must not infer that every seller follows the same data or synchronization model. Exact offline operations, local data subsets, and sync behavior still require their approved contracts.
 
 Architecture questions still requiring approved design include:
 - Exact offline-capable operations and data subsets.
