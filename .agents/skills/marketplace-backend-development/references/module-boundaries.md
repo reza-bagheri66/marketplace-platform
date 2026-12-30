@@ -261,7 +261,7 @@ Depending on risk and impact, validation may include:
 - Integration tests covering affected modules.
 - Tests verifying that module ownership is preserved.
 
-Use the Risk-Based Testing policy in `testing-and-validation.md`.
+Use the Risk-Based Testing policy in `implementation-workflow.md`; use `testing-and-validation.md` for testing layers and technical validation practices.
 
 Do not automatically run every module's tests for every integration change.
 
