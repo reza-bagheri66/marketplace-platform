@@ -33,7 +33,7 @@ The Business Management Suite contains distinct POS and Inventory capabilities; 
 
 The approved backend foundation is a Django Modular Monolith with domain modules owning their data and business rules.
 
-D-051 approves the API/Application Composition layer principle within that architecture. The layer may coordinate capabilities from multiple domain modules through defined contracts to serve application workflows and API responses. Its final executable structure and detailed responsibilities remain subject to approved design.
+D-051 approves a shared API/Application Composition layer as an architectural concept within that architecture. It is intended to receive requests from different user experiences and may coordinate capabilities from multiple domain modules through defined contracts to serve application workflows and API responses. The decision does not settle the final executable structure, package layout, endpoint grouping, or technology; detailed responsibilities remain subject to approved design.
 
 The following are not established by D-051 alone:
 - Exact location and package structure of the Composition layer.
@@ -96,13 +96,13 @@ Route guards may improve user experience but backend authorization remains autho
 
 ## 7. Offline and PWA Architecture
 
-The approved product direction requires the installed PWA used for core POS and Inventory operations to open during internet outages and support essential local operations.
+The approved product direction requires the installed PWA for the Business Management Suite to open during internet outages and support essential core POS and Inventory operations for all businesses.
 
 This requirement is scoped to the approved business operational use cases; it does not make the entire platform or all four experiences offline-first.
 
 The approved product direction distinguishes seller operating modes:
 - Non-online sellers use a local-only operational inventory database; their local inventory is not loaded into central Marketplace inventory resources.
-- Online sellers synchronize applicable central resources and retain a local operational copy to support outage operation.
+- Online sellers synchronize only selected data required for Marketplace operation and retain local operational data to support outage operation. This is not full-database synchronization or blanket transfer of ordinary in-store sales, cash-register, or shift records to the central platform.
 
 The frontend must preserve this distinction and must not infer that every seller follows the same data or synchronization model. Exact offline operations, local data subsets, and sync behavior still require their approved contracts.
 
