@@ -2,7 +2,7 @@
 
 ## 1. Project Context
 
-This repository contains the architecture and documentation for a large-scale multi-vendor marketplace targeting the Iranian market.
+This repository contains a large-scale multi-vendor marketplace targeting the Iranian market.
 
 The planned platform includes:
 - B2C multi-vendor marketplace
@@ -11,7 +11,16 @@ The planned platform includes:
 
 The project follows a **Django Modular Monolith** architecture.
 
-The current phase is architecture and documentation. Do not assume that application implementation has started.
+The IMP-00 technical foundation phase has been completed.
+The project is now entering phased domain implementation,
+starting with the accounts module.
+
+All implementation work must follow the approved
+IMPLEMENTATION_PLAN.md, relevant module documentation,
+and owner-approved task scopes.
+
+Do not assume that selecting a module authorizes
+unrestricted implementation.
 
 ## 2. AI Collaboration Roles
 
