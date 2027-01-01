@@ -48,7 +48,8 @@
 - [docs/](docs/): اسناد معماری، طراحی کلان، تصمیمات و موضوعات مشترک پروژه.
 - [COLLABORATION_CHARTER.md](COLLABORATION_CHARTER.md): منشور همکاری و قواعد کار روی پروژه.
 - [roadmap.md](roadmap.md): مرجع وضعیت، مراحل انجام‌شده، فعالیت جاری، موانع و گام بعدی پروژه.
-- [IMPLEMENTATION_PLAN.md](IMPLEMENTATION_PLAN.md): مرجع اصلی برنامه‌ریزی اجرایی، ترتیب توسعه ۲۹ ماژول، وابستگی‌ها، توسعه موازی، نقاط همگرایی و Gateها.
+- [MVP/PROPOSED_IMPLEMENTATION_ORDER.md](MVP/PROPOSED_IMPLEMENTATION_ORDER.md): مرجع جاری ترتیب موجی اجرای MVP، وابستگی‌ها و Gateهای آن.
+- [docs/archive/IMPLEMENTATION_PLAN.md](docs/archive/IMPLEMENTATION_PLAN.md): نسخه تاریخی برنامه‌ریزی پیشین؛ مبنای اجرای MVP جاری نیست.
 
 ## اسناد مرجع
 
@@ -56,13 +57,14 @@
 |---|---|
 | [منشور همکاری](COLLABORATION_CHARTER.md) | قواعد همکاری، اختیارها و فرایند تصمیم‌گیری |
 | [نقشه راه](roadmap.md) | وضعیت و برنامه پیشرفت کل پروژه |
-| [برنامه جامع پیاده‌سازی](IMPLEMENTATION_PLAN.md) | مرجع اصلی ترتیب توسعه، وابستگی‌ها، موازی‌سازی و نقاط یکپارچه‌سازی |
+| [ترتیب اجرای MVP](MVP/PROPOSED_IMPLEMENTATION_ORDER.md) | مرجع جاری ترتیب موجی، وابستگی‌ها و Gateهای اجرای MVP |
+| [برنامه جامع پیاده‌سازی آرشیوی](docs/archive/IMPLEMENTATION_PLAN.md) | نسخه تاریخی؛ خارج از مبنای اجرای MVP جاری |
 | [معماری کلان](docs/ARCHITECTURE.md) | اصول و ساختار معماری سیستم |
 | [دفتر تصمیمات](docs/DECISIONS.md) | تصمیمات تأییدشده، جایگزین‌شده و موضوعات باز |
 | [ساختار پروژه](docs/PROJECT_STRUCTURE.md) | ساختار پیشنهادی پوشه‌ها و اپلیکیشن‌های Django |
 | [معماری مالی](docs/FINANCIAL_ARCHITECTURE.md) | مرزبندی دامنه‌های مالی و حسابداری |
 | [ترتیب طراحی معماری](docs/ARCHITECTURE_DESIGN_SEQUENCE.md) | پیش‌نویس ترتیب تحلیل و طراحی ماژول‌ها |
-| [ترتیب پیاده‌سازی تاریخی](docs/IMPLEMENTATION_SEQUENCE.md) | سابقه تاریخی پیشنهاد W0-W6 و ممیزی AUDIT-12/13؛ مرجع فعال ترتیب توسعه `IMPLEMENTATION_PLAN.md` است |
+| [ترتیب پیاده‌سازی تاریخی](docs/IMPLEMENTATION_SEQUENCE.md) | سابقه تاریخی پیشنهاد W0-W6 و ممیزی AUDIT-12/13؛ مرجع جاری ترتیب اجرای MVP `MVP/PROPOSED_IMPLEMENTATION_ORDER.md` است |
 
 وضعیت تأیید هر سند باید از خود سند و دفتر تصمیمات بررسی شود؛ عنوان یا وجود یک سند به معنی تأیید محتوای آن نیست.
 
